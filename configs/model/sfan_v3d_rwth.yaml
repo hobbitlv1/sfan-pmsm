@@ -1,0 +1,56 @@
+# SFAN v3d retrained on the RWTH 48 V drive cycles (step 12, two-motor transfer; the specification, reports/step12_transfer.md).
+# = configs/model/sfan_v3d.yaml with the dataset's phi channels and outputs, Ts = 1 s and the dense width pinned to 10.
+# Version A (sensor-free): phi = i~, n~, i~^2 (anchored copper), n~^2, |n~| i~, i~^2 |n~|, T~_c (thermal.data.external).
+# Run variant: --variant v3d-rwth-A (thermal.train.sfan_runner.STEP12_VARIANTS; scripts/12_transfer.py train).
+status: step 12 transfer variant (v3d-rwth-A)
+
+# --- sizes ---------------------------------------------------------------------------------------
+n_phi: 7                        # phi = thermal.data.external RWTH_PHI (physical limits 600 A, 6500 rpm, 120 degC)
+K: 8                            # poles / time-scale tokens
+J: 6                            # loss channels (P_1 = i_s^2 anchored + 5 learned); step 2b: J 6 better than 4
+loss_hidden: 16                 # loss net 14 -> 16 (tanh) -> J-1 (sigmoid)
+
+# --- poles -------------------------------------------------------------------------
+tau0_init_s: null               # -> log-spaced over tau0_span_s: 30 s, 56 s, 1.7, 3.3, 6.1, 11.4, 21.3, 40 min
+tau0_span_s: [30.0, 2400.0]     # step 2b: the 100-min pole always collapsed to ~30 min, the 15-s pole rose to 30-60 s
+tau_min_s: 10.0                 # log tau0_k = log tau_min + cumsum(softplus(delta)); strict floor
+beta: 0.6931471805599453        # ln 2 (tau within x/: 2 of tau0); step-2 ablation: ln 3 = 1.0986122886681098
+schedule: true                  # false = constant poles (LTI / pfNDM-class variant)
+sched_phi_names: [motor_speed, n2, coolant]   # plan [|n|, n^2, T_c]; signed n (no Abs on the NPU)
+ts_s: 1.0                       # step 12: both public datasets are sampled at 1 s
+
+# --- scan ----------------------------------------------------------------------------------------
+chunk: 128                      # chunk length L of the log-space scan (64-256)
+max_exponent: 60.0              # asserted: L * Ts / (tau_min * exp(-beta)) <= this (19.2 for L=128, ln 3)
+
+# --- structure switches (ablations) --------------------------------------------------------------
+hammerstein: true               # false = Wiener: filter phi with the K poles, then the loss net per pole
+anchored_copper: true           # false = all J channels learned
+attention: false                # same-size Dense readout of [phi, tokens] (step 3: wins the {58, 71} rule and test G)
+corrections: true               # false = no correction head (pure scheduled Foster spine)
+margin_head: true               # sigmoid margin mu (upper-bound head, version Q): y+ = stopgrad(y_pm) + OnePole_10s(M_max mu)
+pm_plus_row: false              # true = step-2a / probe-P1 5-row layout (signed pm+ query row; mu reads C_pm+)
+delayed_injection: true         # x_t = a_t x_t-1 + (1 - a_t) u_t-1, u_-1 = u_0 (states + correction low-pass); false = ZOH form
+
+# --- boundary / spine ----------------------------------------------------------------------------
+eta_init: -2.0                  # T_b = T_c + sigmoid(eta) (T_a - T_c), sigmoid(-2) = 0.12
+R_init_k: 2.0                   # initial residues R_o,k,j in K (stage-0 ridge warm start: SFAN.set_spine)
+R_init_total_k: 16.0            # R_init = 16 K / K (= 2 K at K 8; same initial DC gain per channel for every K)
+
+# --- attention head ----------------------------------------------------------------
+d_att: 8
+r_max_k: 10.0                   # corrections r = r_max tanh(.); step 2b: 87 % of 6 K used at the worst event
+tau_r_s: 10.0                   # one-pole low-pass of the corrections (keeps the model strictly proper)
+margin_max_k: 10.0              # M_max of the upper-bound margin M_max sigmoid(l)
+token_temp_scale_k: 20.0        # boundary token (b_k - T_c) / 20 K
+dense_hidden: 10                # pinned to the v3d width (measures_v2: null -> 10); the null rule would give 6
+zero_init_head: true            # readout starts at 0 (rho = 0, mu = 0.5)
+
+# --- loss-channel anchor / init protocols --------------------------------------------------------
+copper_phi_name: i_s2
+oracle_rule: lsq                # lsq: min-norm fit of all measured outputs  |  pm: b_k = rotor(0) - (R P0)_rotor (row 0)
+oracle_ridge: 0.001             # ridge of the lsq rule
+
+# --- step 12: dataset phi channels and outputs (row 0 = rotor) -------------------------------------
+phi_names: [i, motor_speed, i_s2, n2, n_abs_i, i2_n, coolant]
+output_names: [rotor, stator]

@@ -1,0 +1,6 @@
+# Step-4b peak-term sensitivity: V1 with the top-k fraction 5 % (preset 2 %). Keys not listed = preset V1.
+version: v1-top5
+name: V1, top-5 % smooth max
+status: step 4b arm (sensitivity, seed 0)
+peak:
+  topk_frac: 0.05

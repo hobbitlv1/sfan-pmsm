@@ -1,0 +1,61 @@
+# Step 17 / the specification ("A raw-input TCN at the GRU budget", pre-registered), variant tcn-cold:
+# thermal.models.baselines.RawTCN, trained by thermal.train.gru_runner (arch tcn: the GRU's data path, lanes and selection,
+# the TBPTT loop replaced by one whole-session pass per 8-session batch; scripts/16_gru_baseline.py --config
+# configs/model/tcn_cold.yaml). The init is implied by this file (variant = init; a different --init is refused). Frozen by
+# the specification: any change here is a new amendment. The readings the specification leaves open are
+# listed in the docstring of thermal.train.gru_runner and the section comment of RawTCN in thermal.models.baselines.
+model: tcn
+variant: cold
+init: cold                      # zero padding before t = 0 (no information at the start): the cold class
+channels: 27                    # every level
+levels: 12                      # one causal convolution per level, dilations 1, 2, 4, ..., 2048
+kernel: 3
+residual: identity              # from level 2 on: h_l = h_{l-1} + ReLU(conv_l(h_{l-1})); level 1: h_1 = ReLU(conv_1(x))
+normalization: none
+dropout: 0.0
+head: linear                    # 27 -> 4
+receptive_field: 8191           # 1 + 2 (2^12 - 1) steps = 68.3 min at 2 Hz (causal: left zero padding (k - 1) d per level)
+inputs:                         # features.PHI_NAMES, the phi of every SFAN run (14 channels, 2 Hz)
+  - i_d
+  - i_q
+  - u_d
+  - u_q
+  - motor_speed
+  - i_s2
+  - u_s2
+  - n2
+  - abs_n_u_s
+  - p_el
+  - psi_q
+  - psi_d
+  - coolant
+  - ambient
+input_scaling: physical         # features.physical_scaling_stats (the phi arrays of every SFAN run)
+targets: [pm, stator_winding, stator_tooth, stator_yoke]   # data.load.TARGET_COLUMNS order
+target_scaling: fold            # (y - mean) / std over the fold's training profiles (data/processed/stats_<fold>.json)
+n_params: 25627                 # 3 * 14 * 27 + 27 + 11 (3 * 27^2 + 27) + 4 * 27 + 4 (GRU 24,987: +2.6 %)
+deglitch: {mode: slew, window: 5, max_step_k: 1.0}        # tag dg-slew1, as every SFAN run
+loss: mse-std4                  # plain MSE over the four standardised targets, equal weights, padded steps masked out
+tbptt: null                     # whole sessions: one forward / backward pass per batch (no truncation, no carried state)
+batch_sessions: 8               # whole sessions per batch (data.packing.make_lanes: length-sorted, order shuffled),
+                                # right-padded to the longest of the batch
+augmentation: none
+selection: val-mse4-std         # pooled MSE of the four standardised targets on the fold's validation sessions
+prediction: whole-session       # one full-session forward pass per held-out session
+seeds: [0, 1, 2]
+folds: [C, A_prime, B_prime]
+train:
+  epochs: 800
+  optimizer: adam
+  lr: 0.001
+  weight_decay: 0.0
+  schedule: constant
+  warmup_epochs: 0
+  grad_clip: 1.0                # train.loop.TrainConfig default (gradient-norm clipping)
+  ema_decay: null
+  eval_every: 5
+  patience: 20                  # evaluations (= 100 epochs); train.loop.TrainConfig / early_stop.EarlyStopper default
+  min_epochs: 0                 # train.loop.TrainConfig default
+  restore_best: true
+  device: cpu
+  num_threads: 1

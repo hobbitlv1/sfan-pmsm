@@ -1,0 +1,42 @@
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0)
+
+This project is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
+
+You are free to:
+
+- Share — copy and redistribute the material in any medium or format.
+- Adapt — remix, transform, and build upon the material.
+
+Under the following terms:
+
+- Attribution (BY) — You must give appropriate credit, provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.
+- NonCommercial (NC) — You may not use the material for commercial purposes.
+- ShareAlike (SA) — If you remix, transform, and build upon the material, you must distribute your contributions under the same license as the original.
+
+To view a full copy of this license, visit:
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+--------------------------------------------------------------------------------
+Owners
+--------------------------------------------------------------------------------
+Niks KORDJUKOVS, System Research and Applications
+Danilo Pau, System Research and Applications (danilo.pau@st.com)
+STMicroelectronics SRL
+
+--------------------------------------------------------------------------------
+Third-Party Components & Datasets
+--------------------------------------------------------------------------------
+- Paderborn Electric Motor Temperature dataset (W. Kirchgässner, O. Wallscheid,
+  J. Böcker, Kaggle `wkirgsn/electric-motor-temperature`, v3, 2021) —
+  CC BY-SA 4.0. Raw dataset files are not redistributed in this repository;
+  bundled pretrained SFAN v3d checkpoints and reference 10-minute C test
+  vectors (`reports/export/*_c_test_p60_10min.npz`) derive from this dataset
+  and retain its attribution and share-alike terms.
+- RWTH Aachen 48 V PMSM thermal dataset (Ramones et al., Zenodo 15599966,
+  2025) — CC BY 4.0 (downloaded separately from Zenodo).
+- HUST 48-slot IPMSM thermal dataset (Liu et al., IEEE TPEL 2024) — MIT
+  License (downloaded separately from its upstream GitHub repository).
+- STMicroelectronics STM32CubeN6 HAL and ST Edge AI Core — not redistributed
+  in this repository; users building optional STM32N6 board targets download
+  those packages directly from STMicroelectronics under their respective
+  ST licenses.

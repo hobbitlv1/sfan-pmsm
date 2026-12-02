@@ -1,0 +1,16 @@
+# Step-4b arm "V2 hot region on the mean head" (the specification V2 without the upper-head term).
+# Additive variant: keys not listed take the code defaults = preset V1 (configs/loss/v1.yaml).
+# Difference to V1: hot_region.enabled = true (w_t = 1 + 2 sigmoid((y_t - 0.85 max y) / 2 K) on the base and MAE terms,
+# not on the smooth max). upper.loss = none: the V2 asymmetric under-prediction penalty belongs to the upper head only
+#; sfan_v3d's margin head shares the dense readout's hidden layer with the corrections, so an upper-head term
+# during joint training would also move the mean head -> the upper head is trained in step 5 (V3, frozen base).
+version: v2-hot
+name: V2 hot-region weights, mean head only
+status: step 4b arm
+hot_region:
+  enabled: true
+  frac_hot: 0.85
+  width_k: 2.0
+  amplitude: 2.0
+upper:
+  loss: none

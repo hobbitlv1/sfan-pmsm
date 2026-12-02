@@ -1,0 +1,4 @@
+{
+ "tau_hidden_min_s": 3600.0,
+ "tau_hidden_max_s": 7200.0
+}

@@ -1,0 +1,265 @@
+{
+ "plan": "71.27",
+ "stage": "gather",
+ "where": "mac",
+ "variant": "v3d-rpos",
+ "time": "",
+ "host": "mac",
+ "command": "scripts/25_headline_tallies.py gather --where mac --f0rest-runs <f0rest-runs> --reports-dir reports",
+ "roots": {
+  "f0rest-runs": "<f0rest-runs>"
+ },
+ "function": "thermal.eval.ensemble.headline_row(metrics.json['splits'], 'test')",
+ "fields": [
+  "pooled_mse",
+  "linf_max",
+  "t4_pooled_mse",
+  "t4_linf_max",
+  "rbi_max"
+ ],
+ "identity_fields": [
+  "run_name",
+  "variant",
+  "fold",
+  "seed",
+  "init"
+ ],
+ "identity_rule": "a present field equal to the folder name's value: match; absent: recorded as absent; a present field that contradicts it: refused",
+ "opened": "each file by its path (root joined to the fixed run name); no directory was listed",
+ "entries": [
+  {
+   "group": "f0-rest",
+   "fold": "C",
+   "seed": 0,
+   "run": "sfan__v3d-rpos__C__oracle-f0rest__dg-slew1__s0",
+   "root": "f0rest-runs",
+   "path": "<f0rest-runs>/sfan__v3d-rpos__C__oracle-f0rest__dg-slew1__s0/metrics.json",
+   "sha256": "c9831c08c70177ddeedb0809d8d750bad03e3d94c83846d1f1c5e2f756ca8df4",
+   "bytes": 126486,
+   "identity": {
+    "run_name": {
+     "status": "match",
+     "value": "sfan__v3d-rpos__C__oracle-f0rest__dg-slew1__s0"
+    },
+    "variant": {
+     "status": "match",
+     "value": "v3d-rpos"
+    },
+    "fold": {
+     "status": "match",
+     "value": "C"
+    },
+    "seed": {
+     "status": "match",
+     "value": 0
+    },
+    "init": {
+     "status": "match",
+     "value": "oracle-f0rest"
+    }
+   },
+   "test": {
+    "pooled_mse": 0.5085577609994295,
+    "linf_max": 3.3405303955078125,
+    "t4_pooled_mse": 0.5208284973921367,
+    "t4_linf_max": 4.732982635498047,
+    "rbi_max": 2.7395172119140625
+   }
+  },
+  {
+   "group": "f0-rest",
+   "fold": "C",
+   "seed": 1,
+   "run": "sfan__v3d-rpos__C__oracle-f0rest__dg-slew1__s1",
+   "root": "f0rest-runs",
+   "path": "<f0rest-runs>/sfan__v3d-rpos__C__oracle-f0rest__dg-slew1__s1/metrics.json",
+   "sha256": "899d85184eb1b05e5b8d057cd2728ad5de88884c73ab9adeca229bf176af96ef",
+   "bytes": 126838,
+   "identity": {
+    "run_name": {
+     "status": "match",
+     "value": "sfan__v3d-rpos__C__oracle-f0rest__dg-slew1__s1"
+    },
+    "variant": {
+     "status": "match",
+     "value": "v3d-rpos"
+    },
+    "fold": {
+     "status": "match",
+     "value": "C"
+    },
+    "seed": {
+     "status": "match",
+     "value": 1
+    },
+    "init": {
+     "status": "match",
+     "value": "oracle-f0rest"
+    }
+   },
+   "test": {
+    "pooled_mse": 0.5485825499884628,
+    "linf_max": 3.48333740234375,
+    "t4_pooled_mse": 0.6349046404017167,
+    "t4_linf_max": 5.6484832763671875,
+    "rbi_max": 2.4787750244140625
+   }
+  },
+  {
+   "group": "f0-rest",
+   "fold": "C",
+   "seed": 2,
+   "run": "sfan__v3d-rpos__C__oracle-f0rest__dg-slew1__s2",
+   "root": "f0rest-runs",
+   "path": "<f0rest-runs>/sfan__v3d-rpos__C__oracle-f0rest__dg-slew1__s2/metrics.json",
+   "sha256": "f39608935cbcf296f07fae6f953d716a9e1e6d74a166a8b016351f2f0ea8c712",
+   "bytes": 127018,
+   "identity": {
+    "run_name": {
+     "status": "match",
+     "value": "sfan__v3d-rpos__C__oracle-f0rest__dg-slew1__s2"
+    },
+    "variant": {
+     "status": "match",
+     "value": "v3d-rpos"
+    },
+    "fold": {
+     "status": "match",
+     "value": "C"
+    },
+    "seed": {
+     "status": "match",
+     "value": 2
+    },
+    "init": {
+     "status": "match",
+     "value": "oracle-f0rest"
+    }
+   },
+   "test": {
+    "pooled_mse": 0.42477638341670193,
+    "linf_max": 2.9379425048828125,
+    "t4_pooled_mse": 0.5816139506387755,
+    "t4_linf_max": 4.770267486572266,
+    "rbi_max": 2.9163360595703125
+   }
+  },
+  {
+   "group": "f0-rest",
+   "fold": "A_prime",
+   "seed": 0,
+   "run": "sfan__v3d-rpos__A_prime__oracle-f0rest__dg-slew1__s0",
+   "root": "f0rest-runs",
+   "path": "<f0rest-runs>/sfan__v3d-rpos__A_prime__oracle-f0rest__dg-slew1__s0/metrics.json",
+   "sha256": "90b1f8e23d6c2fd7306e0fb768a24cbebe226eee4e60abe921948b71696ec71c",
+   "bytes": 97152,
+   "identity": {
+    "run_name": {
+     "status": "match",
+     "value": "sfan__v3d-rpos__A_prime__oracle-f0rest__dg-slew1__s0"
+    },
+    "variant": {
+     "status": "match",
+     "value": "v3d-rpos"
+    },
+    "fold": {
+     "status": "match",
+     "value": "A_prime"
+    },
+    "seed": {
+     "status": "match",
+     "value": 0
+    },
+    "init": {
+     "status": "match",
+     "value": "oracle-f0rest"
+    }
+   },
+   "test": {
+    "pooled_mse": 1.0560394142861014,
+    "linf_max": 5.345130920410156,
+    "t4_pooled_mse": 0.8955125269911195,
+    "t4_linf_max": 5.345130920410156,
+    "rbi_max": 5.3365631103515625
+   }
+  },
+  {
+   "group": "f0-rest",
+   "fold": "A_prime",
+   "seed": 1,
+   "run": "sfan__v3d-rpos__A_prime__oracle-f0rest__dg-slew1__s1",
+   "root": "f0rest-runs",
+   "path": "<f0rest-runs>/sfan__v3d-rpos__A_prime__oracle-f0rest__dg-slew1__s1/metrics.json",
+   "sha256": "53b7c451b90cb54fbc2cdcc513f74add1bcc35f0d5e9b37765eb74fd23337dc5",
+   "bytes": 97201,
+   "identity": {
+    "run_name": {
+     "status": "match",
+     "value": "sfan__v3d-rpos__A_prime__oracle-f0rest__dg-slew1__s1"
+    },
+    "variant": {
+     "status": "match",
+     "value": "v3d-rpos"
+    },
+    "fold": {
+     "status": "match",
+     "value": "A_prime"
+    },
+    "seed": {
+     "status": "match",
+     "value": 1
+    },
+    "init": {
+     "status": "match",
+     "value": "oracle-f0rest"
+    }
+   },
+   "test": {
+    "pooled_mse": 1.017386278621295,
+    "linf_max": 5.500404357910156,
+    "t4_pooled_mse": 0.9873340241200106,
+    "t4_linf_max": 5.500404357910156,
+    "rbi_max": 5.4918365478515625
+   }
+  },
+  {
+   "group": "f0-rest",
+   "fold": "A_prime",
+   "seed": 2,
+   "run": "sfan__v3d-rpos__A_prime__oracle-f0rest__dg-slew1__s2",
+   "root": "f0rest-runs",
+   "path": "<f0rest-runs>/sfan__v3d-rpos__A_prime__oracle-f0rest__dg-slew1__s2/metrics.json",
+   "sha256": "0ccc1685b30888322325e67c3d135db2f274614c3c6cf076357f85ede2a4ade4",
+   "bytes": 96848,
+   "identity": {
+    "run_name": {
+     "status": "match",
+     "value": "sfan__v3d-rpos__A_prime__oracle-f0rest__dg-slew1__s2"
+    },
+    "variant": {
+     "status": "match",
+     "value": "v3d-rpos"
+    },
+    "fold": {
+     "status": "match",
+     "value": "A_prime"
+    },
+    "seed": {
+     "status": "match",
+     "value": 2
+    },
+    "init": {
+     "status": "match",
+     "value": "oracle-f0rest"
+    }
+   },
+   "test": {
+    "pooled_mse": 1.131885763022585,
+    "linf_max": 5.714912414550781,
+    "t4_pooled_mse": 0.9685113554205971,
+    "t4_linf_max": 5.813793182373047,
+    "rbi_max": 5.7063446044921875
+   }
+  }
+ ]
+}

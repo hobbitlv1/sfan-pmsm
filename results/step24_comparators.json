@@ -1,0 +1,177 @@
+{
+ "sensor_arm": "v3d-rpos-rwth-S1S3",
+ "rwth_test": {
+  "v3d-rpos-rwth-S1S3": {
+   "lsq": {
+    "mae": {
+     "mean": 0.6053510311311651,
+     "sd": 0.027758382117402485
+    },
+    "rmse": {
+     "mean": 0.734336737121691,
+     "sd": 0.03382763604753378
+    },
+    "linf": {
+     "mean": 2.5618921915690103,
+     "sd": 0.030264621832426772
+    }
+   },
+   "cold": {
+    "mae": {
+     "mean": 0.6307321334278485,
+     "sd": 0.024155246304959497
+    },
+    "rmse": {
+     "mean": 0.7728934044998104,
+     "sd": 0.02523712643269
+    },
+    "linf": {
+     "mean": 3.418346405029297,
+     "sd": 0.03676369928600367
+    }
+   }
+  },
+  "v3d-rpos-rwth-A": {
+   "lsq": {
+    "mae": {
+     "mean": 1.5474956411041052,
+     "sd": 0.19110399438801565
+    },
+    "rmse": {
+     "mean": 1.6636107430344425,
+     "sd": 0.14136444503101608
+    },
+    "linf": {
+     "mean": 3.490717569986979,
+     "sd": 0.08603690721127344
+    }
+   },
+   "cold": {
+    "mae": {
+     "mean": 1.8640300646090104,
+     "sd": 0.02875987378046889
+    },
+    "rmse": {
+     "mean": 1.9728866033474555,
+     "sd": 0.026254686563256587
+    },
+    "linf": {
+     "mean": 4.766882578531901,
+     "sd": 0.16523888047825355
+    }
+   }
+  }
+ },
+ "twin_read_markers": [
+  "reports/step25_transfer_dev.read.json",
+  "reports/step25_transfer_dev.json"
+ ],
+ "pb_test": {
+  "C": {
+   "f0-rest": {
+    "pooled_mse": {
+     "mean": 0.4939722314681981,
+     "sd": 0.051585172120668335
+    },
+    "linf_max": {
+     "mean": 3.253936767578125,
+     "sd": 0.23092241242839626
+    }
+   },
+   "lsq": {
+    "pooled_mse": {
+     "mean": 0.8116623883832061,
+     "sd": 0.055585071217943684
+    },
+    "linf_max": {
+     "mean": 7.021074930826823,
+     "sd": 1.288164948920145
+    }
+   },
+   "cold": {
+    "pooled_mse": {
+     "mean": 7.877711836823564,
+     "sd": 0.20079723137302355
+    },
+    "linf_max": {
+     "mean": 30.52875010172526,
+     "sd": 0.056451256428959276
+    }
+   }
+  },
+  "A_prime": {
+   "f0-rest": {
+    "pooled_mse": {
+     "mean": 1.0684371519766604,
+     "sd": 0.04755916250260117
+    },
+    "linf_max": {
+     "mean": 5.520149230957031,
+     "sd": 0.15160691136608553
+    }
+   },
+   "lsq": {
+    "pooled_mse": {
+     "mean": 1.03142234812294,
+     "sd": 0.055706232009678475
+    },
+    "linf_max": {
+     "mean": 5.5064341227213545,
+     "sd": 0.15258371033770385
+    }
+   },
+   "cold": {
+    "pooled_mse": {
+     "mean": 1.5989303887929924,
+     "sd": 0.07722442345223439
+    },
+    "linf_max": {
+     "mean": 9.672794342041016,
+     "sd": 0.4105927203826292
+    }
+   }
+  },
+  "B_prime": {
+   "f0-rest": {
+    "pooled_mse": {
+     "mean": 0.7638994201492734,
+     "sd": 0.09246204486851427
+    },
+    "linf_max": {
+     "mean": 4.395023345947266,
+     "sd": 0.08777354331909228
+    }
+   },
+   "lsq": {
+    "pooled_mse": {
+     "mean": 0.7934247130586153,
+     "sd": 0.06958882560047956
+    },
+    "linf_max": {
+     "mean": 4.960943857828776,
+     "sd": 0.1420111859847621
+    }
+   },
+   "cold": {
+    "pooled_mse": {
+     "mean": 3.166144781468489,
+     "sd": 0.14695250509889382
+    },
+    "linf_max": {
+     "mean": 12.152458190917969,
+     "sd": 0.1706373857985961
+    }
+   }
+  }
+ },
+ "source": {
+  "plan": "70.6 as amended by 70.12 and 70.15: the SFAN rows of the headline form, from the record as read",
+  "sensor_arm": "reports/step25_transfer_test.json, selected_arms (the arm selected by the twins' development read, reports/step25_transfer_dev.json)",
+  "rwth_test, sensor arm": "reports/step25_transfer_test.json, step18_test.arms.<arm>.rows.<arm>/oracle (lsq) and <arm>/cold: mae, rmse, linf, seeds 0 to 2",
+  "rwth_test, sensor-free arm": "reports/step25_transfer_test.json, step12.rwth_paper.rows, variant v3d-rpos-rwth-A, init oracle (lsq) and cold: rotor mae, rmse, linf",
+  "start names": "lsq is the start with the tag oracle of the transfer records (scripts/25_transfer_reads.py)",
+  "pb_test": "reports/step25_headline_retrained.json, sfan_cells: the SFAN columns of the retrained-baselines table (rotor pooled MSE and rotor worst case at 2 Hz, per fold, under f0-rest, lsq and cold), per-seed values from reports/step25_headline_tables.json",
+  "spread": "population sd (ddof 0) over the three seeds, recomputed from the per-seed values and equal to the stored one",
+  "twin_read_markers": "the marker and the record of the twins' development read"
+ }
+}

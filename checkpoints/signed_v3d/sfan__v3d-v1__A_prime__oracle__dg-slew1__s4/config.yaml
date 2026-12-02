@@ -1,0 +1,225 @@
+spec:
+  variant: v3d-v1
+  arch: sfan
+  model: {}
+  model_yaml: configs/model/sfan_v3d.yaml
+  loss: configs/loss/v1.yaml
+  fold: A_prime
+  seed: 4
+  init_train: oracle
+  burn_in_mask: false
+  warm_start: none
+  epochs: 800
+  min_epochs: 100
+  patience: 20
+  eval_every: 5
+  batch_size: 8
+  lr_net: 0.003
+  lr_dyn: 0.01
+  weight_decay: 0.0001
+  min_lr: 0.0001
+  warmup_epochs: 2
+  grad_clip: 1.0
+  ema_decay: 0.998
+  noise_frac: 0.01
+  shift_k: 5.0
+  deglitch: slew
+  deglitch_max_step_k: 1.0
+  sensor_slew_k: 1.0
+  cv_group: null
+  cv_val: null
+  dro_norm: batch
+  train_on_val: false
+  restore_best: true
+  fb_finetune_epochs: 0
+  fb_finetune_passes: 3
+  fb_finetune_lr_factor: 0.1
+  fb_finetune_ema: 0.99
+  fb_divergence_k: 5.0
+  threads: 1
+  device: cuda
+  train_ids: null
+  eval_ids: null
+  truncate: null
+  figures: true
+model_config:
+  n_phi: 14
+  K: 8
+  J: 6
+  loss_hidden: 16
+  tau0_init_s:
+  - 30.000000000000004
+  - 56.10366760615792
+  - 104.9207172954084
+  - 196.2145682713751
+  - 366.9452305927668
+  - 686.2324415613855
+  - 1283.3385600640713
+  - 2400.0000000000005
+  tau0_span_s:
+  - 30.0
+  - 2400.0
+  tau_min_s: 10.0
+  beta: 0.6931471805599453
+  ts_s: 0.5
+  chunk: 128
+  max_exponent: 60.0
+  eta_init: -2.0
+  R_init_k: 2.0
+  R_init_total_k: 16.0
+  hammerstein: true
+  attention: false
+  corrections: true
+  schedule: true
+  anchored_copper: true
+  margin_head: true
+  d_att: 8
+  r_max_k: 10.0
+  tau_r_s: 10.0
+  margin_max_k: 10.0
+  token_temp_scale_k: 20.0
+  dense_hidden: null
+  zero_init_head: true
+  margin_detach: false
+  sched_phi_names:
+  - motor_speed
+  - n2
+  - coolant
+  copper_phi_name: i_s2
+  oracle_rule: lsq
+  oracle_ridge: 0.001
+  delayed_injection: true
+  pm_plus_row: false
+  extra_phi_names: []
+  sensor_scale_c: 180.0
+  drift: false
+  drift_tau_obs_min_s: 600.0
+  drift_z_max_k: 60.0
+  drift_hidden: 8
+  drift_lambda_tau_s: 3600.0
+  drift_kappa_init_frac: 0.1
+  drift_z_inputs: phi
+  drift_masked_phi: []
+  drift_gain_schedule: none
+  drift_init_tau_s: 1800.0
+  observer: false
+  observer_tau_min_s: 300.0
+  observer_s_scale_k: 20.0
+  observer_sensor: stator_winding
+  copper_residue_nonneg: false
+  copper_temp_coeff: false
+  copper_alpha_max_per_k: 0.006
+  copper_alpha_init_per_k: 0.0039
+  copper_alpha_learn: true
+  copper_t_ref_c: 20.0
+  feedback_inputs: false
+  feedback_w_max: 0.25
+  feedback_scale_c: 180.0
+  feedback_t_min_c: -40.0
+  feedback_t_max_c: 180.0
+  feedback_max_passes: 60
+  feedback_tol_k: 0.001
+loss:
+  version: v1
+  name: peak + mean
+  status: implemented (step 4a; untrained)
+  targets:
+    names:
+    - pm
+    - stator_winding
+    - stator_tooth
+    - stator_yoke
+    weights:
+    - 1.0
+    - 0.3
+    - 0.3
+    - 0.3
+  mean:
+    base: mse
+    huber_delta_k: 2.0
+    lambda1: 1.0
+  peak:
+    lambda2: 0.1
+    lambda2_sweep:
+    - 0.05
+    - 0.1
+    - 0.2
+    mode: topk
+    topk_frac: 0.02
+    beta_start_per_k: 0.5
+    beta_end_per_k: 4.0
+    beta_anneal: exp
+    beta_epochs: null
+    beta_start_epoch: null
+    exclude_label_spikes: true
+    spike_threshold_k: 2.0
+    spike_half_width: 10
+  dro:
+    enabled: false
+    eta_per_k: 0.25
+    ema: 0.9
+    n_groups: 128
+    statistic: smooth_max
+    target_index: 0
+  hot_region:
+    enabled: false
+    frac_hot: 0.85
+    t_hot_c: null
+    width_k: 2.0
+    amplitude: 2.0
+  upper:
+    loss: none
+    required: false
+    lambda_upper: 1.0
+    target_index: 0
+    rho: 4.0
+    asym_kind: sq
+    tau: 0.95
+  error_filter:
+    enabled: false
+    lambda4: 0.5
+    tau_s: 300.0
+    ts_s: 0.5
+    chunk: 512
+  schedule:
+    warmup_epochs: 10
+    ramp_epochs: 50
+train:
+  epochs: 800
+  lr: 0.003
+  weight_decay: 0.0001
+  optimizer: adamw
+  betas:
+  - 0.9
+  - 0.999
+  schedule: cosine
+  warmup_epochs: 2
+  min_lr: 0.0001
+  milestones: []
+  gamma: 0.5
+  plateau_factor: 0.1
+  plateau_patience: 10
+  plateau_monitor: train
+  grad_clip: 1.0
+  ema_decay: 0.998
+  eval_every: 5
+  patience: 20
+  min_epochs: 100
+  min_delta: 0.0
+  score_metric: linf_robust_after_burn_in
+  score_target: 0
+  score_max_weight: 0.5
+  restore_best: true
+  device: cuda
+  num_threads: 1
+  seed: 4
+  max_batches_per_epoch: null
+fold: A_prime
+seed: 4
+deglitch:
+  mode: slew
+  window: 5
+  max_step_k: 1.0
+command: scripts/02b_train_sfan.py --variant v3d-v1 --fold A_prime --seed 4 --threads
+  1 --device cuda
+eval_init: oracle

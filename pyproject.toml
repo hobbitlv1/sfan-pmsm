@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]      # 77: the SPDX form of `license` below
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sfan-thermal"
+version = "1.0.0"
+description = "SFAN v3d: a scheduled Foster network for PMSM rotor magnet temperature estimation and embedded STM32N6 deployment (MDPI Symmetry)."
+readme = "README.md"
+license = "CC-BY-NC-SA-4.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+# Floors only. The exact versions of the article are pinned in requirements.txt; the floors are not tested.
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scipy>=1.13",
+    "pyyaml>=6.0",
+    "matplotlib>=3.8",
+    "torch>=2.5",
+    "scikit-learn>=1.4",
+    "tqdm>=4.66",
+    "pyserial>=3.5",
+]
+
+[project.optional-dependencies]
+onnx = [
+    "onnx>=1.16",
+    "onnxruntime>=1.18",
+]
+dev = [
+    "pytest>=8.0",
+    "pyflakes>=3.2",
+]
+all = [
+    "onnx>=1.16",
+    "onnxruntime>=1.18",
+    "pytest>=8.0",
+    "pyflakes>=3.2",
+    "pyarrow>=15.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

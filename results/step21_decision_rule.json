@@ -1,0 +1,150 @@
+{
+ "rule": "better / worse only when |difference of the two three-seed means| > the larger of the two seed sds (ddof 0); against a number without spread: > the seed sd of this work",
+ "closed_form": {
+  "two_arms": 0.29251305712070624,
+  "one_arm_const": 0.29289321881345254,
+  "two_arms_expr": "1 - 2/sqrt(3) + 1/sqrt(5)",
+  "one_arm_const_expr": "1 - 1/sqrt(2)"
+ },
+ "cases": {
+  "null": {
+   "description": "two arms, equal means, normal noise, equal variances",
+   "trials": 4000000,
+   "seed": 21,
+   "n_seeds": 3,
+   "delta_sd": 0.0,
+   "sd_ratio": 1.0,
+   "noise": "normal",
+   "one_arm": false,
+   "rate_any": 0.292586,
+   "rate_a_lower": 0.1463625,
+   "rate_a_higher": 0.1462235,
+   "se_any": 0.0002274749615913804
+  },
+  "null_const": {
+   "description": "one arm against a constant equal to its true mean, normal noise",
+   "trials": 4000000,
+   "seed": 22,
+   "n_seeds": 3,
+   "delta_sd": 0.0,
+   "sd_ratio": 1.0,
+   "noise": "normal",
+   "one_arm": true,
+   "rate_any": 0.2927365,
+   "rate_a_lower": 0.1463155,
+   "rate_a_higher": 0.146421,
+   "se_any": 0.0002275092534204653
+  },
+  "null_ratio2": {
+   "description": "two arms, equal means, normal noise, sd ratio 2",
+   "trials": 4000000,
+   "seed": 23,
+   "n_seeds": 3,
+   "delta_sd": 0.0,
+   "sd_ratio": 2.0,
+   "noise": "normal",
+   "one_arm": false,
+   "rate_any": 0.29664125,
+   "rate_a_lower": 0.1482935,
+   "rate_a_higher": 0.14834775,
+   "se_any": 0.00022838849511218681
+  },
+  "null_ratio4": {
+   "description": "two arms, equal means, normal noise, sd ratio 4",
+   "trials": 4000000,
+   "seed": 24,
+   "n_seeds": 3,
+   "delta_sd": 0.0,
+   "sd_ratio": 4.0,
+   "noise": "normal",
+   "one_arm": false,
+   "rate_any": 0.297326,
+   "rate_a_lower": 0.14888425,
+   "rate_a_higher": 0.14844175,
+   "se_any": 0.00022854061440146696
+  },
+  "null_t3": {
+   "description": "two arms, equal means, Student-t noise (3 degrees of freedom), equal variances",
+   "trials": 4000000,
+   "seed": 25,
+   "n_seeds": 3,
+   "delta_sd": 0.0,
+   "sd_ratio": 1.0,
+   "noise": "t3",
+   "one_arm": false,
+   "rate_any": 0.28452325,
+   "rate_a_lower": 0.14226275,
+   "rate_a_higher": 0.1422605,
+   "se_any": 0.00022559353393295512
+  },
+  "delta1": {
+   "description": "two arms, true difference of 1 seed sd, normal noise, equal variances",
+   "trials": 4000000,
+   "seed": 26,
+   "n_seeds": 3,
+   "delta_sd": 1.0,
+   "sd_ratio": 1.0,
+   "noise": "normal",
+   "one_arm": false,
+   "rate_any": 0.54484325,
+   "rate_a_lower": 0.5307805,
+   "rate_a_higher": 0.01406275,
+   "se_any": 0.00024899251139815306
+  },
+  "delta2": {
+   "description": "two arms, true difference of 2 seed sd, normal noise, equal variances",
+   "trials": 4000000,
+   "seed": 27,
+   "n_seeds": 3,
+   "delta_sd": 2.0,
+   "sd_ratio": 1.0,
+   "noise": "normal",
+   "one_arm": false,
+   "rate_any": 0.8845095,
+   "rate_a_lower": 0.884104,
+   "rate_a_higher": 0.0004055,
+   "se_any": 0.00015980648016409568
+  },
+  "delta3": {
+   "description": "two arms, true difference of 3 seed sd, normal noise, equal variances",
+   "trials": 4000000,
+   "seed": 28,
+   "n_seeds": 3,
+   "delta_sd": 3.0,
+   "sd_ratio": 1.0,
+   "noise": "normal",
+   "one_arm": false,
+   "rate_any": 0.98915925,
+   "rate_a_lower": 0.98915725,
+   "rate_a_higher": 2e-06,
+   "se_any": 5.177651045463922e-05
+  }
+ },
+ "verdict_cells": {
+  "per_table": {
+   "tab:foldD": {
+    "cells": 10,
+    "verdicts": 10
+   },
+   "tab:oof": {
+    "cells": 3,
+    "verdicts": 5
+   },
+   "tab:retrained": {
+    "cells": 78,
+    "verdicts": 78
+   },
+   "tab:size": {
+    "cells": 12,
+    "verdicts": 24
+   },
+   "tab:transferretrained": {
+    "cells": 12,
+    "verdicts": 24
+   }
+  },
+  "tables": 5,
+  "cells": 115,
+  "verdicts": 141
+ }
+}

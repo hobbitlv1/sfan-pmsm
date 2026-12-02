@@ -1,0 +1,11 @@
+# Step-1 anchor (a): ridge Foster spine, closed form (thermal.models.baselines step 1).
+model: ridge_foster
+variant: hammerstein            # hammerstein (filter the loss channels) | wiener (filter raw signals, then square/multiply)
+loss_channels: [i_s2, abs_n, n2, abs_n_u_s, i_s2_abs_n, p_el, i_d, u_s2]   # scaled by physical limits
+taus_s: [15, 40, 120, 300, 720, 1500, 3000, 6000]
+onepole_init: first             # y_{-1} = x_0 (cold: boundary features start at T_c(0))
+boundary: coolant-relative      # OnePole_tau(T_c) - T_c(t), OnePole_tau(T_a) - T_c(t)
+target: rise_over_coolant       # yhat = T_c(t) + ridge(features)
+alphas_logspace: [-9, 1, 21]    # per-sample ridge strength on z-scored features
+selection_profiles: [58]        # alpha per target chosen here
+selection_metric: linf_robust_after_burn_in

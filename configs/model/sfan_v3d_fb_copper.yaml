@@ -1,0 +1,67 @@
+# SFAN v3d + temperature-dependent copper loss (step 10 arm fb-copper): rpos + the copper temperature coefficient on the
+# model's own stator-winding output fed back with a one-step delay. Run variant: v3d-fb-copper (teacher forcing +
+# 100-epoch closed-loop fine-tune).
+# Keys mirror thermal.models.sfan.SFANConfig one to one (SFANConfig.from_yaml); every key below the step-10 block is
+# identical to configs/model/sfan_v3d.yaml (the base of the paired comparison: same seed -> same initial weights).
+# Step 10 = version A-fb, "temperature-dependent losses"; report: reports/step10_feedback_pilot.md.
+status: step 10 pilot arm (tested; adoption gate in reports/step10_feedback_pilot.md)
+
+# --- sizes ---------------------------------------------------------------------------------------
+n_phi: 14                       # phi = features.PHI_NAMES (max-abs scaled)
+K: 8                            # poles / time-scale tokens
+J: 6                            # loss channels (P_1 = i_s^2 anchored + 5 learned); step 2b: J 6 better than 4
+loss_hidden: 16                 # loss net 14 -> 16 (tanh) -> J-1 (sigmoid)
+
+# --- poles -------------------------------------------------------------------------
+tau0_init_s: null               # -> log-spaced over tau0_span_s: 30 s, 56 s, 1.7, 3.3, 6.1, 11.4, 21.3, 40 min
+tau0_span_s: [30.0, 2400.0]     # step 2b: the 100-min pole always collapsed to ~30 min, the 15-s pole rose to 30-60 s
+tau_min_s: 10.0                 # log tau0_k = log tau_min + cumsum(softplus(delta)); strict floor
+beta: 0.6931471805599453        # ln 2 (tau within x/: 2 of tau0); step-2 ablation: ln 3 = 1.0986122886681098
+schedule: true                  # false = constant poles (LTI / pfNDM-class variant)
+sched_phi_names: [motor_speed, n2, coolant]   # plan [|n|, n^2, T_c]; signed n (no Abs on the NPU)
+ts_s: 0.5
+
+# --- scan ----------------------------------------------------------------------------------------
+chunk: 128                      # chunk length L of the log-space scan (64-256)
+max_exponent: 60.0              # asserted: L * Ts / (tau_min * exp(-beta)) <= this (19.2 for L=128, ln 3)
+
+# --- structure switches (ablations) --------------------------------------------------------------
+hammerstein: true               # false = Wiener: filter phi with the K poles, then the loss net per pole
+anchored_copper: true           # false = all J channels learned
+attention: false                # same-size Dense readout of [phi, tokens] (step 3: wins the {58, 71} rule and test G)
+corrections: true               # false = no correction head (pure scheduled Foster spine)
+margin_head: true               # sigmoid margin mu (upper-bound head, version Q): y+ = stopgrad(y_pm) + OnePole_10s(M_max mu)
+pm_plus_row: false              # true = step-2a / probe-P1 5-row layout (signed pm+ query row; mu reads C_pm+)
+delayed_injection: true         # x_t = a_t x_t-1 + (1 - a_t) u_t-1, u_-1 = u_0 (states + correction low-pass); false = ZOH form
+
+# --- boundary / spine ----------------------------------------------------------------------------
+eta_init: -2.0                  # T_b = T_c + sigmoid(eta) (T_a - T_c), sigmoid(-2) = 0.12
+R_init_k: 2.0                   # initial residues R_o,k,j in K (stage-0 ridge warm start: SFAN.set_spine)
+R_init_total_k: 16.0            # R_init = 16 K / K (= 2 K at K 8; same initial DC gain per channel for every K)
+
+# --- attention head ----------------------------------------------------------------
+d_att: 8
+r_max_k: 10.0                   # corrections r = r_max tanh(.); step 2b: 87 % of 6 K used at the worst event
+tau_r_s: 10.0                   # one-pole low-pass of the corrections (keeps the model strictly proper)
+margin_max_k: 10.0              # M_max of the upper-bound margin M_max sigmoid(l)
+token_temp_scale_k: 20.0        # boundary token (b_k - T_c) / 20 K
+dense_hidden: null              # attention=false: null = width matching the attention parameter count
+zero_init_head: true            # readout starts at 0 (rho = 0, mu = 0.5)
+
+# --- loss-channel anchor / init protocols --------------------------------------------------------
+copper_phi_name: i_s2
+oracle_rule: lsq                # lsq: min-norm fit of all four outputs (step-2b tables)  |  pm: b_k = pm(0) - (R P0)_pm
+oracle_ridge: 0.001             # ridge of the lsq rule
+
+# --- step 10: temperature-dependent losses (version A-fb) ------------------------------
+copper_residue_nonneg: true     # R_o,k,1 = softplus(r_o,k) >= 0 for every output o and pole k (anchored copper channel)
+copper_temp_coeff: true         # P_1 = i~_s^2 (1 + alpha (T^_sw,t-1 - T_ref)), T^_sw,t-1 = own output one step earlier
+copper_alpha_max_per_k: 0.006   # alpha = alpha_max sigmoid(a) in (0, 0.006) per K: the bound of the copper feedback
+copper_alpha_init_per_k: 0.0039 # copper 0.39 %/K
+copper_t_ref_c: 20.0
+feedback_inputs: false          # (fb-all) delayed T^_sw, T^_pm as two extra inputs of the learned loss net
+feedback_scale_c: 180.0         # fed-back temperatures clamped to [-40, 180] degC (scaled by 180 degC for the loss net)
+feedback_t_min_c: -40.0
+feedback_t_max_c: 180.0
+feedback_max_passes: 60         # closed-loop evaluation: fixed point of the scan (== step loop), tol 1e-3 K
+feedback_tol_k: 0.001

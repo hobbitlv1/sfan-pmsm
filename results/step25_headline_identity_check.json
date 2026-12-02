@@ -1,0 +1,300 @@
+{
+ "pairs": [
+  {
+   "run": "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s0",
+   "runs": {
+    "done": {
+     "primary": "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s0",
+     "folders": [
+      "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s0",
+      "sfan__v3d-rpos__A_prime__cold__dg-slew1__s0",
+      "sfan__v3d-rpos__A_prime__oracle-pm__dg-slew1__s0"
+     ],
+     "wall_s": 1409.6057718000002,
+     "train_time_s": 1398.7206517000004,
+     "epochs_run": 800
+    },
+    "sha256_model": "151df9006bd83621c0a90028e6b133172b19f4f5f31e95e51b1dfc929afbf563",
+    "sha256_best": "5402289711a287e799d5b918c18d10615d66b3aae4640a7efeba42a5bb9ae41b"
+   },
+   "runs_minep800": {
+    "done": {
+     "primary": "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s0",
+     "folders": [
+      "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s0",
+      "sfan__v3d-rpos__A_prime__cold__dg-slew1__s0",
+      "sfan__v3d-rpos__A_prime__oracle-pm__dg-slew1__s0"
+     ],
+     "wall_s": 1316.5473194000006,
+     "train_time_s": 1308.7219968999998,
+     "epochs_run": 800
+    },
+    "sha256_model": "151df9006bd83621c0a90028e6b133172b19f4f5f31e95e51b1dfc929afbf563",
+    "sha256_best": "5402289711a287e799d5b918c18d10615d66b3aae4640a7efeba42a5bb9ae41b"
+   },
+   "model.pt": {
+    "keys_equal": true,
+    "tensors": 16,
+    "tensors_bit_equal": 16,
+    "largest_abs_difference": 0.0,
+    "config_equal": true,
+    "identical": true
+   },
+   "best.pt": {
+    "keys_equal": true,
+    "tensors": 16,
+    "tensors_bit_equal": 16,
+    "largest_abs_difference": 0.0,
+    "config_equal": true,
+    "identical": true
+   }
+  },
+  {
+   "run": "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s1",
+   "runs": {
+    "done": {
+     "primary": "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s1",
+     "folders": [
+      "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s1",
+      "sfan__v3d-rpos__A_prime__cold__dg-slew1__s1",
+      "sfan__v3d-rpos__A_prime__oracle-pm__dg-slew1__s1"
+     ],
+     "wall_s": 1411.0234280000004,
+     "train_time_s": 1400.0613662999995,
+     "epochs_run": 800
+    },
+    "sha256_model": "376b207a802437dbcf051814b7b28642154c2ea195c6f6df92d8367e2468da07",
+    "sha256_best": "b83d777946c379d73975a11c18528989a2efce6af6c43f461b238de5f7d7fa17"
+   },
+   "runs_minep800": {
+    "done": {
+     "primary": "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s1",
+     "folders": [
+      "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s1",
+      "sfan__v3d-rpos__A_prime__cold__dg-slew1__s1",
+      "sfan__v3d-rpos__A_prime__oracle-pm__dg-slew1__s1"
+     ],
+     "wall_s": 1316.7682380000006,
+     "train_time_s": 1308.8297450999999,
+     "epochs_run": 800
+    },
+    "sha256_model": "376b207a802437dbcf051814b7b28642154c2ea195c6f6df92d8367e2468da07",
+    "sha256_best": "b83d777946c379d73975a11c18528989a2efce6af6c43f461b238de5f7d7fa17"
+   },
+   "model.pt": {
+    "keys_equal": true,
+    "tensors": 16,
+    "tensors_bit_equal": 16,
+    "largest_abs_difference": 0.0,
+    "config_equal": true,
+    "identical": true
+   },
+   "best.pt": {
+    "keys_equal": true,
+    "tensors": 16,
+    "tensors_bit_equal": 16,
+    "largest_abs_difference": 0.0,
+    "config_equal": true,
+    "identical": true
+   }
+  },
+  {
+   "run": "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s2",
+   "runs": {
+    "done": {
+     "primary": "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s2",
+     "folders": [
+      "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s2",
+      "sfan__v3d-rpos__A_prime__cold__dg-slew1__s2",
+      "sfan__v3d-rpos__A_prime__oracle-pm__dg-slew1__s2"
+     ],
+     "wall_s": 1410.4170074000003,
+     "train_time_s": 1399.500814,
+     "epochs_run": 800
+    },
+    "sha256_model": "2a18c141b38994de549d5e0b3fa93add25b679d348f122d60311e269fc201c43",
+    "sha256_best": "4ebac566a006726d8a0744406c2545239a86cdba8f0c9eeb20e569dcb393e8ea"
+   },
+   "runs_minep800": {
+    "done": {
+     "primary": "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s2",
+     "folders": [
+      "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s2",
+      "sfan__v3d-rpos__A_prime__cold__dg-slew1__s2",
+      "sfan__v3d-rpos__A_prime__oracle-pm__dg-slew1__s2"
+     ],
+     "wall_s": 1303.3678682999998,
+     "train_time_s": 1295.2020159000003,
+     "epochs_run": 800
+    },
+    "sha256_model": "2a18c141b38994de549d5e0b3fa93add25b679d348f122d60311e269fc201c43",
+    "sha256_best": "4ebac566a006726d8a0744406c2545239a86cdba8f0c9eeb20e569dcb393e8ea"
+   },
+   "model.pt": {
+    "keys_equal": true,
+    "tensors": 16,
+    "tensors_bit_equal": 16,
+    "largest_abs_difference": 0.0,
+    "config_equal": true,
+    "identical": true
+   },
+   "best.pt": {
+    "keys_equal": true,
+    "tensors": 16,
+    "tensors_bit_equal": 16,
+    "largest_abs_difference": 0.0,
+    "config_equal": true,
+    "identical": true
+   }
+  },
+  {
+   "run": "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s0",
+   "runs": {
+    "done": {
+     "primary": "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s0",
+     "folders": [
+      "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s0",
+      "sfan__v3d-rpos__B_prime__cold__dg-slew1__s0",
+      "sfan__v3d-rpos__B_prime__oracle-pm__dg-slew1__s0"
+     ],
+     "wall_s": 679.6492100999994,
+     "train_time_s": 670.2748237000005,
+     "epochs_run": 330
+    },
+    "sha256_model": "93877b240a0791a4b2154793678914c701216f6ae852dbb9af1cc254464ce296",
+    "sha256_best": "f8ad4787e0c33ff4fb65504da39a6a9ec3105969cb29f2257165be557887446c"
+   },
+   "runs_minep800": {
+    "done": {
+     "primary": "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s0",
+     "folders": [
+      "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s0",
+      "sfan__v3d-rpos__B_prime__cold__dg-slew1__s0",
+      "sfan__v3d-rpos__B_prime__oracle-pm__dg-slew1__s0"
+     ],
+     "wall_s": 1382.7862850000001,
+     "train_time_s": 1376.5128392999995,
+     "epochs_run": 800
+    },
+    "sha256_model": "20844dfdb6a6146b2e4fd67476b05819ee7100eaa19ebb355f35cf183e3efe8b",
+    "sha256_best": "eb2c7b9f176e87ce8abeddf39f74770e35041c739af470ee39cabddcc17724cb"
+   },
+   "model.pt": {
+    "keys_equal": true,
+    "tensors": 16,
+    "tensors_bit_equal": 1,
+    "largest_abs_difference": 4.096070289611816,
+    "config_equal": true,
+    "identical": false
+   },
+   "best.pt": {
+    "keys_equal": true,
+    "tensors": 16,
+    "tensors_bit_equal": 1,
+    "largest_abs_difference": 4.096070289611816,
+    "config_equal": true,
+    "identical": false
+   }
+  },
+  {
+   "run": "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s1",
+   "runs": {
+    "done": {
+     "primary": "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s1",
+     "folders": [
+      "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s1",
+      "sfan__v3d-rpos__B_prime__cold__dg-slew1__s1",
+      "sfan__v3d-rpos__B_prime__oracle-pm__dg-slew1__s1"
+     ],
+     "wall_s": 1471.5257356000002,
+     "train_time_s": 1462.4323709,
+     "epochs_run": 800
+    },
+    "sha256_model": "0fef39e29bad42ea69bc91fcbdf4d307a06f3a342ce3737a87934455d5cbe2a4",
+    "sha256_best": "3f108f9f25c9059d535abe0d334c742618e1a582dc10f24e17746f6eee5601ac"
+   },
+   "runs_minep800": {
+    "done": {
+     "primary": "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s1",
+     "folders": [
+      "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s1",
+      "sfan__v3d-rpos__B_prime__cold__dg-slew1__s1",
+      "sfan__v3d-rpos__B_prime__oracle-pm__dg-slew1__s1"
+     ],
+     "wall_s": 1366.6050176000008,
+     "train_time_s": 1360.8507771999994,
+     "epochs_run": 800
+    },
+    "sha256_model": "0fef39e29bad42ea69bc91fcbdf4d307a06f3a342ce3737a87934455d5cbe2a4",
+    "sha256_best": "3f108f9f25c9059d535abe0d334c742618e1a582dc10f24e17746f6eee5601ac"
+   },
+   "model.pt": {
+    "keys_equal": true,
+    "tensors": 16,
+    "tensors_bit_equal": 16,
+    "largest_abs_difference": 0.0,
+    "config_equal": true,
+    "identical": true
+   },
+   "best.pt": {
+    "keys_equal": true,
+    "tensors": 16,
+    "tensors_bit_equal": 16,
+    "largest_abs_difference": 0.0,
+    "config_equal": true,
+    "identical": true
+   }
+  },
+  {
+   "run": "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s2",
+   "runs": {
+    "done": {
+     "primary": "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s2",
+     "folders": [
+      "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s2",
+      "sfan__v3d-rpos__B_prime__cold__dg-slew1__s2",
+      "sfan__v3d-rpos__B_prime__oracle-pm__dg-slew1__s2"
+     ],
+     "wall_s": 1469.8271474000003,
+     "train_time_s": 1460.7953205999993,
+     "epochs_run": 800
+    },
+    "sha256_model": "7cc4c77ffab67b51b54523eaff53b3cb2b5ffa0b18261cfa1eaf08343fa16455",
+    "sha256_best": "793ad651b4ade10cca53fa585101de0d0804b3c31c76c4b6590f1749ecd133e2"
+   },
+   "runs_minep800": {
+    "done": {
+     "primary": "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s2",
+     "folders": [
+      "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s2",
+      "sfan__v3d-rpos__B_prime__cold__dg-slew1__s2",
+      "sfan__v3d-rpos__B_prime__oracle-pm__dg-slew1__s2"
+     ],
+     "wall_s": 1338.4736838999997,
+     "train_time_s": 1333.2617100999996,
+     "epochs_run": 800
+    },
+    "sha256_model": "7cc4c77ffab67b51b54523eaff53b3cb2b5ffa0b18261cfa1eaf08343fa16455",
+    "sha256_best": "793ad651b4ade10cca53fa585101de0d0804b3c31c76c4b6590f1749ecd133e2"
+   },
+   "model.pt": {
+    "keys_equal": true,
+    "tensors": 16,
+    "tensors_bit_equal": 16,
+    "largest_abs_difference": 0.0,
+    "config_equal": true,
+    "identical": true
+   },
+   "best.pt": {
+    "keys_equal": true,
+    "tensors": 16,
+    "tensors_bit_equal": 16,
+    "largest_abs_difference": 0.0,
+    "config_equal": true,
+    "identical": true
+   }
+  }
+ ],
+ "torch": "2.10.0+cu128",
+ "read": "on the RTX PC, clone at commit 95bbb87 (run folders are not under version control)"
+}

@@ -1,0 +1,73 @@
+# SFAN: Scheduled-Foster Attention Network (model code: src/thermal/models/sfan.py, step 2a).
+# Keys mirror thermal.models.sfan.SFANConfig one to one (SFANConfig.from_yaml); defaults = plan values.
+# tests/test_sfan.py::test_model_configs_match_code_defaults asserts this file == the code defaults.
+status: step 2b defaults (delayed injection, 4 query rows + margin, oracle rule lsq); trained in step 2b
+
+# --- sizes ---------------------------------------------------------------------------------------
+n_phi: 14                       # phi = features.PHI_NAMES (max-abs scaled)
+K: 8                            # poles / time-scale tokens
+J: 4                            # loss channels (P_1 = i_s^2 anchored + 3 learned)
+loss_hidden: 16                 # loss net 14 -> 16 (tanh) -> J-1 (sigmoid)
+
+# --- poles -------------------------------------------------------------------------
+tau0_init_s: [15, 40, 120, 300, 720, 1500, 3000, 6000]   # 15 s, 40 s, 2, 5, 12, 25, 50, 100 min
+tau0_span_s: null               # (lo, hi) s: K poles log-spaced, used when tau0_init_s is null (step 3, sfan_v3.yaml)
+tau_min_s: 10.0                 # log tau0_k = log tau_min + cumsum(softplus(delta)); strict floor
+beta: 0.6931471805599453        # ln 2 (tau within x/: 2 of tau0); step-2 ablation: ln 3 = 1.0986122886681098
+schedule: true                  # false = constant poles (LTI / pfNDM-class variant)
+sched_phi_names: [motor_speed, n2, coolant]   # plan [|n|, n^2, T_c]; signed n (no Abs on the NPU)
+ts_s: 0.5
+
+# --- scan ----------------------------------------------------------------------------------------
+chunk: 128                      # chunk length L of the log-space scan (64-256)
+max_exponent: 60.0              # asserted: L * Ts / (tau_min * exp(-beta)) <= this (19.2 for L=128, ln 3)
+
+# --- structure switches (ablations) --------------------------------------------------------------
+hammerstein: true               # false = Wiener: filter phi with the K poles, then the loss net per pole
+anchored_copper: true           # false = all J channels learned
+attention: true                 # false = same-size Dense readout of [phi, tokens]
+corrections: true               # false = no correction head (pure scheduled Foster spine)
+margin_head: true               # sigmoid margin mu (upper-bound head, version Q): y+ = stopgrad(y_pm) + OnePole_10s(M_max mu)
+pm_plus_row: false              # true = step-2a / probe-P1 5-row layout (signed pm+ query row; mu reads C_pm+)
+delayed_injection: true         # x_t = a_t x_t-1 + (1 - a_t) u_t-1, u_-1 = u_0 (states + correction low-pass); false = ZOH form
+
+# --- boundary / spine ----------------------------------------------------------------------------
+eta_init: -2.0                  # T_b = T_c + sigmoid(eta) (T_a - T_c), sigmoid(-2) = 0.12
+R_init_k: 2.0                   # initial residues R_o,k,j in K (stage-0 ridge warm start: SFAN.set_spine)
+R_init_total_k: null            # set: R_init = R_init_total_k / K (same initial DC gain per channel for every K; step 3)
+
+# --- attention head ----------------------------------------------------------------
+d_att: 8
+r_max_k: 6.0                    # corrections r = r_max tanh(.)
+tau_r_s: 10.0                   # one-pole low-pass of the corrections (keeps the model strictly proper)
+margin_max_k: 10.0              # M_max of the upper-bound margin M_max sigmoid(l)
+token_temp_scale_k: 20.0        # boundary token (b_k - T_c) / 20 K
+dense_hidden: null              # attention=false: null = width matching the attention parameter count
+zero_init_head: true            # readout starts at 0 (rho = 0, mu = 0.5)
+
+# --- loss-channel anchor / init protocols --------------------------------------------------------
+copper_phi_name: i_s2
+oracle_rule: lsq                # lsq: min-norm fit of all four outputs (step-2b tables)  |  pm: b_k = pm(0) - (R P0)_pm
+oracle_ridge: 0.001             # ridge of the lsq rule
+
+# --- step 3: stator-sensor version S1 --------------------------------------------------
+extra_phi_names: []             # e.g. [stator_winding]: measured T_sw (slew-limited 1 K/step) / sensor_scale_c, appended to phi
+sensor_scale_c: 180.0           # physical scale of a temperature-sensor phi channel (insulation class H)
+
+# --- step 3: drift-correction state ---------------------------------------------
+drift: false                    # e_t = lambda (1 - kappa_t-1) e_t-1 + kappa_t-1 (z_t-1 - m_pm,t-1); y_pm = m_pm + e_t
+drift_tau_obs_min_s: 600.0      # kappa_max = Ts / tau_obs_min
+drift_z_max_k: 60.0             # z = T_c + Z_max tanh(w_z tanh(W_z phi + b_z) + c_z)
+drift_hidden: 8                 # hidden width of the pseudo-measurement net
+drift_lambda_tau_s: 3600.0      # leak lambda = exp(-Ts / 60 min)
+drift_kappa_init_frac: 0.1      # kappa = kappa_max sigmoid(w_k phi + c_k) starts at 0.1 kappa_max
+drift_z_inputs: phi             # phi (plan form) | phi_m (residual form: z also reads (m_pm - T_c) / Z_max)
+drift_masked_phi: []            # phi channels hidden from the drift net (flux-proxy observability ablation)
+drift_gain_schedule: none       # none (plan form) | init: gain x init uncertainty q (cold 1, oracle 0), q_t = r q_t-1, leak = r
+drift_init_tau_s: 1800.0        # init schedule: r = exp(-Ts / tau)
+
+# --- step 3: stator-sensor version S2: neural observer ---------------------------------
+observer: false                 # s, b += g(phi_t-1) l * (T_sw,meas,t-1 - T^_sw,t-1); step loop (no parallel scan)
+observer_tau_min_s: 300.0       # boundary-state gain bound per step Ts / tau
+observer_s_scale_k: 20.0        # loss-state gain bound = boundary bound / scale [1/K]
+observer_sensor: stator_winding # measured output used by the observer

@@ -1,0 +1,4658 @@
+{
+ "plan": "71.23 (tab:retrained for the headline form), 71.5 last paragraph (verdicts by the larger-sd rule)",
+ "stage": "collect",
+ "time": "",
+ "variant": "v3d-rpos",
+ "inputs": {
+  "baselines": "reports/step17_baselines.json",
+  "headline": "reports/step25_headline_tables.json",
+  "tex": "paper/symmetry/main.tex",
+  "reports": "reports"
+ },
+ "selfcheck": {
+  "status": "pass",
+  "counts": {
+   "record_classes": 120,
+   "sfan_cells": 18,
+   "baseline_values": 78,
+   "verdict_cells": 78,
+   "bold_marks": 12,
+   "rf_fixed_equals_searched": 6,
+   "sentence_claims": 15
+  }
+ },
+ "headline_record": {
+  "time": "",
+  "host": "windows-pc",
+  "command": "collect",
+  "exit_code": 0,
+  "missing": [],
+  "cross_check_status": "MATCH"
+ },
+ "rule": "pilot.compare(baseline per-seed values, SFAN per-seed values): a baseline is 'better' / 'worse' than SFAN v3d when the difference of the seed means exceeds the larger of the two seed sds (ddof 0), else 'tie'; measured-start columns against SFAN v3d f0-rest, zero-start columns against SFAN v3d cold; bold: every stored row of the class worse.",
+ "sfan_cells": [
+  {
+   "cell": "C | measured | SFAN v3d | rotor MSE",
+   "fold": "C",
+   "class": "measured",
+   "column": "SFAN v3d",
+   "start": "f0-rest",
+   "metric": "pm_mse",
+   "new": "0.49 +- 0.05",
+   "submitted": "0.50 +- 0.06",
+   "same": false,
+   "new_values": {
+    "per_seed": [
+     0.5085577609994295,
+     0.5485825499884628,
+     0.42477638341670193
+    ],
+    "mean": 0.4939722314681981,
+    "sd": 0.051585172120668335,
+    "printed": "0.49 +- 0.05"
+   },
+   "submitted_values": {
+    "per_seed": [
+     0.4998360716102983,
+     0.5657656349136031,
+     0.4277536012386069
+    ],
+    "mean": 0.4977851025875028,
+    "sd": 0.05636183824318497,
+    "printed": "0.50 +- 0.06"
+   },
+   "source_new": {
+    "file": "reports/step25_headline_tables.json",
+    "cell": "rules.f0-rest.pm_mse.C",
+    "key": "values.per_seed",
+    "its_source": {
+     "file": "reports/step17_size_ladder.json",
+     "keys": [
+      "folds.C.rungs.default.per_seed[f0-rest].pooled_mse"
+     ],
+     "function": "scripts/17_size_ladder.py read -> thermal.eval.size_ladder.read (ensemble.headline_row, split test); seeds by 11_start_rule.ms (ddof 0)"
+    }
+   },
+   "source_submitted": {
+    "file": "reports/step17_baselines.json",
+    "key": "sfan.folds.C.per_seed[SFAN v3d, f0-rest (declared comparable, \u00a736.15)].test[*].pooled_mse"
+   }
+  },
+  {
+   "cell": "C | measured | SFAN v3d | worst case",
+   "fold": "C",
+   "class": "measured",
+   "column": "SFAN v3d",
+   "start": "f0-rest",
+   "metric": "pm_linf",
+   "new": "3.25 +- 0.23",
+   "submitted": "3.30 +- 0.11",
+   "same": false,
+   "new_values": {
+    "per_seed": [
+     3.3405303955078125,
+     3.48333740234375,
+     2.9379425048828125
+    ],
+    "mean": 3.253936767578125,
+    "sd": 0.23092241242839623,
+    "printed": "3.25 +- 0.23"
+   },
+   "submitted_values": {
+    "per_seed": [
+     3.3535842895507812,
+     3.3964996337890625,
+     3.14593505859375
+    ],
+    "mean": 3.2986729939778647,
+    "sd": 0.10941386070580521,
+    "printed": "3.30 +- 0.11"
+   },
+   "source_new": {
+    "file": "reports/step25_headline_tables.json",
+    "cell": "rules.f0-rest.pm_linf.C",
+    "key": "values.per_seed",
+    "its_source": {
+     "file": "reports/step17_size_ladder.json",
+     "keys": [
+      "folds.C.rungs.default.per_seed[f0-rest].linf_max"
+     ],
+     "function": "scripts/17_size_ladder.py read -> thermal.eval.size_ladder.read (ensemble.headline_row, split test); seeds by 11_start_rule.ms (ddof 0)"
+    }
+   },
+   "source_submitted": {
+    "file": "reports/step17_baselines.json",
+    "key": "sfan.folds.C.per_seed[SFAN v3d, f0-rest (declared comparable, \u00a736.15)].test[*].linf_max"
+   }
+  },
+  {
+   "cell": "C | measured | SFAN v3d, lsq | rotor MSE",
+   "fold": "C",
+   "class": "measured",
+   "column": "SFAN v3d, lsq",
+   "start": "lsq",
+   "metric": "pm_mse",
+   "new": "0.81 +- 0.06",
+   "submitted": "0.80 +- 0.05",
+   "same": false,
+   "new_values": {
+    "per_seed": [
+     0.8722842499308788,
+     0.8246907312572622,
+     0.7380121839614773
+    ],
+    "mean": 0.811662388383206,
+    "sd": 0.05558507121794369,
+    "printed": "0.81 +- 0.06"
+   },
+   "submitted_values": {
+    "per_seed": [
+     0.8327362838056811,
+     0.8381996334200795,
+     0.7373370178695002
+    ],
+    "mean": 0.8027576450317536,
+    "sd": 0.04631310751093554,
+    "printed": "0.80 +- 0.05"
+   },
+   "source_new": {
+    "file": "reports/step25_headline_tables.json",
+    "cell": "rules.lsq.pm_mse.C",
+    "key": "values.per_seed",
+    "its_source": {
+     "root": "reports/runs",
+     "folders": [
+      "sfan__v3d-rpos__C__oracle__dg-slew1__s0",
+      "sfan__v3d-rpos__C__oracle__dg-slew1__s1",
+      "sfan__v3d-rpos__C__oracle__dg-slew1__s2"
+     ],
+     "split": "test",
+     "field": "pooled_mse",
+     "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+    }
+   },
+   "source_submitted": {
+    "file": "reports/step17_baselines.json",
+    "key": "sfan.folds.C.per_seed[SFAN v3d, lsq (previous declared rule)].test[*].pooled_mse"
+   }
+  },
+  {
+   "cell": "C | measured | SFAN v3d, lsq | worst case",
+   "fold": "C",
+   "class": "measured",
+   "column": "SFAN v3d, lsq",
+   "start": "lsq",
+   "metric": "pm_linf",
+   "new": "7.02 +- 1.29",
+   "submitted": "7.11 +- 0.99",
+   "same": false,
+   "new_values": {
+    "per_seed": [
+     8.231250762939453,
+     5.236724853515625,
+     7.595249176025391
+    ],
+    "mean": 7.021074930826823,
+    "sd": 1.288164948920145,
+    "printed": "7.02 +- 1.29"
+   },
+   "submitted_values": {
+    "per_seed": [
+     8.092723846435547,
+     5.765872955322266,
+     7.4850616455078125
+    ],
+    "mean": 7.114552815755208,
+    "sd": 0.9853988573371871,
+    "printed": "7.11 +- 0.99"
+   },
+   "source_new": {
+    "file": "reports/step25_headline_tables.json",
+    "cell": "rules.lsq.pm_linf.C",
+    "key": "values.per_seed",
+    "its_source": {
+     "root": "reports/runs",
+     "folders": [
+      "sfan__v3d-rpos__C__oracle__dg-slew1__s0",
+      "sfan__v3d-rpos__C__oracle__dg-slew1__s1",
+      "sfan__v3d-rpos__C__oracle__dg-slew1__s2"
+     ],
+     "split": "test",
+     "field": "linf_max",
+     "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+    }
+   },
+   "source_submitted": {
+    "file": "reports/step17_baselines.json",
+    "key": "sfan.folds.C.per_seed[SFAN v3d, lsq (previous declared rule)].test[*].linf_max"
+   }
+  },
+  {
+   "cell": "C | zero | SFAN v3d | rotor MSE",
+   "fold": "C",
+   "class": "zero",
+   "column": "SFAN v3d",
+   "start": "cold",
+   "metric": "pm_mse",
+   "new": "7.88 +- 0.20",
+   "submitted": "7.88 +- 0.19",
+   "same": false,
+   "new_values": {
+    "per_seed": [
+     7.660289013318941,
+     8.14461547042975,
+     7.828231026722
+    ],
+    "mean": 7.877711836823564,
+    "sd": 0.20079723137302355,
+    "printed": "7.88 +- 0.20"
+   },
+   "submitted_values": {
+    "per_seed": [
+     7.691448628715761,
+     8.12950675945889,
+     7.807907538409945
+    ],
+    "mean": 7.876287642194865,
+    "sd": 0.1852576771648405,
+    "printed": "7.88 +- 0.19"
+   },
+   "source_new": {
+    "file": "reports/step25_headline_tables.json",
+    "cell": "rules.cold.pm_mse.C",
+    "key": "values.per_seed",
+    "its_source": {
+     "root": "reports/runs",
+     "folders": [
+      "sfan__v3d-rpos__C__cold__dg-slew1__s0",
+      "sfan__v3d-rpos__C__cold__dg-slew1__s1",
+      "sfan__v3d-rpos__C__cold__dg-slew1__s2"
+     ],
+     "split": "test",
+     "field": "pooled_mse",
+     "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+    }
+   },
+   "source_submitted": {
+    "file": "reports/step17_baselines.json",
+    "key": "sfan.folds.C.per_seed[SFAN v3d, cold].test[*].pooled_mse"
+   }
+  },
+  {
+   "cell": "C | zero | SFAN v3d | worst case",
+   "fold": "C",
+   "class": "zero",
+   "column": "SFAN v3d",
+   "start": "cold",
+   "metric": "pm_linf",
+   "new": "30.53 +- 0.06",
+   "submitted": "30.56 +- 0.05",
+   "same": false,
+   "new_values": {
+    "per_seed": [
+     30.596527099609375,
+     30.531396865844727,
+     30.45832633972168
+    ],
+    "mean": 30.52875010172526,
+    "sd": 0.056451256428959276,
+    "printed": "30.53 +- 0.06"
+   },
+   "submitted_values": {
+    "per_seed": [
+     30.606319427490234,
+     30.581802368164062,
+     30.48223876953125
+    ],
+    "mean": 30.556786855061848,
+    "sd": 0.05365528455929811,
+    "printed": "30.56 +- 0.05"
+   },
+   "source_new": {
+    "file": "reports/step25_headline_tables.json",
+    "cell": "rules.cold.pm_linf.C",
+    "key": "values.per_seed",
+    "its_source": {
+     "root": "reports/runs",
+     "folders": [
+      "sfan__v3d-rpos__C__cold__dg-slew1__s0",
+      "sfan__v3d-rpos__C__cold__dg-slew1__s1",
+      "sfan__v3d-rpos__C__cold__dg-slew1__s2"
+     ],
+     "split": "test",
+     "field": "linf_max",
+     "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+    }
+   },
+   "source_submitted": {
+    "file": "reports/step17_baselines.json",
+    "key": "sfan.folds.C.per_seed[SFAN v3d, cold].test[*].linf_max"
+   }
+  },
+  {
+   "cell": "A' | measured | SFAN v3d | rotor MSE",
+   "fold": "A_prime",
+   "class": "measured",
+   "column": "SFAN v3d",
+   "start": "f0-rest",
+   "metric": "pm_mse",
+   "new": "1.07 +- 0.05",
+   "submitted": "1.02 +- 0.07",
+   "same": false,
+   "new_values": {
+    "per_seed": [
+     1.0560394142861014,
+     1.017386278621295,
+     1.131885763022585
+    ],
+    "mean": 1.0684371519766607,
+    "sd": 0.04755916250260117,
+    "printed": "1.07 +- 0.05"
+   },
+   "submitted_values": {
+    "per_seed": [
+     0.9911902787034857,
+     0.9475741685411586,
+     1.1100565568662304
+    ],
+    "mean": 1.0162736680369582,
+    "sd": 0.06866349803835989,
+    "printed": "1.02 +- 0.07"
+   },
+   "source_new": {
+    "file": "reports/step25_headline_tables.json",
+    "cell": "rules.f0-rest.pm_mse.A_prime",
+    "key": "values.per_seed",
+    "its_source": {
+     "file": "reports/step17_size_ladder.json",
+     "keys": [
+      "folds.A_prime.rungs.default.per_seed[f0-rest].pooled_mse"
+     ],
+     "function": "scripts/17_size_ladder.py read -> thermal.eval.size_ladder.read (ensemble.headline_row, split test); seeds by 11_start_rule.ms (ddof 0)"
+    }
+   },
+   "source_submitted": {
+    "file": "reports/step17_baselines.json",
+    "key": "sfan.folds.A_prime.per_seed[SFAN v3d, f0-rest (declared comparable, \u00a736.15)].test[*].pooled_mse"
+   }
+  },
+  {
+   "cell": "A' | measured | SFAN v3d | worst case",
+   "fold": "A_prime",
+   "class": "measured",
+   "column": "SFAN v3d",
+   "start": "f0-rest",
+   "metric": "pm_linf",
+   "new": "5.52 +- 0.15",
+   "submitted": "5.67 +- 0.19",
+   "same": false,
+   "new_values": {
+    "per_seed": [
+     5.345130920410156,
+     5.500404357910156,
+     5.714912414550781
+    ],
+    "mean": 5.520149230957031,
+    "sd": 0.15160691136608553,
+    "printed": "5.52 +- 0.15"
+   },
+   "submitted_values": {
+    "per_seed": [
+     5.485565185546875,
+     5.590728759765625,
+     5.929634094238281
+    ],
+    "mean": 5.668642679850261,
+    "sd": 0.1894768818331326,
+    "printed": "5.67 +- 0.19"
+   },
+   "source_new": {
+    "file": "reports/step25_headline_tables.json",
+    "cell": "rules.f0-rest.pm_linf.A_prime",
+    "key": "values.per_seed",
+    "its_source": {
+     "file": "reports/step17_size_ladder.json",
+     "keys": [
+      "folds.A_prime.rungs.default.per_seed[f0-rest].linf_max"
+     ],
+     "function": "scripts/17_size_ladder.py read -> thermal.eval.size_ladder.read (ensemble.headline_row, split test); seeds by 11_start_rule.ms (ddof 0)"
+    }
+   },
+   "source_submitted": {
+    "file": "reports/step17_baselines.json",
+    "key": "sfan.folds.A_prime.per_seed[SFAN v3d, f0-rest (declared comparable, \u00a736.15)].test[*].linf_max"
+   }
+  },
+  {
+   "cell": "A' | measured | SFAN v3d, lsq | rotor MSE",
+   "fold": "A_prime",
+   "class": "measured",
+   "column": "SFAN v3d, lsq",
+   "start": "lsq",
+   "metric": "pm_mse",
+   "new": "1.03 +- 0.06",
+   "submitted": "0.99 +- 0.07",
+   "same": false,
+   "new_values": {
+    "per_seed": [
+     1.0215899300685287,
+     0.9686460975000737,
+     1.104031016800218
+    ],
+    "mean": 1.03142234812294,
+    "sd": 0.05570623200967847,
+    "printed": "1.03 +- 0.06"
+   },
+   "submitted_values": {
+    "per_seed": [
+     0.9635751860250789,
+     0.9208992769359314,
+     1.077613754580282
+    ],
+    "mean": 0.9873627391804307,
+    "sd": 0.06615256427216523,
+    "printed": "0.99 +- 0.07"
+   },
+   "source_new": {
+    "file": "reports/step25_headline_tables.json",
+    "cell": "rules.lsq.pm_mse.A_prime",
+    "key": "values.per_seed",
+    "its_source": {
+     "root": "reports/runs_minep800",
+     "folders": [
+      "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s0",
+      "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s1",
+      "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s2"
+     ],
+     "split": "test",
+     "field": "pooled_mse",
+     "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+    }
+   },
+   "source_submitted": {
+    "file": "reports/step17_baselines.json",
+    "key": "sfan.folds.A_prime.per_seed[SFAN v3d, lsq (previous declared rule)].test[*].pooled_mse"
+   }
+  },
+  {
+   "cell": "A' | measured | SFAN v3d, lsq | worst case",
+   "fold": "A_prime",
+   "class": "measured",
+   "column": "SFAN v3d, lsq",
+   "start": "lsq",
+   "metric": "pm_linf",
+   "new": "5.51 +- 0.15",
+   "submitted": "5.65 +- 0.19",
+   "same": false,
+   "new_values": {
+    "per_seed": [
+     5.3210296630859375,
+     5.5035247802734375,
+     5.6947479248046875
+    ],
+    "mean": 5.5064341227213545,
+    "sd": 0.15258371033770385,
+    "printed": "5.51 +- 0.15"
+   },
+   "submitted_values": {
+    "per_seed": [
+     5.459808349609375,
+     5.5852508544921875,
+     5.910675048828125
+    ],
+    "mean": 5.6519114176432295,
+    "sd": 0.1900051194500001,
+    "printed": "5.65 +- 0.19"
+   },
+   "source_new": {
+    "file": "reports/step25_headline_tables.json",
+    "cell": "rules.lsq.pm_linf.A_prime",
+    "key": "values.per_seed",
+    "its_source": {
+     "root": "reports/runs_minep800",
+     "folders": [
+      "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s0",
+      "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s1",
+      "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s2"
+     ],
+     "split": "test",
+     "field": "linf_max",
+     "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+    }
+   },
+   "source_submitted": {
+    "file": "reports/step17_baselines.json",
+    "key": "sfan.folds.A_prime.per_seed[SFAN v3d, lsq (previous declared rule)].test[*].linf_max"
+   }
+  },
+  {
+   "cell": "A' | zero | SFAN v3d | rotor MSE",
+   "fold": "A_prime",
+   "class": "zero",
+   "column": "SFAN v3d",
+   "start": "cold",
+   "metric": "pm_mse",
+   "new": "1.60 +- 0.08",
+   "submitted": "1.52 +- 0.09",
+   "same": false,
+   "new_values": {
+    "per_seed": [
+     1.568636604396045,
+     1.523208516630557,
+     1.7049460453523755
+    ],
+    "mean": 1.5989303887929924,
+    "sd": 0.07722442345223439,
+    "printed": "1.60 +- 0.08"
+   },
+   "submitted_values": {
+    "per_seed": [
+     1.4734613495005884,
+     1.430317023658958,
+     1.642838658776893
+    ],
+    "mean": 1.5155390106454798,
+    "sd": 0.09172152972946034,
+    "printed": "1.52 +- 0.09"
+   },
+   "source_new": {
+    "file": "reports/step25_headline_tables.json",
+    "cell": "rules.cold.pm_mse.A_prime",
+    "key": "values.per_seed",
+    "its_source": {
+     "root": "reports/runs_minep800",
+     "folders": [
+      "sfan__v3d-rpos__A_prime__cold__dg-slew1__s0",
+      "sfan__v3d-rpos__A_prime__cold__dg-slew1__s1",
+      "sfan__v3d-rpos__A_prime__cold__dg-slew1__s2"
+     ],
+     "split": "test",
+     "field": "pooled_mse",
+     "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+    }
+   },
+   "source_submitted": {
+    "file": "reports/step17_baselines.json",
+    "key": "sfan.folds.A_prime.per_seed[SFAN v3d, cold].test[*].pooled_mse"
+   }
+  },
+  {
+   "cell": "A' | zero | SFAN v3d | worst case",
+   "fold": "A_prime",
+   "class": "zero",
+   "column": "SFAN v3d",
+   "start": "cold",
+   "metric": "pm_linf",
+   "new": "9.67 +- 0.41",
+   "submitted": "9.61 +- 0.32",
+   "same": false,
+   "new_values": {
+    "per_seed": [
+     9.093673706054688,
+     9.92569351196289,
+     9.999015808105469
+    ],
+    "mean": 9.672794342041016,
+    "sd": 0.4105927203826292,
+    "printed": "9.67 +- 0.41"
+   },
+   "submitted_values": {
+    "per_seed": [
+     9.171367645263672,
+     9.741279602050781,
+     9.915184020996094
+    ],
+    "mean": 9.60927708943685,
+    "sd": 0.3176834878766625,
+    "printed": "9.61 +- 0.32"
+   },
+   "source_new": {
+    "file": "reports/step25_headline_tables.json",
+    "cell": "rules.cold.pm_linf.A_prime",
+    "key": "values.per_seed",
+    "its_source": {
+     "root": "reports/runs_minep800",
+     "folders": [
+      "sfan__v3d-rpos__A_prime__cold__dg-slew1__s0",
+      "sfan__v3d-rpos__A_prime__cold__dg-slew1__s1",
+      "sfan__v3d-rpos__A_prime__cold__dg-slew1__s2"
+     ],
+     "split": "test",
+     "field": "linf_max",
+     "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+    }
+   },
+   "source_submitted": {
+    "file": "reports/step17_baselines.json",
+    "key": "sfan.folds.A_prime.per_seed[SFAN v3d, cold].test[*].linf_max"
+   }
+  },
+  {
+   "cell": "B' | measured | SFAN v3d | rotor MSE",
+   "fold": "B_prime",
+   "class": "measured",
+   "column": "SFAN v3d",
+   "start": "f0-rest",
+   "metric": "pm_mse",
+   "new": "0.76 +- 0.09",
+   "submitted": "0.74 +- 0.08",
+   "same": false,
+   "new_values": {
+    "per_seed": [
+     0.664621908009666,
+     0.7398372515340481,
+     0.887239100904106
+    ],
+    "mean": 0.7638994201492734,
+    "sd": 0.09246204486851427,
+    "printed": "0.76 +- 0.09"
+   },
+   "submitted_values": {
+    "per_seed": [
+     0.6738141413859574,
+     0.6990653677420889,
+     0.8484214921786892
+    ],
+    "mean": 0.7404336671022452,
+    "sd": 0.07705164450625591,
+    "printed": "0.74 +- 0.08"
+   },
+   "source_new": {
+    "file": "reports/step25_headline_tables.json",
+    "cell": "rules.f0-rest.pm_mse.B_prime",
+    "key": "values.per_seed",
+    "its_source": {
+     "file": "reports/step25_headline_bprime.json",
+     "keys": [
+      "pm_mse_2hz"
+     ],
+     "function": "scripts/25_headline_bprime_read.py read (ensemble.headline_row, splits test and test@0.25Hz); seeds by 11_start_rule.ms (ddof 0)"
+    }
+   },
+   "source_submitted": {
+    "file": "reports/step17_baselines.json",
+    "key": "sfan.folds.B_prime.per_seed[SFAN v3d, f0-rest (declared comparable, \u00a736.15)].test[*].pooled_mse"
+   }
+  },
+  {
+   "cell": "B' | measured | SFAN v3d | worst case",
+   "fold": "B_prime",
+   "class": "measured",
+   "column": "SFAN v3d",
+   "start": "f0-rest",
+   "metric": "pm_linf",
+   "new": "4.40 +- 0.09",
+   "submitted": "4.28 +- 0.17",
+   "same": false,
+   "new_values": {
+    "per_seed": [
+     4.469715118408203,
+     4.443538665771484,
+     4.271816253662109
+    ],
+    "mean": 4.395023345947266,
+    "sd": 0.08777354331909228,
+    "printed": "4.40 +- 0.09"
+   },
+   "submitted_values": {
+    "per_seed": [
+     4.458614349365234,
+     4.3322601318359375,
+     4.040901184082031
+    ],
+    "mean": 4.277258555094401,
+    "sd": 0.17490940930620721,
+    "printed": "4.28 +- 0.17"
+   },
+   "source_new": {
+    "file": "reports/step25_headline_tables.json",
+    "cell": "rules.f0-rest.pm_linf.B_prime",
+    "key": "values.per_seed",
+    "its_source": {
+     "file": "reports/step25_headline_bprime.json",
+     "keys": [
+      "pm_linf_2hz"
+     ],
+     "function": "scripts/25_headline_bprime_read.py read (ensemble.headline_row, splits test and test@0.25Hz); seeds by 11_start_rule.ms (ddof 0)"
+    }
+   },
+   "source_submitted": {
+    "file": "reports/step17_baselines.json",
+    "key": "sfan.folds.B_prime.per_seed[SFAN v3d, f0-rest (declared comparable, \u00a736.15)].test[*].linf_max"
+   }
+  },
+  {
+   "cell": "B' | measured | SFAN v3d, lsq | rotor MSE",
+   "fold": "B_prime",
+   "class": "measured",
+   "column": "SFAN v3d, lsq",
+   "start": "lsq",
+   "metric": "pm_mse",
+   "new": "0.79 +- 0.07",
+   "submitted": "0.77 +- 0.06",
+   "same": false,
+   "new_values": {
+    "per_seed": [
+     0.7190627110707497,
+     0.7747789600008533,
+     0.8864324681042431
+    ],
+    "mean": 0.7934247130586153,
+    "sd": 0.06958882560047956,
+    "printed": "0.79 +- 0.07"
+   },
+   "submitted_values": {
+    "per_seed": [
+     0.7160949930586098,
+     0.744883268885064,
+     0.8623749245346775
+    ],
+    "mean": 0.7744510621594504,
+    "sd": 0.06327266596510904,
+    "printed": "0.77 +- 0.06"
+   },
+   "source_new": {
+    "file": "reports/step25_headline_tables.json",
+    "cell": "rules.lsq.pm_mse.B_prime",
+    "key": "values.per_seed",
+    "its_source": {
+     "root": "reports/runs_minep800",
+     "folders": [
+      "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s0",
+      "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s1",
+      "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s2"
+     ],
+     "split": "test",
+     "field": "pooled_mse",
+     "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+    }
+   },
+   "source_submitted": {
+    "file": "reports/step17_baselines.json",
+    "key": "sfan.folds.B_prime.per_seed[SFAN v3d, lsq (previous declared rule)].test[*].pooled_mse"
+   }
+  },
+  {
+   "cell": "B' | measured | SFAN v3d, lsq | worst case",
+   "fold": "B_prime",
+   "class": "measured",
+   "column": "SFAN v3d, lsq",
+   "start": "lsq",
+   "metric": "pm_linf",
+   "new": "4.96 +- 0.14",
+   "submitted": "4.96 +- 0.22",
+   "same": false,
+   "new_values": {
+    "per_seed": [
+     4.760337829589844,
+     5.052959442138672,
+     5.0695343017578125
+    ],
+    "mean": 4.960943857828776,
+    "sd": 0.1420111859847621,
+    "printed": "4.96 +- 0.14"
+   },
+   "submitted_values": {
+    "per_seed": [
+     4.6675262451171875,
+     5.003639221191406,
+     5.195713043212891
+    ],
+    "mean": 4.955626169840495,
+    "sd": 0.2182876744812782,
+    "printed": "4.96 +- 0.22"
+   },
+   "source_new": {
+    "file": "reports/step25_headline_tables.json",
+    "cell": "rules.lsq.pm_linf.B_prime",
+    "key": "values.per_seed",
+    "its_source": {
+     "root": "reports/runs_minep800",
+     "folders": [
+      "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s0",
+      "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s1",
+      "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s2"
+     ],
+     "split": "test",
+     "field": "linf_max",
+     "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+    }
+   },
+   "source_submitted": {
+    "file": "reports/step17_baselines.json",
+    "key": "sfan.folds.B_prime.per_seed[SFAN v3d, lsq (previous declared rule)].test[*].linf_max"
+   }
+  },
+  {
+   "cell": "B' | zero | SFAN v3d | rotor MSE",
+   "fold": "B_prime",
+   "class": "zero",
+   "column": "SFAN v3d",
+   "start": "cold",
+   "metric": "pm_mse",
+   "new": "3.17 +- 0.15",
+   "submitted": "3.12 +- 0.13",
+   "same": false,
+   "new_values": {
+    "per_seed": [
+     3.0909759370343233,
+     3.0359353070382724,
+     3.371523100332872
+    ],
+    "mean": 3.166144781468489,
+    "sd": 0.14695250509889382,
+    "printed": "3.17 +- 0.15"
+   },
+   "submitted_values": {
+    "per_seed": [
+     3.083992601653838,
+     2.9871794070790156,
+     3.301303137949872
+    ],
+    "mean": 3.124158382227575,
+    "sd": 0.13134787657433403,
+    "printed": "3.12 +- 0.13"
+   },
+   "source_new": {
+    "file": "reports/step25_headline_tables.json",
+    "cell": "rules.cold.pm_mse.B_prime",
+    "key": "values.per_seed",
+    "its_source": {
+     "root": "reports/runs_minep800",
+     "folders": [
+      "sfan__v3d-rpos__B_prime__cold__dg-slew1__s0",
+      "sfan__v3d-rpos__B_prime__cold__dg-slew1__s1",
+      "sfan__v3d-rpos__B_prime__cold__dg-slew1__s2"
+     ],
+     "split": "test",
+     "field": "pooled_mse",
+     "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+    }
+   },
+   "source_submitted": {
+    "file": "reports/step17_baselines.json",
+    "key": "sfan.folds.B_prime.per_seed[SFAN v3d, cold].test[*].pooled_mse"
+   }
+  },
+  {
+   "cell": "B' | zero | SFAN v3d | worst case",
+   "fold": "B_prime",
+   "class": "zero",
+   "column": "SFAN v3d",
+   "start": "cold",
+   "metric": "pm_linf",
+   "new": "12.15 +- 0.17",
+   "submitted": "12.08 +- 0.24",
+   "same": false,
+   "new_values": {
+    "per_seed": [
+     12.393360137939453,
+     12.044269561767578,
+     12.019744873046875
+    ],
+    "mean": 12.152458190917969,
+    "sd": 0.1706373857985961,
+    "printed": "12.15 +- 0.17"
+   },
+   "submitted_values": {
+    "per_seed": [
+     12.402408599853516,
+     11.98337173461914,
+     11.846351623535156
+    ],
+    "mean": 12.077377319335938,
+    "sd": 0.23654122642299133,
+    "printed": "12.08 +- 0.24"
+   },
+   "source_new": {
+    "file": "reports/step25_headline_tables.json",
+    "cell": "rules.cold.pm_linf.B_prime",
+    "key": "values.per_seed",
+    "its_source": {
+     "root": "reports/runs_minep800",
+     "folders": [
+      "sfan__v3d-rpos__B_prime__cold__dg-slew1__s0",
+      "sfan__v3d-rpos__B_prime__cold__dg-slew1__s1",
+      "sfan__v3d-rpos__B_prime__cold__dg-slew1__s2"
+     ],
+     "split": "test",
+     "field": "linf_max",
+     "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+    }
+   },
+   "source_submitted": {
+    "file": "reports/step17_baselines.json",
+    "key": "sfan.folds.B_prime.per_seed[SFAN v3d, cold].test[*].linf_max"
+   }
+  }
+ ],
+ "verdict_cells": [
+  {
+   "cell": "C | measured | GRU, fixed recipe | rotor MSE",
+   "fold": "C",
+   "class": "measured",
+   "column": "GRU, fixed recipe",
+   "metric": "pm_mse",
+   "against": "f0-rest",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "6.01 +- 1.72",
+   "rows": [
+    {
+     "row": "gru/ref/oracle",
+     "new": {
+      "baseline_mean": 6.008002944693682,
+      "baseline_sd": 1.724141495291857,
+      "sfan_mean": 0.4939722314681981,
+      "sfan_sd": 0.051585172120668335,
+      "diff": 5.514030713225484,
+      "threshold": 1.724141495291857,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 6.008002944693682,
+      "baseline_sd": 1.724141495291857,
+      "sfan_mean": 0.4977851025875028,
+      "sfan_sd": 0.05636183824318497,
+      "diff": 5.510217842106179,
+      "threshold": 1.724141495291857,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "C | measured | GRU, tuned on validation | rotor MSE",
+   "fold": "C",
+   "class": "measured",
+   "column": "GRU, tuned on validation",
+   "metric": "pm_mse",
+   "against": "f0-rest",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "1.50 +- 0.38",
+   "rows": [
+    {
+     "row": "gru/hpobest/oracle",
+     "new": {
+      "baseline_mean": 1.4970756160089318,
+      "baseline_sd": 0.37828938710942817,
+      "sfan_mean": 0.4939722314681981,
+      "sfan_sd": 0.051585172120668335,
+      "diff": 1.0031033845407338,
+      "threshold": 0.37828938710942817,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 1.4970756160089318,
+      "baseline_sd": 0.37828938710942817,
+      "sfan_mean": 0.4977851025875028,
+      "sfan_sd": 0.05636183824318497,
+      "diff": 0.9992905134214289,
+      "threshold": 0.37828938710942817,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "C | measured | LSTM, fixed recipe (width 71) | rotor MSE",
+   "fold": "C",
+   "class": "measured",
+   "column": "LSTM, fixed recipe (width 71)",
+   "metric": "pm_mse",
+   "against": "f0-rest",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "3.08 +- 0.68",
+   "rows": [
+    {
+     "row": "lstm/ref/oracle",
+     "new": {
+      "baseline_mean": 3.0765891383504,
+      "baseline_sd": 0.6810399516657081,
+      "sfan_mean": 0.4939722314681981,
+      "sfan_sd": 0.051585172120668335,
+      "diff": 2.5826169068822016,
+      "threshold": 0.6810399516657081,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 3.0765891383504,
+      "baseline_sd": 0.6810399516657081,
+      "sfan_mean": 0.4977851025875028,
+      "sfan_sd": 0.05636183824318497,
+      "diff": 2.578804035762897,
+      "threshold": 0.6810399516657081,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "C | measured | LSTM, tuned on validation (width 55) | rotor MSE",
+   "fold": "C",
+   "class": "measured",
+   "column": "LSTM, tuned on validation (width 55)",
+   "metric": "pm_mse",
+   "against": "f0-rest",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "3.03 +- 1.06",
+   "rows": [
+    {
+     "row": "lstm/hpobest/oracle",
+     "new": {
+      "baseline_mean": 3.031168315400702,
+      "baseline_sd": 1.0579235295030633,
+      "sfan_mean": 0.4939722314681981,
+      "sfan_sd": 0.051585172120668335,
+      "diff": 2.537196083932504,
+      "threshold": 1.0579235295030633,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 3.031168315400702,
+      "baseline_sd": 1.0579235295030633,
+      "sfan_mean": 0.4977851025875028,
+      "sfan_sd": 0.05636183824318497,
+      "diff": 2.5333832128131992,
+      "threshold": 1.0579235295030633,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "C | measured | raw-input TCN | rotor MSE",
+   "fold": "C",
+   "class": "measured",
+   "column": "raw-input TCN",
+   "metric": "pm_mse",
+   "against": "f0-rest",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "13.79 +- 3.09",
+   "rows": [
+    {
+     "row": "tcn/oracle/oracle",
+     "new": {
+      "baseline_mean": 13.791492959450844,
+      "baseline_sd": 3.085844076093257,
+      "sfan_mean": 0.4939722314681981,
+      "sfan_sd": 0.051585172120668335,
+      "diff": 13.297520727982645,
+      "threshold": 3.085844076093257,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 13.791492959450844,
+      "baseline_sd": 3.085844076093257,
+      "sfan_mean": 0.4977851025875028,
+      "sfan_sd": 0.05636183824318497,
+      "diff": 13.29370785686334,
+      "threshold": 3.085844076093257,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "C | measured | GRU, fixed recipe | worst case",
+   "fold": "C",
+   "class": "measured",
+   "column": "GRU, fixed recipe",
+   "metric": "pm_linf",
+   "against": "f0-rest",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "8.73 +- 1.81",
+   "rows": [
+    {
+     "row": "gru/ref/oracle",
+     "new": {
+      "baseline_mean": 8.72756569136878,
+      "baseline_sd": 1.8083615481272786,
+      "sfan_mean": 3.253936767578125,
+      "sfan_sd": 0.23092241242839623,
+      "diff": 5.473628923790654,
+      "threshold": 1.8083615481272786,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 8.72756569136878,
+      "baseline_sd": 1.8083615481272786,
+      "sfan_mean": 3.2986729939778647,
+      "sfan_sd": 0.10941386070580521,
+      "diff": 5.428892697390914,
+      "threshold": 1.8083615481272786,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "C | measured | GRU, tuned on validation | worst case",
+   "fold": "C",
+   "class": "measured",
+   "column": "GRU, tuned on validation",
+   "metric": "pm_linf",
+   "against": "f0-rest",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "9.46 +- 2.61",
+   "rows": [
+    {
+     "row": "gru/hpobest/oracle",
+     "new": {
+      "baseline_mean": 9.462681761011433,
+      "baseline_sd": 2.608543618746602,
+      "sfan_mean": 3.253936767578125,
+      "sfan_sd": 0.23092241242839623,
+      "diff": 6.208744993433308,
+      "threshold": 2.608543618746602,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 9.462681761011433,
+      "baseline_sd": 2.608543618746602,
+      "sfan_mean": 3.2986729939778647,
+      "sfan_sd": 0.10941386070580521,
+      "diff": 6.164008767033568,
+      "threshold": 2.608543618746602,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "C | measured | LSTM, fixed recipe (width 71) | worst case",
+   "fold": "C",
+   "class": "measured",
+   "column": "LSTM, fixed recipe (width 71)",
+   "metric": "pm_linf",
+   "against": "f0-rest",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "11.01 +- 3.02",
+   "rows": [
+    {
+     "row": "lstm/ref/oracle",
+     "new": {
+      "baseline_mean": 11.012755207047142,
+      "baseline_sd": 3.019314130064975,
+      "sfan_mean": 3.253936767578125,
+      "sfan_sd": 0.23092241242839623,
+      "diff": 7.758818439469017,
+      "threshold": 3.019314130064975,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 11.012755207047142,
+      "baseline_sd": 3.019314130064975,
+      "sfan_mean": 3.2986729939778647,
+      "sfan_sd": 0.10941386070580521,
+      "diff": 7.714082213069277,
+      "threshold": 3.019314130064975,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "C | measured | LSTM, tuned on validation (width 55) | worst case",
+   "fold": "C",
+   "class": "measured",
+   "column": "LSTM, tuned on validation (width 55)",
+   "metric": "pm_linf",
+   "against": "f0-rest",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "14.75 +- 6.73",
+   "rows": [
+    {
+     "row": "lstm/hpobest/oracle",
+     "new": {
+      "baseline_mean": 14.751986765894836,
+      "baseline_sd": 6.733309615845609,
+      "sfan_mean": 3.253936767578125,
+      "sfan_sd": 0.23092241242839623,
+      "diff": 11.498049998316711,
+      "threshold": 6.733309615845609,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 14.751986765894836,
+      "baseline_sd": 6.733309615845609,
+      "sfan_mean": 3.2986729939778647,
+      "sfan_sd": 0.10941386070580521,
+      "diff": 11.45331377191697,
+      "threshold": 6.733309615845609,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "C | measured | raw-input TCN | worst case",
+   "fold": "C",
+   "class": "measured",
+   "column": "raw-input TCN",
+   "metric": "pm_linf",
+   "against": "f0-rest",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "16.72 +- 1.57",
+   "rows": [
+    {
+     "row": "tcn/oracle/oracle",
+     "new": {
+      "baseline_mean": 16.72416988912153,
+      "baseline_sd": 1.572296379013148,
+      "sfan_mean": 3.253936767578125,
+      "sfan_sd": 0.23092241242839623,
+      "diff": 13.470233121543405,
+      "threshold": 1.572296379013148,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 16.72416988912153,
+      "baseline_sd": 1.572296379013148,
+      "sfan_mean": 3.2986729939778647,
+      "sfan_sd": 0.10941386070580521,
+      "diff": 13.425496895143665,
+      "threshold": 1.572296379013148,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "C | zero | GRU, fixed recipe | rotor MSE",
+   "fold": "C",
+   "class": "zero",
+   "column": "GRU, fixed recipe",
+   "metric": "pm_mse",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "15.09 +- 2.81",
+   "rows": [
+    {
+     "row": "gru/ref/cold",
+     "new": {
+      "baseline_mean": 15.086908304758973,
+      "baseline_sd": 2.813292665240746,
+      "sfan_mean": 7.877711836823564,
+      "sfan_sd": 0.20079723137302355,
+      "diff": 7.209196467935409,
+      "threshold": 2.813292665240746,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 15.086908304758973,
+      "baseline_sd": 2.813292665240746,
+      "sfan_mean": 7.876287642194865,
+      "sfan_sd": 0.1852576771648405,
+      "diff": 7.210620662564108,
+      "threshold": 2.813292665240746,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "C | zero | GRU, tuned on validation | rotor MSE",
+   "fold": "C",
+   "class": "zero",
+   "column": "GRU, tuned on validation",
+   "metric": "pm_mse",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "15.87 +- 5.85",
+   "rows": [
+    {
+     "row": "gru/hpobest/cold",
+     "new": {
+      "baseline_mean": 15.869821385835522,
+      "baseline_sd": 5.848935506744944,
+      "sfan_mean": 7.877711836823564,
+      "sfan_sd": 0.20079723137302355,
+      "diff": 7.992109549011958,
+      "threshold": 5.848935506744944,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 15.869821385835522,
+      "baseline_sd": 5.848935506744944,
+      "sfan_mean": 7.876287642194865,
+      "sfan_sd": 0.1852576771648405,
+      "diff": 7.993533743640657,
+      "threshold": 5.848935506744944,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "C | zero | LSTM, fixed recipe (width 71) | rotor MSE",
+   "fold": "C",
+   "class": "zero",
+   "column": "LSTM, fixed recipe (width 71)",
+   "metric": "pm_mse",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "13.55 +- 4.26",
+   "rows": [
+    {
+     "row": "lstm/ref/cold",
+     "new": {
+      "baseline_mean": 13.55224497499117,
+      "baseline_sd": 4.263107407346889,
+      "sfan_mean": 7.877711836823564,
+      "sfan_sd": 0.20079723137302355,
+      "diff": 5.6745331381676065,
+      "threshold": 4.263107407346889,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 13.55224497499117,
+      "baseline_sd": 4.263107407346889,
+      "sfan_mean": 7.876287642194865,
+      "sfan_sd": 0.1852576771648405,
+      "diff": 5.6759573327963055,
+      "threshold": 4.263107407346889,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "C | zero | LSTM, tuned on validation (width 55) | rotor MSE",
+   "fold": "C",
+   "class": "zero",
+   "column": "LSTM, tuned on validation (width 55)",
+   "metric": "pm_mse",
+   "against": "cold",
+   "new": "tie",
+   "submitted": "tie",
+   "same": true,
+   "baseline_value": "10.46 +- 3.26",
+   "rows": [
+    {
+     "row": "lstm/hpobest/cold",
+     "new": {
+      "baseline_mean": 10.462512273451512,
+      "baseline_sd": 3.2573748115850965,
+      "sfan_mean": 7.877711836823564,
+      "sfan_sd": 0.20079723137302355,
+      "diff": 2.5848004366279485,
+      "threshold": 3.2573748115850965,
+      "class": "indistinguishable"
+     },
+     "submitted_form": {
+      "baseline_mean": 10.462512273451512,
+      "baseline_sd": 3.2573748115850965,
+      "sfan_mean": 7.876287642194865,
+      "sfan_sd": 0.1852576771648405,
+      "diff": 2.5862246312566475,
+      "threshold": 3.2573748115850965,
+      "class": "indistinguishable"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "C | zero | raw-input TCN | rotor MSE",
+   "fold": "C",
+   "class": "zero",
+   "column": "raw-input TCN",
+   "metric": "pm_mse",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "15.03 +- 0.70",
+   "rows": [
+    {
+     "row": "tcn/cold/cold",
+     "new": {
+      "baseline_mean": 15.025569353012164,
+      "baseline_sd": 0.7049409132238353,
+      "sfan_mean": 7.877711836823564,
+      "sfan_sd": 0.20079723137302355,
+      "diff": 7.1478575161886,
+      "threshold": 0.7049409132238353,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 15.025569353012164,
+      "baseline_sd": 0.7049409132238353,
+      "sfan_mean": 7.876287642194865,
+      "sfan_sd": 0.1852576771648405,
+      "diff": 7.1492817108172995,
+      "threshold": 0.7049409132238353,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "C | zero | EWMA-TCN | rotor MSE",
+   "fold": "C",
+   "class": "zero",
+   "column": "EWMA-TCN",
+   "metric": "pm_mse",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "23.06 +- 3.86",
+   "rows": [
+    {
+     "row": "ewma_tcn/tpel/cold",
+     "new": {
+      "baseline_mean": 23.062472865312568,
+      "baseline_sd": 3.85961623363525,
+      "sfan_mean": 7.877711836823564,
+      "sfan_sd": 0.20079723137302355,
+      "diff": 15.184761028489003,
+      "threshold": 3.85961623363525,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 23.062472865312568,
+      "baseline_sd": 3.85961623363525,
+      "sfan_mean": 7.876287642194865,
+      "sfan_sd": 0.1852576771648405,
+      "diff": 15.186185223117704,
+      "threshold": 3.85961623363525,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "C | zero | random forest (fixed = searched) | rotor MSE",
+   "fold": "C",
+   "class": "zero",
+   "column": "random forest (fixed = searched)",
+   "metric": "pm_mse",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "27.49 +- 0.26",
+   "rows": [
+    {
+     "row": "rf/ref/cold",
+     "new": {
+      "baseline_mean": 27.487223765153534,
+      "baseline_sd": 0.25939591190884076,
+      "sfan_mean": 7.877711836823564,
+      "sfan_sd": 0.20079723137302355,
+      "diff": 19.60951192832997,
+      "threshold": 0.25939591190884076,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 27.487223765153534,
+      "baseline_sd": 0.25939591190884076,
+      "sfan_mean": 7.876287642194865,
+      "sfan_sd": 0.1852576771648405,
+      "diff": 19.61093612295867,
+      "threshold": 0.25939591190884076,
+      "class": "worse"
+     }
+    },
+    {
+     "row": "rf/tuned/cold",
+     "new": {
+      "baseline_mean": 27.487223765153534,
+      "baseline_sd": 0.25939591190884076,
+      "sfan_mean": 7.877711836823564,
+      "sfan_sd": 0.20079723137302355,
+      "diff": 19.60951192832997,
+      "threshold": 0.25939591190884076,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 27.487223765153534,
+      "baseline_sd": 0.25939591190884076,
+      "sfan_mean": 7.876287642194865,
+      "sfan_sd": 0.1852576771648405,
+      "diff": 19.61093612295867,
+      "threshold": 0.25939591190884076,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "C | zero | gradient boosting, fixed / searched | rotor MSE",
+   "fold": "C",
+   "class": "zero",
+   "column": "gradient boosting, fixed / searched",
+   "metric": "pm_mse",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "18.57 / 20.47",
+   "rows": [
+    {
+     "row": "hgb/ref/cold",
+     "new": {
+      "baseline_mean": 18.569806061608826,
+      "baseline_sd": 0.0,
+      "sfan_mean": 7.877711836823564,
+      "sfan_sd": 0.20079723137302355,
+      "diff": 10.692094224785262,
+      "threshold": 0.20079723137302355,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 18.569806061608826,
+      "baseline_sd": 0.0,
+      "sfan_mean": 7.876287642194865,
+      "sfan_sd": 0.1852576771648405,
+      "diff": 10.693518419413962,
+      "threshold": 0.1852576771648405,
+      "class": "worse"
+     }
+    },
+    {
+     "row": "hgb/tuned/cold",
+     "new": {
+      "baseline_mean": 20.469873000183544,
+      "baseline_sd": 0.0,
+      "sfan_mean": 7.877711836823564,
+      "sfan_sd": 0.20079723137302355,
+      "diff": 12.592161163359979,
+      "threshold": 0.20079723137302355,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 20.469873000183544,
+      "baseline_sd": 0.0,
+      "sfan_mean": 7.876287642194865,
+      "sfan_sd": 0.1852576771648405,
+      "diff": 12.59358535798868,
+      "threshold": 0.1852576771648405,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "C | zero | GRU, fixed recipe | worst case",
+   "fold": "C",
+   "class": "zero",
+   "column": "GRU, fixed recipe",
+   "metric": "pm_linf",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "38.95 +- 2.99",
+   "rows": [
+    {
+     "row": "gru/ref/cold",
+     "new": {
+      "baseline_mean": 38.94959881507526,
+      "baseline_sd": 2.9935302553848055,
+      "sfan_mean": 30.52875010172526,
+      "sfan_sd": 0.056451256428959276,
+      "diff": 8.42084871335,
+      "threshold": 2.9935302553848055,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 38.94959881507526,
+      "baseline_sd": 2.9935302553848055,
+      "sfan_mean": 30.556786855061848,
+      "sfan_sd": 0.05365528455929811,
+      "diff": 8.392811960013415,
+      "threshold": 2.9935302553848055,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "C | zero | GRU, tuned on validation | worst case",
+   "fold": "C",
+   "class": "zero",
+   "column": "GRU, tuned on validation",
+   "metric": "pm_linf",
+   "against": "cold",
+   "new": "better",
+   "submitted": "better",
+   "same": true,
+   "baseline_value": "29.08 +- 1.44",
+   "rows": [
+    {
+     "row": "gru/hpobest/cold",
+     "new": {
+      "baseline_mean": 29.082027171500176,
+      "baseline_sd": 1.440385989406253,
+      "sfan_mean": 30.52875010172526,
+      "sfan_sd": 0.056451256428959276,
+      "diff": -1.4467229302250857,
+      "threshold": 1.440385989406253,
+      "class": "better"
+     },
+     "submitted_form": {
+      "baseline_mean": 29.082027171500176,
+      "baseline_sd": 1.440385989406253,
+      "sfan_mean": 30.556786855061848,
+      "sfan_sd": 0.05365528455929811,
+      "diff": -1.4747596835616719,
+      "threshold": 1.440385989406253,
+      "class": "better"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "C | zero | LSTM, fixed recipe (width 71) | worst case",
+   "fold": "C",
+   "class": "zero",
+   "column": "LSTM, fixed recipe (width 71)",
+   "metric": "pm_linf",
+   "against": "cold",
+   "new": "tie",
+   "submitted": "tie",
+   "same": true,
+   "baseline_value": "35.29 +- 8.29",
+   "rows": [
+    {
+     "row": "lstm/ref/cold",
+     "new": {
+      "baseline_mean": 35.291686130662576,
+      "baseline_sd": 8.29471482617052,
+      "sfan_mean": 30.52875010172526,
+      "sfan_sd": 0.056451256428959276,
+      "diff": 4.762936028937315,
+      "threshold": 8.29471482617052,
+      "class": "indistinguishable"
+     },
+     "submitted_form": {
+      "baseline_mean": 35.291686130662576,
+      "baseline_sd": 8.29471482617052,
+      "sfan_mean": 30.556786855061848,
+      "sfan_sd": 0.05365528455929811,
+      "diff": 4.734899275600728,
+      "threshold": 8.29471482617052,
+      "class": "indistinguishable"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "C | zero | LSTM, tuned on validation (width 55) | worst case",
+   "fold": "C",
+   "class": "zero",
+   "column": "LSTM, tuned on validation (width 55)",
+   "metric": "pm_linf",
+   "against": "cold",
+   "new": "better",
+   "submitted": "better",
+   "same": true,
+   "baseline_value": "26.32 +- 1.99",
+   "rows": [
+    {
+     "row": "lstm/hpobest/cold",
+     "new": {
+      "baseline_mean": 26.316177545173005,
+      "baseline_sd": 1.9868685062206788,
+      "sfan_mean": 30.52875010172526,
+      "sfan_sd": 0.056451256428959276,
+      "diff": -4.2125725565522565,
+      "threshold": 1.9868685062206788,
+      "class": "better"
+     },
+     "submitted_form": {
+      "baseline_mean": 26.316177545173005,
+      "baseline_sd": 1.9868685062206788,
+      "sfan_mean": 30.556786855061848,
+      "sfan_sd": 0.05365528455929811,
+      "diff": -4.240609309888843,
+      "threshold": 1.9868685062206788,
+      "class": "better"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "C | zero | raw-input TCN | worst case",
+   "fold": "C",
+   "class": "zero",
+   "column": "raw-input TCN",
+   "metric": "pm_linf",
+   "against": "cold",
+   "new": "tie",
+   "submitted": "tie",
+   "same": true,
+   "baseline_value": "30.22 +- 0.95",
+   "rows": [
+    {
+     "row": "tcn/cold/cold",
+     "new": {
+      "baseline_mean": 30.220953781123956,
+      "baseline_sd": 0.9543728383956768,
+      "sfan_mean": 30.52875010172526,
+      "sfan_sd": 0.056451256428959276,
+      "diff": -0.30779632060130524,
+      "threshold": 0.9543728383956768,
+      "class": "indistinguishable"
+     },
+     "submitted_form": {
+      "baseline_mean": 30.220953781123956,
+      "baseline_sd": 0.9543728383956768,
+      "sfan_mean": 30.556786855061848,
+      "sfan_sd": 0.05365528455929811,
+      "diff": -0.3358330739378914,
+      "threshold": 0.9543728383956768,
+      "class": "indistinguishable"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "C | zero | EWMA-TCN | worst case",
+   "fold": "C",
+   "class": "zero",
+   "column": "EWMA-TCN",
+   "metric": "pm_linf",
+   "against": "cold",
+   "new": "better",
+   "submitted": "better",
+   "same": true,
+   "baseline_value": "26.40 +- 3.49",
+   "rows": [
+    {
+     "row": "ewma_tcn/tpel/cold",
+     "new": {
+      "baseline_mean": 26.397158440709962,
+      "baseline_sd": 3.488790445199207,
+      "sfan_mean": 30.52875010172526,
+      "sfan_sd": 0.056451256428959276,
+      "diff": -4.1315916610153,
+      "threshold": 3.488790445199207,
+      "class": "better"
+     },
+     "submitted_form": {
+      "baseline_mean": 26.397158440709962,
+      "baseline_sd": 3.488790445199207,
+      "sfan_mean": 30.556786855061848,
+      "sfan_sd": 0.05365528455929811,
+      "diff": -4.159628414351886,
+      "threshold": 3.488790445199207,
+      "class": "better"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "C | zero | random forest (fixed = searched) | worst case",
+   "fold": "C",
+   "class": "zero",
+   "column": "random forest (fixed = searched)",
+   "metric": "pm_linf",
+   "against": "cold",
+   "new": "better",
+   "submitted": "better",
+   "same": true,
+   "baseline_value": "22.93 +- 0.35",
+   "rows": [
+    {
+     "row": "rf/ref/cold",
+     "new": {
+      "baseline_mean": 22.929211621771277,
+      "baseline_sd": 0.35460704026715645,
+      "sfan_mean": 30.52875010172526,
+      "sfan_sd": 0.056451256428959276,
+      "diff": -7.599538479953985,
+      "threshold": 0.35460704026715645,
+      "class": "better"
+     },
+     "submitted_form": {
+      "baseline_mean": 22.929211621771277,
+      "baseline_sd": 0.35460704026715645,
+      "sfan_mean": 30.556786855061848,
+      "sfan_sd": 0.05365528455929811,
+      "diff": -7.627575233290571,
+      "threshold": 0.35460704026715645,
+      "class": "better"
+     }
+    },
+    {
+     "row": "rf/tuned/cold",
+     "new": {
+      "baseline_mean": 22.929211621771273,
+      "baseline_sd": 0.3546070402671578,
+      "sfan_mean": 30.52875010172526,
+      "sfan_sd": 0.056451256428959276,
+      "diff": -7.5995384799539885,
+      "threshold": 0.3546070402671578,
+      "class": "better"
+     },
+     "submitted_form": {
+      "baseline_mean": 22.929211621771273,
+      "baseline_sd": 0.3546070402671578,
+      "sfan_mean": 30.556786855061848,
+      "sfan_sd": 0.05365528455929811,
+      "diff": -7.627575233290575,
+      "threshold": 0.3546070402671578,
+      "class": "better"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "C | zero | gradient boosting, fixed / searched | worst case",
+   "fold": "C",
+   "class": "zero",
+   "column": "gradient boosting, fixed / searched",
+   "metric": "pm_linf",
+   "against": "cold",
+   "new": "better",
+   "submitted": "better",
+   "same": true,
+   "baseline_value": "20.63 / 22.26",
+   "rows": [
+    {
+     "row": "hgb/ref/cold",
+     "new": {
+      "baseline_mean": 20.627779235982448,
+      "baseline_sd": 0.0,
+      "sfan_mean": 30.52875010172526,
+      "sfan_sd": 0.056451256428959276,
+      "diff": -9.900970865742813,
+      "threshold": 0.056451256428959276,
+      "class": "better"
+     },
+     "submitted_form": {
+      "baseline_mean": 20.627779235982448,
+      "baseline_sd": 0.0,
+      "sfan_mean": 30.556786855061848,
+      "sfan_sd": 0.05365528455929811,
+      "diff": -9.9290076190794,
+      "threshold": 0.05365528455929811,
+      "class": "better"
+     }
+    },
+    {
+     "row": "hgb/tuned/cold",
+     "new": {
+      "baseline_mean": 22.263285269618823,
+      "baseline_sd": 0.0,
+      "sfan_mean": 30.52875010172526,
+      "sfan_sd": 0.056451256428959276,
+      "diff": -8.265464832106439,
+      "threshold": 0.056451256428959276,
+      "class": "better"
+     },
+     "submitted_form": {
+      "baseline_mean": 22.263285269618823,
+      "baseline_sd": 0.0,
+      "sfan_mean": 30.556786855061848,
+      "sfan_sd": 0.05365528455929811,
+      "diff": -8.293501585443025,
+      "threshold": 0.05365528455929811,
+      "class": "better"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "A' | measured | GRU, fixed recipe | rotor MSE",
+   "fold": "A_prime",
+   "class": "measured",
+   "column": "GRU, fixed recipe",
+   "metric": "pm_mse",
+   "against": "f0-rest",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "4.37 +- 0.84",
+   "rows": [
+    {
+     "row": "gru/ref/oracle",
+     "new": {
+      "baseline_mean": 4.3723241463752425,
+      "baseline_sd": 0.8423244679846261,
+      "sfan_mean": 1.0684371519766607,
+      "sfan_sd": 0.04755916250260117,
+      "diff": 3.3038869943985816,
+      "threshold": 0.8423244679846261,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 4.3723241463752425,
+      "baseline_sd": 0.8423244679846261,
+      "sfan_mean": 1.0162736680369582,
+      "sfan_sd": 0.06866349803835989,
+      "diff": 3.3560504783382843,
+      "threshold": 0.8423244679846261,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "A' | measured | GRU, tuned on validation | rotor MSE",
+   "fold": "A_prime",
+   "class": "measured",
+   "column": "GRU, tuned on validation",
+   "metric": "pm_mse",
+   "against": "f0-rest",
+   "new": "tie",
+   "submitted": "tie",
+   "same": true,
+   "baseline_value": "1.56 +- 1.16",
+   "rows": [
+    {
+     "row": "gru/hpobest/oracle",
+     "new": {
+      "baseline_mean": 1.5618120112441443,
+      "baseline_sd": 1.1611880420080551,
+      "sfan_mean": 1.0684371519766607,
+      "sfan_sd": 0.04755916250260117,
+      "diff": 0.4933748592674836,
+      "threshold": 1.1611880420080551,
+      "class": "indistinguishable"
+     },
+     "submitted_form": {
+      "baseline_mean": 1.5618120112441443,
+      "baseline_sd": 1.1611880420080551,
+      "sfan_mean": 1.0162736680369582,
+      "sfan_sd": 0.06866349803835989,
+      "diff": 0.5455383432071861,
+      "threshold": 1.1611880420080551,
+      "class": "indistinguishable"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "A' | measured | LSTM, fixed recipe (width 71) | rotor MSE",
+   "fold": "A_prime",
+   "class": "measured",
+   "column": "LSTM, fixed recipe (width 71)",
+   "metric": "pm_mse",
+   "against": "f0-rest",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "2.72 +- 0.59",
+   "rows": [
+    {
+     "row": "lstm/ref/oracle",
+     "new": {
+      "baseline_mean": 2.7213632793017006,
+      "baseline_sd": 0.5900220792931575,
+      "sfan_mean": 1.0684371519766607,
+      "sfan_sd": 0.04755916250260117,
+      "diff": 1.65292612732504,
+      "threshold": 0.5900220792931575,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 2.7213632793017006,
+      "baseline_sd": 0.5900220792931575,
+      "sfan_mean": 1.0162736680369582,
+      "sfan_sd": 0.06866349803835989,
+      "diff": 1.7050896112647425,
+      "threshold": 0.5900220792931575,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "A' | measured | LSTM, tuned on validation (width 55) | rotor MSE",
+   "fold": "A_prime",
+   "class": "measured",
+   "column": "LSTM, tuned on validation (width 55)",
+   "metric": "pm_mse",
+   "against": "f0-rest",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "3.22 +- 0.71",
+   "rows": [
+    {
+     "row": "lstm/hpobest/oracle",
+     "new": {
+      "baseline_mean": 3.2189545044570393,
+      "baseline_sd": 0.7123556384206686,
+      "sfan_mean": 1.0684371519766607,
+      "sfan_sd": 0.04755916250260117,
+      "diff": 2.150517352480379,
+      "threshold": 0.7123556384206686,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 3.2189545044570393,
+      "baseline_sd": 0.7123556384206686,
+      "sfan_mean": 1.0162736680369582,
+      "sfan_sd": 0.06866349803835989,
+      "diff": 2.202680836420081,
+      "threshold": 0.7123556384206686,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "A' | measured | raw-input TCN | rotor MSE",
+   "fold": "A_prime",
+   "class": "measured",
+   "column": "raw-input TCN",
+   "metric": "pm_mse",
+   "against": "f0-rest",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "4.33 +- 0.67",
+   "rows": [
+    {
+     "row": "tcn/oracle/oracle",
+     "new": {
+      "baseline_mean": 4.327581078218322,
+      "baseline_sd": 0.6742048301097746,
+      "sfan_mean": 1.0684371519766607,
+      "sfan_sd": 0.04755916250260117,
+      "diff": 3.259143926241661,
+      "threshold": 0.6742048301097746,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 4.327581078218322,
+      "baseline_sd": 0.6742048301097746,
+      "sfan_mean": 1.0162736680369582,
+      "sfan_sd": 0.06866349803835989,
+      "diff": 3.3113074101813638,
+      "threshold": 0.6742048301097746,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "A' | measured | GRU, fixed recipe | worst case",
+   "fold": "A_prime",
+   "class": "measured",
+   "column": "GRU, fixed recipe",
+   "metric": "pm_linf",
+   "against": "f0-rest",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "8.52 +- 1.10",
+   "rows": [
+    {
+     "row": "gru/ref/oracle",
+     "new": {
+      "baseline_mean": 8.518247424716606,
+      "baseline_sd": 1.0977246362392168,
+      "sfan_mean": 5.520149230957031,
+      "sfan_sd": 0.15160691136608553,
+      "diff": 2.9980981937595743,
+      "threshold": 1.0977246362392168,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 8.518247424716606,
+      "baseline_sd": 1.0977246362392168,
+      "sfan_mean": 5.668642679850261,
+      "sfan_sd": 0.1894768818331326,
+      "diff": 2.849604744866345,
+      "threshold": 1.0977246362392168,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "A' | measured | GRU, tuned on validation | worst case",
+   "fold": "A_prime",
+   "class": "measured",
+   "column": "GRU, tuned on validation",
+   "metric": "pm_linf",
+   "against": "f0-rest",
+   "new": "tie",
+   "submitted": "tie",
+   "same": true,
+   "baseline_value": "5.46 +- 0.55",
+   "rows": [
+    {
+     "row": "gru/hpobest/oracle",
+     "new": {
+      "baseline_mean": 5.463562666592243,
+      "baseline_sd": 0.546754205609619,
+      "sfan_mean": 5.520149230957031,
+      "sfan_sd": 0.15160691136608553,
+      "diff": -0.05658656436478804,
+      "threshold": 0.546754205609619,
+      "class": "indistinguishable"
+     },
+     "submitted_form": {
+      "baseline_mean": 5.463562666592243,
+      "baseline_sd": 0.546754205609619,
+      "sfan_mean": 5.668642679850261,
+      "sfan_sd": 0.1894768818331326,
+      "diff": -0.2050800132580175,
+      "threshold": 0.546754205609619,
+      "class": "indistinguishable"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "A' | measured | LSTM, fixed recipe (width 71) | worst case",
+   "fold": "A_prime",
+   "class": "measured",
+   "column": "LSTM, fixed recipe (width 71)",
+   "metric": "pm_linf",
+   "against": "f0-rest",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "8.65 +- 2.96",
+   "rows": [
+    {
+     "row": "lstm/ref/oracle",
+     "new": {
+      "baseline_mean": 8.653578212806773,
+      "baseline_sd": 2.964328209664636,
+      "sfan_mean": 5.520149230957031,
+      "sfan_sd": 0.15160691136608553,
+      "diff": 3.1334289818497414,
+      "threshold": 2.964328209664636,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 8.653578212806773,
+      "baseline_sd": 2.964328209664636,
+      "sfan_mean": 5.668642679850261,
+      "sfan_sd": 0.1894768818331326,
+      "diff": 2.984935532956512,
+      "threshold": 2.964328209664636,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "A' | measured | LSTM, tuned on validation (width 55) | worst case",
+   "fold": "A_prime",
+   "class": "measured",
+   "column": "LSTM, tuned on validation (width 55)",
+   "metric": "pm_linf",
+   "against": "f0-rest",
+   "new": "tie",
+   "submitted": "tie",
+   "same": true,
+   "baseline_value": "7.27 +- 2.82",
+   "rows": [
+    {
+     "row": "lstm/hpobest/oracle",
+     "new": {
+      "baseline_mean": 7.26851355437405,
+      "baseline_sd": 2.821243848468805,
+      "sfan_mean": 5.520149230957031,
+      "sfan_sd": 0.15160691136608553,
+      "diff": 1.748364323417019,
+      "threshold": 2.821243848468805,
+      "class": "indistinguishable"
+     },
+     "submitted_form": {
+      "baseline_mean": 7.26851355437405,
+      "baseline_sd": 2.821243848468805,
+      "sfan_mean": 5.668642679850261,
+      "sfan_sd": 0.1894768818331326,
+      "diff": 1.5998708745237895,
+      "threshold": 2.821243848468805,
+      "class": "indistinguishable"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "A' | measured | raw-input TCN | worst case",
+   "fold": "A_prime",
+   "class": "measured",
+   "column": "raw-input TCN",
+   "metric": "pm_linf",
+   "against": "f0-rest",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "8.03 +- 0.10",
+   "rows": [
+    {
+     "row": "tcn/oracle/oracle",
+     "new": {
+      "baseline_mean": 8.03442431531051,
+      "baseline_sd": 0.10449201327680167,
+      "sfan_mean": 5.520149230957031,
+      "sfan_sd": 0.15160691136608553,
+      "diff": 2.5142750843534785,
+      "threshold": 0.15160691136608553,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 8.03442431531051,
+      "baseline_sd": 0.10449201327680167,
+      "sfan_mean": 5.668642679850261,
+      "sfan_sd": 0.1894768818331326,
+      "diff": 2.365781635460249,
+      "threshold": 0.1894768818331326,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "A' | zero | GRU, fixed recipe | rotor MSE",
+   "fold": "A_prime",
+   "class": "zero",
+   "column": "GRU, fixed recipe",
+   "metric": "pm_mse",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "7.56 +- 1.75",
+   "rows": [
+    {
+     "row": "gru/ref/cold",
+     "new": {
+      "baseline_mean": 7.563449258549262,
+      "baseline_sd": 1.753948618800609,
+      "sfan_mean": 1.5989303887929924,
+      "sfan_sd": 0.07722442345223439,
+      "diff": 5.96451886975627,
+      "threshold": 1.753948618800609,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 7.563449258549262,
+      "baseline_sd": 1.753948618800609,
+      "sfan_mean": 1.5155390106454798,
+      "sfan_sd": 0.09172152972946034,
+      "diff": 6.047910247903783,
+      "threshold": 1.753948618800609,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "A' | zero | GRU, tuned on validation | rotor MSE",
+   "fold": "A_prime",
+   "class": "zero",
+   "column": "GRU, tuned on validation",
+   "metric": "pm_mse",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "4.99 +- 1.04",
+   "rows": [
+    {
+     "row": "gru/hpobest/cold",
+     "new": {
+      "baseline_mean": 4.993584678645221,
+      "baseline_sd": 1.040932766518667,
+      "sfan_mean": 1.5989303887929924,
+      "sfan_sd": 0.07722442345223439,
+      "diff": 3.3946542898522285,
+      "threshold": 1.040932766518667,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 4.993584678645221,
+      "baseline_sd": 1.040932766518667,
+      "sfan_mean": 1.5155390106454798,
+      "sfan_sd": 0.09172152972946034,
+      "diff": 3.4780456679997416,
+      "threshold": 1.040932766518667,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "A' | zero | LSTM, fixed recipe (width 71) | rotor MSE",
+   "fold": "A_prime",
+   "class": "zero",
+   "column": "LSTM, fixed recipe (width 71)",
+   "metric": "pm_mse",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "5.69 +- 1.24",
+   "rows": [
+    {
+     "row": "lstm/ref/cold",
+     "new": {
+      "baseline_mean": 5.694779731784808,
+      "baseline_sd": 1.2431989138886852,
+      "sfan_mean": 1.5989303887929924,
+      "sfan_sd": 0.07722442345223439,
+      "diff": 4.095849342991816,
+      "threshold": 1.2431989138886852,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 5.694779731784808,
+      "baseline_sd": 1.2431989138886852,
+      "sfan_mean": 1.5155390106454798,
+      "sfan_sd": 0.09172152972946034,
+      "diff": 4.179240721139329,
+      "threshold": 1.2431989138886852,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "A' | zero | LSTM, tuned on validation (width 55) | rotor MSE",
+   "fold": "A_prime",
+   "class": "zero",
+   "column": "LSTM, tuned on validation (width 55)",
+   "metric": "pm_mse",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "9.12 +- 2.41",
+   "rows": [
+    {
+     "row": "lstm/hpobest/cold",
+     "new": {
+      "baseline_mean": 9.122376270208749,
+      "baseline_sd": 2.4064724325134,
+      "sfan_mean": 1.5989303887929924,
+      "sfan_sd": 0.07722442345223439,
+      "diff": 7.523445881415756,
+      "threshold": 2.4064724325134,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 9.122376270208749,
+      "baseline_sd": 2.4064724325134,
+      "sfan_mean": 1.5155390106454798,
+      "sfan_sd": 0.09172152972946034,
+      "diff": 7.606837259563269,
+      "threshold": 2.4064724325134,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "A' | zero | raw-input TCN | rotor MSE",
+   "fold": "A_prime",
+   "class": "zero",
+   "column": "raw-input TCN",
+   "metric": "pm_mse",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "5.77 +- 0.30",
+   "rows": [
+    {
+     "row": "tcn/cold/cold",
+     "new": {
+      "baseline_mean": 5.771117773403273,
+      "baseline_sd": 0.30438614046566337,
+      "sfan_mean": 1.5989303887929924,
+      "sfan_sd": 0.07722442345223439,
+      "diff": 4.172187384610281,
+      "threshold": 0.30438614046566337,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 5.771117773403273,
+      "baseline_sd": 0.30438614046566337,
+      "sfan_mean": 1.5155390106454798,
+      "sfan_sd": 0.09172152972946034,
+      "diff": 4.255578762757794,
+      "threshold": 0.30438614046566337,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "A' | zero | EWMA-TCN | rotor MSE",
+   "fold": "A_prime",
+   "class": "zero",
+   "column": "EWMA-TCN",
+   "metric": "pm_mse",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "15.15 +- 0.98",
+   "rows": [
+    {
+     "row": "ewma_tcn/tpel/cold",
+     "new": {
+      "baseline_mean": 15.14506772887505,
+      "baseline_sd": 0.9804759347235841,
+      "sfan_mean": 1.5989303887929924,
+      "sfan_sd": 0.07722442345223439,
+      "diff": 13.546137340082058,
+      "threshold": 0.9804759347235841,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 15.14506772887505,
+      "baseline_sd": 0.9804759347235841,
+      "sfan_mean": 1.5155390106454798,
+      "sfan_sd": 0.09172152972946034,
+      "diff": 13.62952871822957,
+      "threshold": 0.9804759347235841,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "A' | zero | random forest (fixed = searched) | rotor MSE",
+   "fold": "A_prime",
+   "class": "zero",
+   "column": "random forest (fixed = searched)",
+   "metric": "pm_mse",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "21.18 +- 0.21",
+   "rows": [
+    {
+     "row": "rf/ref/cold",
+     "new": {
+      "baseline_mean": 21.17730775755711,
+      "baseline_sd": 0.20589723240780777,
+      "sfan_mean": 1.5989303887929924,
+      "sfan_sd": 0.07722442345223439,
+      "diff": 19.578377368764116,
+      "threshold": 0.20589723240780777,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 21.17730775755711,
+      "baseline_sd": 0.20589723240780777,
+      "sfan_mean": 1.5155390106454798,
+      "sfan_sd": 0.09172152972946034,
+      "diff": 19.66176874691163,
+      "threshold": 0.20589723240780777,
+      "class": "worse"
+     }
+    },
+    {
+     "row": "rf/tuned/cold",
+     "new": {
+      "baseline_mean": 21.17730775755711,
+      "baseline_sd": 0.20589723240780777,
+      "sfan_mean": 1.5989303887929924,
+      "sfan_sd": 0.07722442345223439,
+      "diff": 19.578377368764116,
+      "threshold": 0.20589723240780777,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 21.17730775755711,
+      "baseline_sd": 0.20589723240780777,
+      "sfan_mean": 1.5155390106454798,
+      "sfan_sd": 0.09172152972946034,
+      "diff": 19.66176874691163,
+      "threshold": 0.20589723240780777,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "A' | zero | gradient boosting, fixed / searched | rotor MSE",
+   "fold": "A_prime",
+   "class": "zero",
+   "column": "gradient boosting, fixed / searched",
+   "metric": "pm_mse",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "10.41 / 11.94",
+   "rows": [
+    {
+     "row": "hgb/ref/cold",
+     "new": {
+      "baseline_mean": 10.409354824311691,
+      "baseline_sd": 0.0,
+      "sfan_mean": 1.5989303887929924,
+      "sfan_sd": 0.07722442345223439,
+      "diff": 8.8104244355187,
+      "threshold": 0.07722442345223439,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 10.409354824311691,
+      "baseline_sd": 0.0,
+      "sfan_mean": 1.5155390106454798,
+      "sfan_sd": 0.09172152972946034,
+      "diff": 8.893815813666212,
+      "threshold": 0.09172152972946034,
+      "class": "worse"
+     }
+    },
+    {
+     "row": "hgb/tuned/cold",
+     "new": {
+      "baseline_mean": 11.939673115006293,
+      "baseline_sd": 0.0,
+      "sfan_mean": 1.5989303887929924,
+      "sfan_sd": 0.07722442345223439,
+      "diff": 10.340742726213302,
+      "threshold": 0.07722442345223439,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 11.939673115006293,
+      "baseline_sd": 0.0,
+      "sfan_mean": 1.5155390106454798,
+      "sfan_sd": 0.09172152972946034,
+      "diff": 10.424134104360814,
+      "threshold": 0.09172152972946034,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "A' | zero | GRU, fixed recipe | worst case",
+   "fold": "A_prime",
+   "class": "zero",
+   "column": "GRU, fixed recipe",
+   "metric": "pm_linf",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "29.46 +- 2.63",
+   "rows": [
+    {
+     "row": "gru/ref/cold",
+     "new": {
+      "baseline_mean": 29.458364732252875,
+      "baseline_sd": 2.629111578081469,
+      "sfan_mean": 9.672794342041016,
+      "sfan_sd": 0.4105927203826292,
+      "diff": 19.78557039021186,
+      "threshold": 2.629111578081469,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 29.458364732252875,
+      "baseline_sd": 2.629111578081469,
+      "sfan_mean": 9.60927708943685,
+      "sfan_sd": 0.3176834878766625,
+      "diff": 19.849087642816023,
+      "threshold": 2.629111578081469,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "A' | zero | GRU, tuned on validation | worst case",
+   "fold": "A_prime",
+   "class": "zero",
+   "column": "GRU, tuned on validation",
+   "metric": "pm_linf",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "29.58 +- 1.09",
+   "rows": [
+    {
+     "row": "gru/hpobest/cold",
+     "new": {
+      "baseline_mean": 29.58172691599076,
+      "baseline_sd": 1.088090032146126,
+      "sfan_mean": 9.672794342041016,
+      "sfan_sd": 0.4105927203826292,
+      "diff": 19.908932573949745,
+      "threshold": 1.088090032146126,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 29.58172691599076,
+      "baseline_sd": 1.088090032146126,
+      "sfan_mean": 9.60927708943685,
+      "sfan_sd": 0.3176834878766625,
+      "diff": 19.972449826553913,
+      "threshold": 1.088090032146126,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "A' | zero | LSTM, fixed recipe (width 71) | worst case",
+   "fold": "A_prime",
+   "class": "zero",
+   "column": "LSTM, fixed recipe (width 71)",
+   "metric": "pm_linf",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "23.81 +- 0.68",
+   "rows": [
+    {
+     "row": "lstm/ref/cold",
+     "new": {
+      "baseline_mean": 23.813213477644382,
+      "baseline_sd": 0.683825736126316,
+      "sfan_mean": 9.672794342041016,
+      "sfan_sd": 0.4105927203826292,
+      "diff": 14.140419135603366,
+      "threshold": 0.683825736126316,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 23.813213477644382,
+      "baseline_sd": 0.683825736126316,
+      "sfan_mean": 9.60927708943685,
+      "sfan_sd": 0.3176834878766625,
+      "diff": 14.203936388207532,
+      "threshold": 0.683825736126316,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "A' | zero | LSTM, tuned on validation (width 55) | worst case",
+   "fold": "A_prime",
+   "class": "zero",
+   "column": "LSTM, tuned on validation (width 55)",
+   "metric": "pm_linf",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "27.54 +- 2.17",
+   "rows": [
+    {
+     "row": "lstm/hpobest/cold",
+     "new": {
+      "baseline_mean": 27.53765407498035,
+      "baseline_sd": 2.166154034881093,
+      "sfan_mean": 9.672794342041016,
+      "sfan_sd": 0.4105927203826292,
+      "diff": 17.864859732939333,
+      "threshold": 2.166154034881093,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 27.53765407498035,
+      "baseline_sd": 2.166154034881093,
+      "sfan_mean": 9.60927708943685,
+      "sfan_sd": 0.3176834878766625,
+      "diff": 17.9283769855435,
+      "threshold": 2.166154034881093,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "A' | zero | raw-input TCN | worst case",
+   "fold": "A_prime",
+   "class": "zero",
+   "column": "raw-input TCN",
+   "metric": "pm_linf",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "22.63 +- 1.56",
+   "rows": [
+    {
+     "row": "tcn/cold/cold",
+     "new": {
+      "baseline_mean": 22.62625485756949,
+      "baseline_sd": 1.5645862934818504,
+      "sfan_mean": 9.672794342041016,
+      "sfan_sd": 0.4105927203826292,
+      "diff": 12.953460515528473,
+      "threshold": 1.5645862934818504,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 22.62625485756949,
+      "baseline_sd": 1.5645862934818504,
+      "sfan_mean": 9.60927708943685,
+      "sfan_sd": 0.3176834878766625,
+      "diff": 13.016977768132639,
+      "threshold": 1.5645862934818504,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "A' | zero | EWMA-TCN | worst case",
+   "fold": "A_prime",
+   "class": "zero",
+   "column": "EWMA-TCN",
+   "metric": "pm_linf",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "18.29 +- 2.84",
+   "rows": [
+    {
+     "row": "ewma_tcn/tpel/cold",
+     "new": {
+      "baseline_mean": 18.286696788083677,
+      "baseline_sd": 2.844138446044806,
+      "sfan_mean": 9.672794342041016,
+      "sfan_sd": 0.4105927203826292,
+      "diff": 8.613902446042662,
+      "threshold": 2.844138446044806,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 18.286696788083677,
+      "baseline_sd": 2.844138446044806,
+      "sfan_mean": 9.60927708943685,
+      "sfan_sd": 0.3176834878766625,
+      "diff": 8.677419698646828,
+      "threshold": 2.844138446044806,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "A' | zero | random forest (fixed = searched) | worst case",
+   "fold": "A_prime",
+   "class": "zero",
+   "column": "random forest (fixed = searched)",
+   "metric": "pm_linf",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "17.31 +- 0.37",
+   "rows": [
+    {
+     "row": "rf/ref/cold",
+     "new": {
+      "baseline_mean": 17.313974965831534,
+      "baseline_sd": 0.37365352738852187,
+      "sfan_mean": 9.672794342041016,
+      "sfan_sd": 0.4105927203826292,
+      "diff": 7.641180623790518,
+      "threshold": 0.4105927203826292,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 17.313974965831534,
+      "baseline_sd": 0.37365352738852187,
+      "sfan_mean": 9.60927708943685,
+      "sfan_sd": 0.3176834878766625,
+      "diff": 7.704697876394684,
+      "threshold": 0.37365352738852187,
+      "class": "worse"
+     }
+    },
+    {
+     "row": "rf/tuned/cold",
+     "new": {
+      "baseline_mean": 17.313974965831534,
+      "baseline_sd": 0.37365352738852187,
+      "sfan_mean": 9.672794342041016,
+      "sfan_sd": 0.4105927203826292,
+      "diff": 7.641180623790518,
+      "threshold": 0.4105927203826292,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 17.313974965831534,
+      "baseline_sd": 0.37365352738852187,
+      "sfan_mean": 9.60927708943685,
+      "sfan_sd": 0.3176834878766625,
+      "diff": 7.704697876394684,
+      "threshold": 0.37365352738852187,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "A' | zero | gradient boosting, fixed / searched | worst case",
+   "fold": "A_prime",
+   "class": "zero",
+   "column": "gradient boosting, fixed / searched",
+   "metric": "pm_linf",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "13.89 / 10.97",
+   "rows": [
+    {
+     "row": "hgb/ref/cold",
+     "new": {
+      "baseline_mean": 13.888663328916444,
+      "baseline_sd": 0.0,
+      "sfan_mean": 9.672794342041016,
+      "sfan_sd": 0.4105927203826292,
+      "diff": 4.215868986875428,
+      "threshold": 0.4105927203826292,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 13.888663328916444,
+      "baseline_sd": 0.0,
+      "sfan_mean": 9.60927708943685,
+      "sfan_sd": 0.3176834878766625,
+      "diff": 4.279386239479594,
+      "threshold": 0.3176834878766625,
+      "class": "worse"
+     }
+    },
+    {
+     "row": "hgb/tuned/cold",
+     "new": {
+      "baseline_mean": 10.967344885565709,
+      "baseline_sd": 0.0,
+      "sfan_mean": 9.672794342041016,
+      "sfan_sd": 0.4105927203826292,
+      "diff": 1.294550543524693,
+      "threshold": 0.4105927203826292,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 10.967344885565709,
+      "baseline_sd": 0.0,
+      "sfan_mean": 9.60927708943685,
+      "sfan_sd": 0.3176834878766625,
+      "diff": 1.358067796128859,
+      "threshold": 0.3176834878766625,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "B' | measured | GRU, fixed recipe | rotor MSE",
+   "fold": "B_prime",
+   "class": "measured",
+   "column": "GRU, fixed recipe",
+   "metric": "pm_mse",
+   "against": "f0-rest",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "3.99 +- 1.19",
+   "rows": [
+    {
+     "row": "gru/ref/oracle",
+     "new": {
+      "baseline_mean": 3.9888822349679347,
+      "baseline_sd": 1.1920456844331266,
+      "sfan_mean": 0.7638994201492734,
+      "sfan_sd": 0.09246204486851427,
+      "diff": 3.2249828148186612,
+      "threshold": 1.1920456844331266,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 3.9888822349679347,
+      "baseline_sd": 1.1920456844331266,
+      "sfan_mean": 0.7404336671022452,
+      "sfan_sd": 0.07705164450625591,
+      "diff": 3.2484485678656894,
+      "threshold": 1.1920456844331266,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "B' | measured | GRU, tuned on validation | rotor MSE",
+   "fold": "B_prime",
+   "class": "measured",
+   "column": "GRU, tuned on validation",
+   "metric": "pm_mse",
+   "against": "f0-rest",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "1.34 +- 0.45",
+   "rows": [
+    {
+     "row": "gru/hpobest/oracle",
+     "new": {
+      "baseline_mean": 1.336024271535921,
+      "baseline_sd": 0.4509125294879529,
+      "sfan_mean": 0.7638994201492734,
+      "sfan_sd": 0.09246204486851427,
+      "diff": 0.5721248513866476,
+      "threshold": 0.4509125294879529,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 1.336024271535921,
+      "baseline_sd": 0.4509125294879529,
+      "sfan_mean": 0.7404336671022452,
+      "sfan_sd": 0.07705164450625591,
+      "diff": 0.5955906044336757,
+      "threshold": 0.4509125294879529,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "B' | measured | LSTM, fixed recipe (width 71) | rotor MSE",
+   "fold": "B_prime",
+   "class": "measured",
+   "column": "LSTM, fixed recipe (width 71)",
+   "metric": "pm_mse",
+   "against": "f0-rest",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "2.46 +- 0.68",
+   "rows": [
+    {
+     "row": "lstm/ref/oracle",
+     "new": {
+      "baseline_mean": 2.4639222188738437,
+      "baseline_sd": 0.681719159165555,
+      "sfan_mean": 0.7638994201492734,
+      "sfan_sd": 0.09246204486851427,
+      "diff": 1.7000227987245702,
+      "threshold": 0.681719159165555,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 2.4639222188738437,
+      "baseline_sd": 0.681719159165555,
+      "sfan_mean": 0.7404336671022452,
+      "sfan_sd": 0.07705164450625591,
+      "diff": 1.7234885517715983,
+      "threshold": 0.681719159165555,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "B' | measured | LSTM, tuned on validation (width 55) | rotor MSE",
+   "fold": "B_prime",
+   "class": "measured",
+   "column": "LSTM, tuned on validation (width 55)",
+   "metric": "pm_mse",
+   "against": "f0-rest",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "3.89 +- 1.66",
+   "rows": [
+    {
+     "row": "lstm/hpobest/oracle",
+     "new": {
+      "baseline_mean": 3.8931971775104537,
+      "baseline_sd": 1.6606026584215576,
+      "sfan_mean": 0.7638994201492734,
+      "sfan_sd": 0.09246204486851427,
+      "diff": 3.12929775736118,
+      "threshold": 1.6606026584215576,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 3.8931971775104537,
+      "baseline_sd": 1.6606026584215576,
+      "sfan_mean": 0.7404336671022452,
+      "sfan_sd": 0.07705164450625591,
+      "diff": 3.1527635104082083,
+      "threshold": 1.6606026584215576,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "B' | measured | raw-input TCN | rotor MSE",
+   "fold": "B_prime",
+   "class": "measured",
+   "column": "raw-input TCN",
+   "metric": "pm_mse",
+   "against": "f0-rest",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "6.99 +- 1.49",
+   "rows": [
+    {
+     "row": "tcn/oracle/oracle",
+     "new": {
+      "baseline_mean": 6.991004621011494,
+      "baseline_sd": 1.487231999672009,
+      "sfan_mean": 0.7638994201492734,
+      "sfan_sd": 0.09246204486851427,
+      "diff": 6.227105200862221,
+      "threshold": 1.487231999672009,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 6.991004621011494,
+      "baseline_sd": 1.487231999672009,
+      "sfan_mean": 0.7404336671022452,
+      "sfan_sd": 0.07705164450625591,
+      "diff": 6.250570953909249,
+      "threshold": 1.487231999672009,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "B' | measured | GRU, fixed recipe | worst case",
+   "fold": "B_prime",
+   "class": "measured",
+   "column": "GRU, fixed recipe",
+   "metric": "pm_linf",
+   "against": "f0-rest",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "5.90 +- 0.64",
+   "rows": [
+    {
+     "row": "gru/ref/oracle",
+     "new": {
+      "baseline_mean": 5.899489817675281,
+      "baseline_sd": 0.6396364483675445,
+      "sfan_mean": 4.395023345947266,
+      "sfan_sd": 0.08777354331909228,
+      "diff": 1.5044664717280156,
+      "threshold": 0.6396364483675445,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 5.899489817675281,
+      "baseline_sd": 0.6396364483675445,
+      "sfan_mean": 4.277258555094401,
+      "sfan_sd": 0.17490940930620721,
+      "diff": 1.62223126258088,
+      "threshold": 0.6396364483675445,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "B' | measured | GRU, tuned on validation | worst case",
+   "fold": "B_prime",
+   "class": "measured",
+   "column": "GRU, tuned on validation",
+   "metric": "pm_linf",
+   "against": "f0-rest",
+   "new": "better",
+   "submitted": "tie",
+   "same": false,
+   "baseline_value": "3.87 +- 0.45",
+   "rows": [
+    {
+     "row": "gru/hpobest/oracle",
+     "new": {
+      "baseline_mean": 3.868315399298401,
+      "baseline_sd": 0.44978797547719707,
+      "sfan_mean": 4.395023345947266,
+      "sfan_sd": 0.08777354331909228,
+      "diff": -0.5267079466488647,
+      "threshold": 0.44978797547719707,
+      "class": "better"
+     },
+     "submitted_form": {
+      "baseline_mean": 3.868315399298401,
+      "baseline_sd": 0.44978797547719707,
+      "sfan_mean": 4.277258555094401,
+      "sfan_sd": 0.17490940930620721,
+      "diff": -0.4089431557960004,
+      "threshold": 0.44978797547719707,
+      "class": "indistinguishable"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "B' | measured | LSTM, fixed recipe (width 71) | worst case",
+   "fold": "B_prime",
+   "class": "measured",
+   "column": "LSTM, fixed recipe (width 71)",
+   "metric": "pm_linf",
+   "against": "f0-rest",
+   "new": "tie",
+   "submitted": "tie",
+   "same": true,
+   "baseline_value": "6.52 +- 2.61",
+   "rows": [
+    {
+     "row": "lstm/ref/oracle",
+     "new": {
+      "baseline_mean": 6.519411793821388,
+      "baseline_sd": 2.6105045315988247,
+      "sfan_mean": 4.395023345947266,
+      "sfan_sd": 0.08777354331909228,
+      "diff": 2.1243884478741224,
+      "threshold": 2.6105045315988247,
+      "class": "indistinguishable"
+     },
+     "submitted_form": {
+      "baseline_mean": 6.519411793821388,
+      "baseline_sd": 2.6105045315988247,
+      "sfan_mean": 4.277258555094401,
+      "sfan_sd": 0.17490940930620721,
+      "diff": 2.2421532387269867,
+      "threshold": 2.6105045315988247,
+      "class": "indistinguishable"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "B' | measured | LSTM, tuned on validation (width 55) | worst case",
+   "fold": "B_prime",
+   "class": "measured",
+   "column": "LSTM, tuned on validation (width 55)",
+   "metric": "pm_linf",
+   "against": "f0-rest",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "6.22 +- 1.26",
+   "rows": [
+    {
+     "row": "lstm/hpobest/oracle",
+     "new": {
+      "baseline_mean": 6.222173459661074,
+      "baseline_sd": 1.2579482335674257,
+      "sfan_mean": 4.395023345947266,
+      "sfan_sd": 0.08777354331909228,
+      "diff": 1.8271501137138086,
+      "threshold": 1.2579482335674257,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 6.222173459661074,
+      "baseline_sd": 1.2579482335674257,
+      "sfan_mean": 4.277258555094401,
+      "sfan_sd": 0.17490940930620721,
+      "diff": 1.944914904566673,
+      "threshold": 1.2579482335674257,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "B' | measured | raw-input TCN | worst case",
+   "fold": "B_prime",
+   "class": "measured",
+   "column": "raw-input TCN",
+   "metric": "pm_linf",
+   "against": "f0-rest",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "9.83 +- 0.59",
+   "rows": [
+    {
+     "row": "tcn/oracle/oracle",
+     "new": {
+      "baseline_mean": 9.825405612148673,
+      "baseline_sd": 0.5861440270253446,
+      "sfan_mean": 4.395023345947266,
+      "sfan_sd": 0.08777354331909228,
+      "diff": 5.430382266201407,
+      "threshold": 0.5861440270253446,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 9.825405612148673,
+      "baseline_sd": 0.5861440270253446,
+      "sfan_mean": 4.277258555094401,
+      "sfan_sd": 0.17490940930620721,
+      "diff": 5.548147057054272,
+      "threshold": 0.5861440270253446,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "B' | zero | GRU, fixed recipe | rotor MSE",
+   "fold": "B_prime",
+   "class": "zero",
+   "column": "GRU, fixed recipe",
+   "metric": "pm_mse",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "6.45 +- 2.06",
+   "rows": [
+    {
+     "row": "gru/ref/cold",
+     "new": {
+      "baseline_mean": 6.451163176556624,
+      "baseline_sd": 2.0624848372873594,
+      "sfan_mean": 3.166144781468489,
+      "sfan_sd": 0.14695250509889382,
+      "diff": 3.2850183950881346,
+      "threshold": 2.0624848372873594,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 6.451163176556624,
+      "baseline_sd": 2.0624848372873594,
+      "sfan_mean": 3.124158382227575,
+      "sfan_sd": 0.13134787657433403,
+      "diff": 3.327004794329049,
+      "threshold": 2.0624848372873594,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "B' | zero | GRU, tuned on validation | rotor MSE",
+   "fold": "B_prime",
+   "class": "zero",
+   "column": "GRU, tuned on validation",
+   "metric": "pm_mse",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "5.04 +- 1.63",
+   "rows": [
+    {
+     "row": "gru/hpobest/cold",
+     "new": {
+      "baseline_mean": 5.036169301230497,
+      "baseline_sd": 1.6251221627872716,
+      "sfan_mean": 3.166144781468489,
+      "sfan_sd": 0.14695250509889382,
+      "diff": 1.8700245197620076,
+      "threshold": 1.6251221627872716,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 5.036169301230497,
+      "baseline_sd": 1.6251221627872716,
+      "sfan_mean": 3.124158382227575,
+      "sfan_sd": 0.13134787657433403,
+      "diff": 1.9120109190029217,
+      "threshold": 1.6251221627872716,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "B' | zero | LSTM, fixed recipe (width 71) | rotor MSE",
+   "fold": "B_prime",
+   "class": "zero",
+   "column": "LSTM, fixed recipe (width 71)",
+   "metric": "pm_mse",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "11.65 +- 3.98",
+   "rows": [
+    {
+     "row": "lstm/ref/cold",
+     "new": {
+      "baseline_mean": 11.652824721402327,
+      "baseline_sd": 3.9815563341459224,
+      "sfan_mean": 3.166144781468489,
+      "sfan_sd": 0.14695250509889382,
+      "diff": 8.486679939933838,
+      "threshold": 3.9815563341459224,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 11.652824721402327,
+      "baseline_sd": 3.9815563341459224,
+      "sfan_mean": 3.124158382227575,
+      "sfan_sd": 0.13134787657433403,
+      "diff": 8.528666339174752,
+      "threshold": 3.9815563341459224,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "B' | zero | LSTM, tuned on validation (width 55) | rotor MSE",
+   "fold": "B_prime",
+   "class": "zero",
+   "column": "LSTM, tuned on validation (width 55)",
+   "metric": "pm_mse",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "12.06 +- 2.88",
+   "rows": [
+    {
+     "row": "lstm/hpobest/cold",
+     "new": {
+      "baseline_mean": 12.062707467395578,
+      "baseline_sd": 2.8754589433550763,
+      "sfan_mean": 3.166144781468489,
+      "sfan_sd": 0.14695250509889382,
+      "diff": 8.896562685927089,
+      "threshold": 2.8754589433550763,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 12.062707467395578,
+      "baseline_sd": 2.8754589433550763,
+      "sfan_mean": 3.124158382227575,
+      "sfan_sd": 0.13134787657433403,
+      "diff": 8.938549085168003,
+      "threshold": 2.8754589433550763,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "B' | zero | raw-input TCN | rotor MSE",
+   "fold": "B_prime",
+   "class": "zero",
+   "column": "raw-input TCN",
+   "metric": "pm_mse",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "8.33 +- 1.45",
+   "rows": [
+    {
+     "row": "tcn/cold/cold",
+     "new": {
+      "baseline_mean": 8.331623521316715,
+      "baseline_sd": 1.4541146526810544,
+      "sfan_mean": 3.166144781468489,
+      "sfan_sd": 0.14695250509889382,
+      "diff": 5.165478739848226,
+      "threshold": 1.4541146526810544,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 8.331623521316715,
+      "baseline_sd": 1.4541146526810544,
+      "sfan_mean": 3.124158382227575,
+      "sfan_sd": 0.13134787657433403,
+      "diff": 5.207465139089139,
+      "threshold": 1.4541146526810544,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "B' | zero | EWMA-TCN | rotor MSE",
+   "fold": "B_prime",
+   "class": "zero",
+   "column": "EWMA-TCN",
+   "metric": "pm_mse",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "20.41 +- 1.24",
+   "rows": [
+    {
+     "row": "ewma_tcn/tpel/cold",
+     "new": {
+      "baseline_mean": 20.41177132344055,
+      "baseline_sd": 1.2392577351058844,
+      "sfan_mean": 3.166144781468489,
+      "sfan_sd": 0.14695250509889382,
+      "diff": 17.24562654197206,
+      "threshold": 1.2392577351058844,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 20.41177132344055,
+      "baseline_sd": 1.2392577351058844,
+      "sfan_mean": 3.124158382227575,
+      "sfan_sd": 0.13134787657433403,
+      "diff": 17.287612941212977,
+      "threshold": 1.2392577351058844,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "B' | zero | random forest (fixed = searched) | rotor MSE",
+   "fold": "B_prime",
+   "class": "zero",
+   "column": "random forest (fixed = searched)",
+   "metric": "pm_mse",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "27.93 +- 0.50",
+   "rows": [
+    {
+     "row": "rf/ref/cold",
+     "new": {
+      "baseline_mean": 27.930344617721563,
+      "baseline_sd": 0.49811745444382666,
+      "sfan_mean": 3.166144781468489,
+      "sfan_sd": 0.14695250509889382,
+      "diff": 24.764199836253074,
+      "threshold": 0.49811745444382666,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 27.930344617721563,
+      "baseline_sd": 0.49811745444382666,
+      "sfan_mean": 3.124158382227575,
+      "sfan_sd": 0.13134787657433403,
+      "diff": 24.80618623549399,
+      "threshold": 0.49811745444382666,
+      "class": "worse"
+     }
+    },
+    {
+     "row": "rf/tuned/cold",
+     "new": {
+      "baseline_mean": 27.930344617721563,
+      "baseline_sd": 0.49811745444382666,
+      "sfan_mean": 3.166144781468489,
+      "sfan_sd": 0.14695250509889382,
+      "diff": 24.764199836253074,
+      "threshold": 0.49811745444382666,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 27.930344617721563,
+      "baseline_sd": 0.49811745444382666,
+      "sfan_mean": 3.124158382227575,
+      "sfan_sd": 0.13134787657433403,
+      "diff": 24.80618623549399,
+      "threshold": 0.49811745444382666,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "B' | zero | gradient boosting, fixed / searched | rotor MSE",
+   "fold": "B_prime",
+   "class": "zero",
+   "column": "gradient boosting, fixed / searched",
+   "metric": "pm_mse",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "18.69 / 19.10",
+   "rows": [
+    {
+     "row": "hgb/ref/cold",
+     "new": {
+      "baseline_mean": 18.688431880919033,
+      "baseline_sd": 0.0,
+      "sfan_mean": 3.166144781468489,
+      "sfan_sd": 0.14695250509889382,
+      "diff": 15.522287099450544,
+      "threshold": 0.14695250509889382,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 18.688431880919033,
+      "baseline_sd": 0.0,
+      "sfan_mean": 3.124158382227575,
+      "sfan_sd": 0.13134787657433403,
+      "diff": 15.564273498691458,
+      "threshold": 0.13134787657433403,
+      "class": "worse"
+     }
+    },
+    {
+     "row": "hgb/tuned/cold",
+     "new": {
+      "baseline_mean": 19.103236793024656,
+      "baseline_sd": 0.0,
+      "sfan_mean": 3.166144781468489,
+      "sfan_sd": 0.14695250509889382,
+      "diff": 15.937092011556167,
+      "threshold": 0.14695250509889382,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 19.103236793024656,
+      "baseline_sd": 0.0,
+      "sfan_mean": 3.124158382227575,
+      "sfan_sd": 0.13134787657433403,
+      "diff": 15.979078410797081,
+      "threshold": 0.13134787657433403,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "B' | zero | GRU, fixed recipe | worst case",
+   "fold": "B_prime",
+   "class": "zero",
+   "column": "GRU, fixed recipe",
+   "metric": "pm_linf",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "31.83 +- 1.96",
+   "rows": [
+    {
+     "row": "gru/ref/cold",
+     "new": {
+      "baseline_mean": 31.82937699690912,
+      "baseline_sd": 1.959452482058637,
+      "sfan_mean": 12.152458190917969,
+      "sfan_sd": 0.1706373857985961,
+      "diff": 19.67691880599115,
+      "threshold": 1.959452482058637,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 31.82937699690912,
+      "baseline_sd": 1.959452482058637,
+      "sfan_mean": 12.077377319335938,
+      "sfan_sd": 0.23654122642299133,
+      "diff": 19.75199967757318,
+      "threshold": 1.959452482058637,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "B' | zero | GRU, tuned on validation | worst case",
+   "fold": "B_prime",
+   "class": "zero",
+   "column": "GRU, tuned on validation",
+   "metric": "pm_linf",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "30.27 +- 0.70",
+   "rows": [
+    {
+     "row": "gru/hpobest/cold",
+     "new": {
+      "baseline_mean": 30.27211867848116,
+      "baseline_sd": 0.6959753845282807,
+      "sfan_mean": 12.152458190917969,
+      "sfan_sd": 0.1706373857985961,
+      "diff": 18.11966048756319,
+      "threshold": 0.6959753845282807,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 30.27211867848116,
+      "baseline_sd": 0.6959753845282807,
+      "sfan_mean": 12.077377319335938,
+      "sfan_sd": 0.23654122642299133,
+      "diff": 18.194741359145223,
+      "threshold": 0.6959753845282807,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "B' | zero | LSTM, fixed recipe (width 71) | worst case",
+   "fold": "B_prime",
+   "class": "zero",
+   "column": "LSTM, fixed recipe (width 71)",
+   "metric": "pm_linf",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "31.70 +- 2.47",
+   "rows": [
+    {
+     "row": "lstm/ref/cold",
+     "new": {
+      "baseline_mean": 31.69946186640884,
+      "baseline_sd": 2.4732396932402168,
+      "sfan_mean": 12.152458190917969,
+      "sfan_sd": 0.1706373857985961,
+      "diff": 19.54700367549087,
+      "threshold": 2.4732396932402168,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 31.69946186640884,
+      "baseline_sd": 2.4732396932402168,
+      "sfan_mean": 12.077377319335938,
+      "sfan_sd": 0.23654122642299133,
+      "diff": 19.6220845470729,
+      "threshold": 2.4732396932402168,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "B' | zero | LSTM, tuned on validation (width 55) | worst case",
+   "fold": "B_prime",
+   "class": "zero",
+   "column": "LSTM, tuned on validation (width 55)",
+   "metric": "pm_linf",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "32.42 +- 4.31",
+   "rows": [
+    {
+     "row": "lstm/hpobest/cold",
+     "new": {
+      "baseline_mean": 32.41931221926475,
+      "baseline_sd": 4.313493384534991,
+      "sfan_mean": 12.152458190917969,
+      "sfan_sd": 0.1706373857985961,
+      "diff": 20.266854028346778,
+      "threshold": 4.313493384534991,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 32.41931221926475,
+      "baseline_sd": 4.313493384534991,
+      "sfan_mean": 12.077377319335938,
+      "sfan_sd": 0.23654122642299133,
+      "diff": 20.34193489992881,
+      "threshold": 4.313493384534991,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "B' | zero | raw-input TCN | worst case",
+   "fold": "B_prime",
+   "class": "zero",
+   "column": "raw-input TCN",
+   "metric": "pm_linf",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "18.48 +- 3.03",
+   "rows": [
+    {
+     "row": "tcn/cold/cold",
+     "new": {
+      "baseline_mean": 18.47992693236557,
+      "baseline_sd": 3.0308394119194557,
+      "sfan_mean": 12.152458190917969,
+      "sfan_sd": 0.1706373857985961,
+      "diff": 6.3274687414476,
+      "threshold": 3.0308394119194557,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 18.47992693236557,
+      "baseline_sd": 3.0308394119194557,
+      "sfan_mean": 12.077377319335938,
+      "sfan_sd": 0.23654122642299133,
+      "diff": 6.402549613029631,
+      "threshold": 3.0308394119194557,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "B' | zero | EWMA-TCN | worst case",
+   "fold": "B_prime",
+   "class": "zero",
+   "column": "EWMA-TCN",
+   "metric": "pm_linf",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "24.32 +- 4.66",
+   "rows": [
+    {
+     "row": "ewma_tcn/tpel/cold",
+     "new": {
+      "baseline_mean": 24.316643255742804,
+      "baseline_sd": 4.658949917106636,
+      "sfan_mean": 12.152458190917969,
+      "sfan_sd": 0.1706373857985961,
+      "diff": 12.164185064824835,
+      "threshold": 4.658949917106636,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 24.316643255742804,
+      "baseline_sd": 4.658949917106636,
+      "sfan_mean": 12.077377319335938,
+      "sfan_sd": 0.23654122642299133,
+      "diff": 12.239265936406866,
+      "threshold": 4.658949917106636,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "B' | zero | random forest (fixed = searched) | worst case",
+   "fold": "B_prime",
+   "class": "zero",
+   "column": "random forest (fixed = searched)",
+   "metric": "pm_linf",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "16.74 +- 0.43",
+   "rows": [
+    {
+     "row": "rf/ref/cold",
+     "new": {
+      "baseline_mean": 16.738719018114335,
+      "baseline_sd": 0.43160354145661817,
+      "sfan_mean": 12.152458190917969,
+      "sfan_sd": 0.1706373857985961,
+      "diff": 4.586260827196366,
+      "threshold": 0.43160354145661817,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 16.738719018114335,
+      "baseline_sd": 0.43160354145661817,
+      "sfan_mean": 12.077377319335938,
+      "sfan_sd": 0.23654122642299133,
+      "diff": 4.661341698778397,
+      "threshold": 0.43160354145661817,
+      "class": "worse"
+     }
+    },
+    {
+     "row": "rf/tuned/cold",
+     "new": {
+      "baseline_mean": 16.738719018114335,
+      "baseline_sd": 0.43160354145661817,
+      "sfan_mean": 12.152458190917969,
+      "sfan_sd": 0.1706373857985961,
+      "diff": 4.586260827196366,
+      "threshold": 0.43160354145661817,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 16.738719018114335,
+      "baseline_sd": 0.43160354145661817,
+      "sfan_mean": 12.077377319335938,
+      "sfan_sd": 0.23654122642299133,
+      "diff": 4.661341698778397,
+      "threshold": 0.43160354145661817,
+      "class": "worse"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "B' | zero | gradient boosting, fixed / searched | worst case",
+   "fold": "B_prime",
+   "class": "zero",
+   "column": "gradient boosting, fixed / searched",
+   "metric": "pm_linf",
+   "against": "cold",
+   "new": "worse",
+   "submitted": "worse",
+   "same": true,
+   "baseline_value": "15.69 / 16.10",
+   "rows": [
+    {
+     "row": "hgb/ref/cold",
+     "new": {
+      "baseline_mean": 15.690806208983972,
+      "baseline_sd": 0.0,
+      "sfan_mean": 12.152458190917969,
+      "sfan_sd": 0.1706373857985961,
+      "diff": 3.538348018066003,
+      "threshold": 0.1706373857985961,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 15.690806208983972,
+      "baseline_sd": 0.0,
+      "sfan_mean": 12.077377319335938,
+      "sfan_sd": 0.23654122642299133,
+      "diff": 3.613428889648034,
+      "threshold": 0.23654122642299133,
+      "class": "worse"
+     }
+    },
+    {
+     "row": "hgb/tuned/cold",
+     "new": {
+      "baseline_mean": 16.09676255613489,
+      "baseline_sd": 0.0,
+      "sfan_mean": 12.152458190917969,
+      "sfan_sd": 0.1706373857985961,
+      "diff": 3.9443043652169223,
+      "threshold": 0.1706373857985961,
+      "class": "worse"
+     },
+     "submitted_form": {
+      "baseline_mean": 16.09676255613489,
+      "baseline_sd": 0.0,
+      "sfan_mean": 12.077377319335938,
+      "sfan_sd": 0.23654122642299133,
+      "diff": 4.0193852367989535,
+      "threshold": 0.23654122642299133,
+      "class": "worse"
+     }
+    }
+   ]
+  }
+ ],
+ "bold": [
+  {
+   "cell": "C | measured | SFAN v3d | rotor MSE",
+   "new": true,
+   "submitted": true,
+   "same": true
+  },
+  {
+   "cell": "C | measured | SFAN v3d | worst case",
+   "new": true,
+   "submitted": true,
+   "same": true
+  },
+  {
+   "cell": "C | zero | SFAN v3d | rotor MSE",
+   "new": false,
+   "submitted": false,
+   "same": true
+  },
+  {
+   "cell": "C | zero | SFAN v3d | worst case",
+   "new": false,
+   "submitted": false,
+   "same": true
+  },
+  {
+   "cell": "A' | measured | SFAN v3d | rotor MSE",
+   "new": false,
+   "submitted": false,
+   "same": true
+  },
+  {
+   "cell": "A' | measured | SFAN v3d | worst case",
+   "new": false,
+   "submitted": false,
+   "same": true
+  },
+  {
+   "cell": "A' | zero | SFAN v3d | rotor MSE",
+   "new": true,
+   "submitted": true,
+   "same": true
+  },
+  {
+   "cell": "A' | zero | SFAN v3d | worst case",
+   "new": true,
+   "submitted": true,
+   "same": true
+  },
+  {
+   "cell": "B' | measured | SFAN v3d | rotor MSE",
+   "new": true,
+   "submitted": true,
+   "same": true
+  },
+  {
+   "cell": "B' | measured | SFAN v3d | worst case",
+   "new": false,
+   "submitted": false,
+   "same": true
+  },
+  {
+   "cell": "B' | zero | SFAN v3d | rotor MSE",
+   "new": true,
+   "submitted": true,
+   "same": true
+  },
+  {
+   "cell": "B' | zero | SFAN v3d | worst case",
+   "new": true,
+   "submitted": true,
+   "same": true
+  }
+ ],
+ "sentences": [
+  {
+   "id": "gru_tuned_vs_declared",
+   "line_at_writing": 600,
+   "lines_found": [
+    600
+   ],
+   "fragment": "SFAN v3d was better in 10 of the 15 cells, tied in 5 and worse in none",
+   "note": "The sentence counts 15 cells (five metrics per fold). Recounted: its six rotor cells of tab:retrained (per its breakdown: C better on all five, B' tie on the rotor L-inf, A' tie on four). The other nine (four-target MSE and L-inf at 2 Hz, robust rotor L-inf after burn-in) have no new SFAN value in the source of 71.23 and are not recounted. The next sentence ('better than the tuned GRU on C and B' and indistinguishable from it on A'') rests on the same 15 cells.",
+   "claims": [
+    {
+     "what": "tally",
+     "against": "class",
+     "cells": [
+      "C | measured | GRU, tuned on validation | rotor MSE",
+      "C | measured | GRU, tuned on validation | worst case",
+      "A' | measured | GRU, tuned on validation | rotor MSE",
+      "A' | measured | GRU, tuned on validation | worst case",
+      "B' | measured | GRU, tuned on validation | rotor MSE",
+      "B' | measured | GRU, tuned on validation | worst case"
+     ],
+     "printed": "worse 3, tie 3, better 0 of 6",
+     "submitted_form": "worse 3, tie 3, better 0 of 6",
+     "new": "worse 3, tie 2, better 1 of 6",
+     "same": false
+    },
+    {
+     "what": "where:tie",
+     "against": "class",
+     "cells": [
+      "C | measured | GRU, tuned on validation | rotor MSE",
+      "C | measured | GRU, tuned on validation | worst case",
+      "A' | measured | GRU, tuned on validation | rotor MSE",
+      "A' | measured | GRU, tuned on validation | worst case",
+      "B' | measured | GRU, tuned on validation | rotor MSE",
+      "B' | measured | GRU, tuned on validation | worst case"
+     ],
+     "printed": "A' | measured | GRU, tuned on validation | rotor MSE; A' | measured | GRU, tuned on validation | worst case; B' | measured | GRU, tuned on validation | worst case",
+     "submitted_form": "A' | measured | GRU, tuned on validation | rotor MSE; A' | measured | GRU, tuned on validation | worst case; B' | measured | GRU, tuned on validation | worst case",
+     "new": "A' | measured | GRU, tuned on validation | rotor MSE; A' | measured | GRU, tuned on validation | worst case",
+     "same": false
+    }
+   ],
+   "same": false
+  },
+  {
+   "id": "gru_tuned_vs_lsq",
+   "line_at_writing": 600,
+   "lines_found": [
+    600
+   ],
+   "fragment": "Against the lsq start the tally was 9 better, 5 tied and 1 worse",
+   "note": "Comparisons against lsq, which tab:retrained prints without a verdict (the record's verdicts.lsq). The sentence counts 15 cells, nine outside this table; recounted: the one cell it names among its six rotor cells (the GRU's B' rotor L-inf lower than that of lsq).",
+   "claims": [
+    {
+     "what": "where:better",
+     "against": "lsq",
+     "cells": [
+      "C | measured | GRU, tuned on validation | rotor MSE",
+      "C | measured | GRU, tuned on validation | worst case",
+      "A' | measured | GRU, tuned on validation | rotor MSE",
+      "A' | measured | GRU, tuned on validation | worst case",
+      "B' | measured | GRU, tuned on validation | rotor MSE",
+      "B' | measured | GRU, tuned on validation | worst case"
+     ],
+     "printed": "B' | measured | GRU, tuned on validation | worst case",
+     "submitted_form": "B' | measured | GRU, tuned on validation | worst case",
+     "new": "B' | measured | GRU, tuned on validation | worst case",
+     "same": true
+    }
+   ],
+   "same": true
+  },
+  {
+   "id": "lstm_mse",
+   "line_at_writing": 602,
+   "lines_found": [
+    602
+   ],
+   "fragment": "The LSTM was worse than SFAN v3d on the pooled rotor MSE on every fold under both recipes and both starts, with one tie",
+   "note": "",
+   "claims": [
+    {
+     "what": "tally",
+     "against": "class",
+     "cells": [
+      "C | measured | LSTM, fixed recipe (width 71) | rotor MSE",
+      "C | measured | LSTM, tuned on validation (width 55) | rotor MSE",
+      "C | zero | LSTM, fixed recipe (width 71) | rotor MSE",
+      "C | zero | LSTM, tuned on validation (width 55) | rotor MSE",
+      "A' | measured | LSTM, fixed recipe (width 71) | rotor MSE",
+      "A' | measured | LSTM, tuned on validation (width 55) | rotor MSE",
+      "A' | zero | LSTM, fixed recipe (width 71) | rotor MSE",
+      "A' | zero | LSTM, tuned on validation (width 55) | rotor MSE",
+      "B' | measured | LSTM, fixed recipe (width 71) | rotor MSE",
+      "B' | measured | LSTM, tuned on validation (width 55) | rotor MSE",
+      "B' | zero | LSTM, fixed recipe (width 71) | rotor MSE",
+      "B' | zero | LSTM, tuned on validation (width 55) | rotor MSE"
+     ],
+     "printed": "worse 11, tie 1, better 0 of 12",
+     "submitted_form": "worse 11, tie 1, better 0 of 12",
+     "new": "worse 11, tie 1, better 0 of 12",
+     "same": true
+    },
+    {
+     "what": "where:tie",
+     "against": "class",
+     "cells": [
+      "C | measured | LSTM, fixed recipe (width 71) | rotor MSE",
+      "C | measured | LSTM, tuned on validation (width 55) | rotor MSE",
+      "C | zero | LSTM, fixed recipe (width 71) | rotor MSE",
+      "C | zero | LSTM, tuned on validation (width 55) | rotor MSE",
+      "A' | measured | LSTM, fixed recipe (width 71) | rotor MSE",
+      "A' | measured | LSTM, tuned on validation (width 55) | rotor MSE",
+      "A' | zero | LSTM, fixed recipe (width 71) | rotor MSE",
+      "A' | zero | LSTM, tuned on validation (width 55) | rotor MSE",
+      "B' | measured | LSTM, fixed recipe (width 71) | rotor MSE",
+      "B' | measured | LSTM, tuned on validation (width 55) | rotor MSE",
+      "B' | zero | LSTM, fixed recipe (width 71) | rotor MSE",
+      "B' | zero | LSTM, tuned on validation (width 55) | rotor MSE"
+     ],
+     "printed": "C | zero | LSTM, tuned on validation (width 55) | rotor MSE",
+     "submitted_form": "C | zero | LSTM, tuned on validation (width 55) | rotor MSE",
+     "new": "C | zero | LSTM, tuned on validation (width 55) | rotor MSE",
+     "same": true
+    }
+   ],
+   "same": true
+  },
+  {
+   "id": "lstm_linf_measured",
+   "line_at_writing": 602,
+   "lines_found": [
+    602
+   ],
+   "fragment": "indistinguishable from SFAN v3d on one fold per recipe",
+   "note": "",
+   "claims": [
+    {
+     "what": "tally",
+     "against": "class",
+     "cells": [
+      "C | measured | LSTM, fixed recipe (width 71) | worst case",
+      "A' | measured | LSTM, fixed recipe (width 71) | worst case",
+      "B' | measured | LSTM, fixed recipe (width 71) | worst case"
+     ],
+     "printed": "worse 2, tie 1, better 0 of 3",
+     "submitted_form": "worse 2, tie 1, better 0 of 3",
+     "new": "worse 2, tie 1, better 0 of 3",
+     "same": true
+    },
+    {
+     "what": "tally",
+     "against": "class",
+     "cells": [
+      "C | measured | LSTM, tuned on validation (width 55) | worst case",
+      "A' | measured | LSTM, tuned on validation (width 55) | worst case",
+      "B' | measured | LSTM, tuned on validation (width 55) | worst case"
+     ],
+     "printed": "worse 2, tie 1, better 0 of 3",
+     "submitted_form": "worse 2, tie 1, better 0 of 3",
+     "new": "worse 2, tie 1, better 0 of 3",
+     "same": true
+    }
+   ],
+   "same": true
+  },
+  {
+   "id": "tcn",
+   "line_at_writing": 602,
+   "lines_found": [
+    602
+   ],
+   "fragment": "The convolutional network was worse than SFAN v3d on both signals on every fold with the $t=0$ temperatures",
+   "note": "Also counts 'and on the pooled MSE without them' (the zero-start TCN).",
+   "claims": [
+    {
+     "what": "tally",
+     "against": "class",
+     "cells": [
+      "C | measured | raw-input TCN | rotor MSE",
+      "C | measured | raw-input TCN | worst case",
+      "A' | measured | raw-input TCN | rotor MSE",
+      "A' | measured | raw-input TCN | worst case",
+      "B' | measured | raw-input TCN | rotor MSE",
+      "B' | measured | raw-input TCN | worst case"
+     ],
+     "printed": "worse 6, tie 0, better 0 of 6",
+     "submitted_form": "worse 6, tie 0, better 0 of 6",
+     "new": "worse 6, tie 0, better 0 of 6",
+     "same": true
+    },
+    {
+     "what": "tally",
+     "against": "class",
+     "cells": [
+      "C | zero | raw-input TCN | rotor MSE",
+      "A' | zero | raw-input TCN | rotor MSE",
+      "B' | zero | raw-input TCN | rotor MSE"
+     ],
+     "printed": "worse 3, tie 0, better 0 of 3",
+     "submitted_form": "worse 3, tie 0, better 0 of 3",
+     "new": "worse 3, tie 0, better 0 of 3",
+     "same": true
+    }
+   ],
+   "same": true
+  },
+  {
+   "id": "stateless_mse",
+   "line_at_writing": 602,
+   "lines_found": [
+    602
+   ],
+   "fragment": "Every one of them was worse than SFAN v3d on the pooled rotor MSE on all three folds beyond the larger seed sd",
+   "note": "",
+   "claims": [
+    {
+     "what": "tally",
+     "against": "class",
+     "cells": [
+      "C | zero | EWMA-TCN | rotor MSE",
+      "C | zero | random forest (fixed = searched) | rotor MSE",
+      "C | zero | gradient boosting, fixed / searched | rotor MSE",
+      "A' | zero | EWMA-TCN | rotor MSE",
+      "A' | zero | random forest (fixed = searched) | rotor MSE",
+      "A' | zero | gradient boosting, fixed / searched | rotor MSE",
+      "B' | zero | EWMA-TCN | rotor MSE",
+      "B' | zero | random forest (fixed = searched) | rotor MSE",
+      "B' | zero | gradient boosting, fixed / searched | rotor MSE"
+     ],
+     "printed": "worse 9, tie 0, better 0 of 9",
+     "submitted_form": "worse 9, tie 0, better 0 of 9",
+     "new": "worse 9, tie 0, better 0 of 9",
+     "same": true
+    }
+   ],
+   "same": true
+  },
+  {
+   "id": "stateless_better_cell",
+   "line_at_writing": 602,
+   "lines_found": [
+    602
+   ],
+   "fragment": "The one cell in which a stateless model read better than SFAN v3d, the fold-C worst case under the cold start",
+   "note": "",
+   "claims": [
+    {
+     "what": "rows:better",
+     "against": "class",
+     "cells": [
+      "C | zero | EWMA-TCN | rotor MSE",
+      "C | zero | EWMA-TCN | worst case",
+      "C | zero | random forest (fixed = searched) | rotor MSE",
+      "C | zero | random forest (fixed = searched) | worst case",
+      "C | zero | gradient boosting, fixed / searched | rotor MSE",
+      "C | zero | gradient boosting, fixed / searched | worst case",
+      "A' | zero | EWMA-TCN | rotor MSE",
+      "A' | zero | EWMA-TCN | worst case",
+      "A' | zero | random forest (fixed = searched) | rotor MSE",
+      "A' | zero | random forest (fixed = searched) | worst case",
+      "A' | zero | gradient boosting, fixed / searched | rotor MSE",
+      "A' | zero | gradient boosting, fixed / searched | worst case",
+      "B' | zero | EWMA-TCN | rotor MSE",
+      "B' | zero | EWMA-TCN | worst case",
+      "B' | zero | random forest (fixed = searched) | rotor MSE",
+      "B' | zero | random forest (fixed = searched) | worst case",
+      "B' | zero | gradient boosting, fixed / searched | rotor MSE",
+      "B' | zero | gradient boosting, fixed / searched | worst case"
+     ],
+     "printed": "C | zero | worst case",
+     "submitted_form": "C | zero | worst case",
+     "new": "C | zero | worst case",
+     "same": true
+    }
+   ],
+   "same": true
+  },
+  {
+   "id": "discussion_none_better",
+   "line_at_writing": 977,
+   "lines_found": [
+    977
+   ],
+   "fragment": "none of the retrained architectures was better than SFAN v3d on the pooled error on any Paderborn fold",
+   "note": "",
+   "claims": [
+    {
+     "what": "where:better",
+     "against": "class",
+     "cells": [
+      "C | measured | GRU, fixed recipe | rotor MSE",
+      "C | measured | GRU, tuned on validation | rotor MSE",
+      "C | measured | LSTM, fixed recipe (width 71) | rotor MSE",
+      "C | measured | LSTM, tuned on validation (width 55) | rotor MSE",
+      "C | measured | raw-input TCN | rotor MSE",
+      "C | zero | GRU, fixed recipe | rotor MSE",
+      "C | zero | GRU, tuned on validation | rotor MSE",
+      "C | zero | LSTM, fixed recipe (width 71) | rotor MSE",
+      "C | zero | LSTM, tuned on validation (width 55) | rotor MSE",
+      "C | zero | raw-input TCN | rotor MSE",
+      "C | zero | EWMA-TCN | rotor MSE",
+      "C | zero | random forest (fixed = searched) | rotor MSE",
+      "C | zero | gradient boosting, fixed / searched | rotor MSE",
+      "A' | measured | GRU, fixed recipe | rotor MSE",
+      "A' | measured | GRU, tuned on validation | rotor MSE",
+      "A' | measured | LSTM, fixed recipe (width 71) | rotor MSE",
+      "A' | measured | LSTM, tuned on validation (width 55) | rotor MSE",
+      "A' | measured | raw-input TCN | rotor MSE",
+      "A' | zero | GRU, fixed recipe | rotor MSE",
+      "A' | zero | GRU, tuned on validation | rotor MSE",
+      "A' | zero | LSTM, fixed recipe (width 71) | rotor MSE",
+      "A' | zero | LSTM, tuned on validation (width 55) | rotor MSE",
+      "A' | zero | raw-input TCN | rotor MSE",
+      "A' | zero | EWMA-TCN | rotor MSE",
+      "A' | zero | random forest (fixed = searched) | rotor MSE",
+      "A' | zero | gradient boosting, fixed / searched | rotor MSE",
+      "B' | measured | GRU, fixed recipe | rotor MSE",
+      "B' | measured | GRU, tuned on validation | rotor MSE",
+      "B' | measured | LSTM, fixed recipe (width 71) | rotor MSE",
+      "B' | measured | LSTM, tuned on validation (width 55) | rotor MSE",
+      "B' | measured | raw-input TCN | rotor MSE",
+      "B' | zero | GRU, fixed recipe | rotor MSE",
+      "B' | zero | GRU, tuned on validation | rotor MSE",
+      "B' | zero | LSTM, fixed recipe (width 71) | rotor MSE",
+      "B' | zero | LSTM, tuned on validation (width 55) | rotor MSE",
+      "B' | zero | raw-input TCN | rotor MSE",
+      "B' | zero | EWMA-TCN | rotor MSE",
+      "B' | zero | random forest (fixed = searched) | rotor MSE",
+      "B' | zero | gradient boosting, fixed / searched | rotor MSE"
+     ],
+     "printed": "none",
+     "submitted_form": "none",
+     "new": "none",
+     "same": true
+    }
+   ],
+   "same": true
+  },
+  {
+   "id": "discussion_gru_tuned_closest",
+   "line_at_writing": 977,
+   "lines_found": [
+    977
+   ],
+   "fragment": "the GRU tuned on validation data was the closest (1.5--3.0 times the pooled MSE of the declared start, indistinguishable on \\Ap{})",
+   "note": "The ratio '1.5--3.0 times' is a value, not recomputed here.",
+   "claims": [
+    {
+     "what": "where:tie",
+     "against": "class",
+     "cells": [
+      "C | measured | GRU, tuned on validation | rotor MSE",
+      "A' | measured | GRU, tuned on validation | rotor MSE",
+      "B' | measured | GRU, tuned on validation | rotor MSE"
+     ],
+     "printed": "A' | measured | GRU, tuned on validation | rotor MSE",
+     "submitted_form": "A' | measured | GRU, tuned on validation | rotor MSE",
+     "new": "A' | measured | GRU, tuned on validation | rotor MSE",
+     "same": true
+    }
+   ],
+   "same": true
+  },
+  {
+   "id": "discussion_five_of_eight",
+   "line_at_writing": 977,
+   "lines_found": [
+    977
+   ],
+   "fragment": "five of the eight zero-start columns of Table~\\ref{tab:retrained} read better there",
+   "note": "'there': the fold-C test set, worst case, zero start.",
+   "claims": [
+    {
+     "what": "count:better",
+     "against": "class",
+     "cells": [
+      "C | zero | GRU, fixed recipe | worst case",
+      "C | zero | GRU, tuned on validation | worst case",
+      "C | zero | LSTM, fixed recipe (width 71) | worst case",
+      "C | zero | LSTM, tuned on validation (width 55) | worst case",
+      "C | zero | raw-input TCN | worst case",
+      "C | zero | EWMA-TCN | worst case",
+      "C | zero | random forest (fixed = searched) | worst case",
+      "C | zero | gradient boosting, fixed / searched | worst case"
+     ],
+     "printed": "better 5 of 8",
+     "submitted_form": "better 5 of 8",
+     "new": "better 5 of 8",
+     "same": true
+    }
+   ],
+   "same": true
+  },
+  {
+   "id": "conclusions_none_better",
+   "line_at_writing": 1008,
+   "lines_found": [
+    1008
+   ],
+   "fragment": "none of the retrained architectures (a GRU tuned on validation data, an LSTM, a raw-input convolutional network, a moving-average network and two tree ensembles) was better than SFAN v3d on the pooled error on any Paderborn fold",
+   "note": "",
+   "claims": [
+    {
+     "what": "where:better",
+     "against": "class",
+     "cells": [
+      "C | measured | GRU, fixed recipe | rotor MSE",
+      "C | measured | GRU, tuned on validation | rotor MSE",
+      "C | measured | LSTM, fixed recipe (width 71) | rotor MSE",
+      "C | measured | LSTM, tuned on validation (width 55) | rotor MSE",
+      "C | measured | raw-input TCN | rotor MSE",
+      "C | zero | GRU, fixed recipe | rotor MSE",
+      "C | zero | GRU, tuned on validation | rotor MSE",
+      "C | zero | LSTM, fixed recipe (width 71) | rotor MSE",
+      "C | zero | LSTM, tuned on validation (width 55) | rotor MSE",
+      "C | zero | raw-input TCN | rotor MSE",
+      "C | zero | EWMA-TCN | rotor MSE",
+      "C | zero | random forest (fixed = searched) | rotor MSE",
+      "C | zero | gradient boosting, fixed / searched | rotor MSE",
+      "A' | measured | GRU, fixed recipe | rotor MSE",
+      "A' | measured | GRU, tuned on validation | rotor MSE",
+      "A' | measured | LSTM, fixed recipe (width 71) | rotor MSE",
+      "A' | measured | LSTM, tuned on validation (width 55) | rotor MSE",
+      "A' | measured | raw-input TCN | rotor MSE",
+      "A' | zero | GRU, fixed recipe | rotor MSE",
+      "A' | zero | GRU, tuned on validation | rotor MSE",
+      "A' | zero | LSTM, fixed recipe (width 71) | rotor MSE",
+      "A' | zero | LSTM, tuned on validation (width 55) | rotor MSE",
+      "A' | zero | raw-input TCN | rotor MSE",
+      "A' | zero | EWMA-TCN | rotor MSE",
+      "A' | zero | random forest (fixed = searched) | rotor MSE",
+      "A' | zero | gradient boosting, fixed / searched | rotor MSE",
+      "B' | measured | GRU, fixed recipe | rotor MSE",
+      "B' | measured | GRU, tuned on validation | rotor MSE",
+      "B' | measured | LSTM, fixed recipe (width 71) | rotor MSE",
+      "B' | measured | LSTM, tuned on validation (width 55) | rotor MSE",
+      "B' | measured | raw-input TCN | rotor MSE",
+      "B' | zero | GRU, fixed recipe | rotor MSE",
+      "B' | zero | GRU, tuned on validation | rotor MSE",
+      "B' | zero | LSTM, fixed recipe (width 71) | rotor MSE",
+      "B' | zero | LSTM, tuned on validation (width 55) | rotor MSE",
+      "B' | zero | raw-input TCN | rotor MSE",
+      "B' | zero | EWMA-TCN | rotor MSE",
+      "B' | zero | random forest (fixed = searched) | rotor MSE",
+      "B' | zero | gradient boosting, fixed / searched | rotor MSE"
+     ],
+     "printed": "none",
+     "submitted_form": "none",
+     "new": "none",
+     "same": true
+    }
+   ],
+   "same": true
+  }
+ ],
+ "lsq_comparisons": [
+  {
+   "cell": "C | measured | GRU, fixed recipe | rotor MSE | against lsq",
+   "new": "worse",
+   "submitted_form": "worse",
+   "same": true
+  },
+  {
+   "cell": "C | measured | GRU, tuned on validation | rotor MSE | against lsq",
+   "new": "worse",
+   "submitted_form": "worse",
+   "same": true
+  },
+  {
+   "cell": "C | measured | LSTM, fixed recipe (width 71) | rotor MSE | against lsq",
+   "new": "worse",
+   "submitted_form": "worse",
+   "same": true
+  },
+  {
+   "cell": "C | measured | LSTM, tuned on validation (width 55) | rotor MSE | against lsq",
+   "new": "worse",
+   "submitted_form": "worse",
+   "same": true
+  },
+  {
+   "cell": "C | measured | raw-input TCN | rotor MSE | against lsq",
+   "new": "worse",
+   "submitted_form": "worse",
+   "same": true
+  },
+  {
+   "cell": "C | measured | GRU, fixed recipe | worst case | against lsq",
+   "new": "tie",
+   "submitted_form": "tie",
+   "same": true
+  },
+  {
+   "cell": "C | measured | GRU, tuned on validation | worst case | against lsq",
+   "new": "tie",
+   "submitted_form": "tie",
+   "same": true
+  },
+  {
+   "cell": "C | measured | LSTM, fixed recipe (width 71) | worst case | against lsq",
+   "new": "worse",
+   "submitted_form": "worse",
+   "same": true
+  },
+  {
+   "cell": "C | measured | LSTM, tuned on validation (width 55) | worst case | against lsq",
+   "new": "worse",
+   "submitted_form": "worse",
+   "same": true
+  },
+  {
+   "cell": "C | measured | raw-input TCN | worst case | against lsq",
+   "new": "worse",
+   "submitted_form": "worse",
+   "same": true
+  },
+  {
+   "cell": "A' | measured | GRU, fixed recipe | rotor MSE | against lsq",
+   "new": "worse",
+   "submitted_form": "worse",
+   "same": true
+  },
+  {
+   "cell": "A' | measured | GRU, tuned on validation | rotor MSE | against lsq",
+   "new": "tie",
+   "submitted_form": "tie",
+   "same": true
+  },
+  {
+   "cell": "A' | measured | LSTM, fixed recipe (width 71) | rotor MSE | against lsq",
+   "new": "worse",
+   "submitted_form": "worse",
+   "same": true
+  },
+  {
+   "cell": "A' | measured | LSTM, tuned on validation (width 55) | rotor MSE | against lsq",
+   "new": "worse",
+   "submitted_form": "worse",
+   "same": true
+  },
+  {
+   "cell": "A' | measured | raw-input TCN | rotor MSE | against lsq",
+   "new": "worse",
+   "submitted_form": "worse",
+   "same": true
+  },
+  {
+   "cell": "A' | measured | GRU, fixed recipe | worst case | against lsq",
+   "new": "worse",
+   "submitted_form": "worse",
+   "same": true
+  },
+  {
+   "cell": "A' | measured | GRU, tuned on validation | worst case | against lsq",
+   "new": "tie",
+   "submitted_form": "tie",
+   "same": true
+  },
+  {
+   "cell": "A' | measured | LSTM, fixed recipe (width 71) | worst case | against lsq",
+   "new": "worse",
+   "submitted_form": "worse",
+   "same": true
+  },
+  {
+   "cell": "A' | measured | LSTM, tuned on validation (width 55) | worst case | against lsq",
+   "new": "tie",
+   "submitted_form": "tie",
+   "same": true
+  },
+  {
+   "cell": "A' | measured | raw-input TCN | worst case | against lsq",
+   "new": "worse",
+   "submitted_form": "worse",
+   "same": true
+  },
+  {
+   "cell": "B' | measured | GRU, fixed recipe | rotor MSE | against lsq",
+   "new": "worse",
+   "submitted_form": "worse",
+   "same": true
+  },
+  {
+   "cell": "B' | measured | GRU, tuned on validation | rotor MSE | against lsq",
+   "new": "worse",
+   "submitted_form": "worse",
+   "same": true
+  },
+  {
+   "cell": "B' | measured | LSTM, fixed recipe (width 71) | rotor MSE | against lsq",
+   "new": "worse",
+   "submitted_form": "worse",
+   "same": true
+  },
+  {
+   "cell": "B' | measured | LSTM, tuned on validation (width 55) | rotor MSE | against lsq",
+   "new": "worse",
+   "submitted_form": "worse",
+   "same": true
+  },
+  {
+   "cell": "B' | measured | raw-input TCN | rotor MSE | against lsq",
+   "new": "worse",
+   "submitted_form": "worse",
+   "same": true
+  },
+  {
+   "cell": "B' | measured | GRU, fixed recipe | worst case | against lsq",
+   "new": "worse",
+   "submitted_form": "worse",
+   "same": true
+  },
+  {
+   "cell": "B' | measured | GRU, tuned on validation | worst case | against lsq",
+   "new": "better",
+   "submitted_form": "better",
+   "same": true
+  },
+  {
+   "cell": "B' | measured | LSTM, fixed recipe (width 71) | worst case | against lsq",
+   "new": "tie",
+   "submitted_form": "tie",
+   "same": true
+  },
+  {
+   "cell": "B' | measured | LSTM, tuned on validation (width 55) | worst case | against lsq",
+   "new": "worse",
+   "submitted_form": "worse",
+   "same": true
+  },
+  {
+   "cell": "B' | measured | raw-input TCN | worst case | against lsq",
+   "new": "worse",
+   "submitted_form": "worse",
+   "same": true
+  }
+ ],
+ "changed": [
+  "SFAN cell C | measured | SFAN v3d | rotor MSE: 0.50 +- 0.06 -> 0.49 +- 0.05",
+  "SFAN cell C | measured | SFAN v3d | worst case: 3.30 +- 0.11 -> 3.25 +- 0.23",
+  "SFAN cell C | measured | SFAN v3d, lsq | rotor MSE: 0.80 +- 0.05 -> 0.81 +- 0.06",
+  "SFAN cell C | measured | SFAN v3d, lsq | worst case: 7.11 +- 0.99 -> 7.02 +- 1.29",
+  "SFAN cell C | zero | SFAN v3d | rotor MSE: 7.88 +- 0.19 -> 7.88 +- 0.20",
+  "SFAN cell C | zero | SFAN v3d | worst case: 30.56 +- 0.05 -> 30.53 +- 0.06",
+  "SFAN cell A' | measured | SFAN v3d | rotor MSE: 1.02 +- 0.07 -> 1.07 +- 0.05",
+  "SFAN cell A' | measured | SFAN v3d | worst case: 5.67 +- 0.19 -> 5.52 +- 0.15",
+  "SFAN cell A' | measured | SFAN v3d, lsq | rotor MSE: 0.99 +- 0.07 -> 1.03 +- 0.06",
+  "SFAN cell A' | measured | SFAN v3d, lsq | worst case: 5.65 +- 0.19 -> 5.51 +- 0.15",
+  "SFAN cell A' | zero | SFAN v3d | rotor MSE: 1.52 +- 0.09 -> 1.60 +- 0.08",
+  "SFAN cell A' | zero | SFAN v3d | worst case: 9.61 +- 0.32 -> 9.67 +- 0.41",
+  "SFAN cell B' | measured | SFAN v3d | rotor MSE: 0.74 +- 0.08 -> 0.76 +- 0.09",
+  "SFAN cell B' | measured | SFAN v3d | worst case: 4.28 +- 0.17 -> 4.40 +- 0.09",
+  "SFAN cell B' | measured | SFAN v3d, lsq | rotor MSE: 0.77 +- 0.06 -> 0.79 +- 0.07",
+  "SFAN cell B' | measured | SFAN v3d, lsq | worst case: 4.96 +- 0.22 -> 4.96 +- 0.14",
+  "SFAN cell B' | zero | SFAN v3d | rotor MSE: 3.12 +- 0.13 -> 3.17 +- 0.15",
+  "SFAN cell B' | zero | SFAN v3d | worst case: 12.08 +- 0.24 -> 12.15 +- 0.17",
+  "verdict B' | measured | GRU, tuned on validation | worst case: tie -> better",
+  "sentence gru_tuned_vs_declared (line 600), tally against class: worse 3, tie 3, better 0 of 6 -> worse 3, tie 2, better 1 of 6",
+  "sentence gru_tuned_vs_declared (line 600), where:tie against class: A' | measured | GRU, tuned on validation | rotor MSE; A' | measured | GRU, tuned on validation | worst case; B' | measured | GRU, tuned on validation | worst case -> A' | measured | GRU, tuned on validation | rotor MSE; A' | measured | GRU, tuned on validation | worst case"
+ ],
+ "sources": {
+  "sfan_new": "reports/step25_headline_tables.json: cells rules.<start>.pm_<mse|linf>.<fold>, values.per_seed",
+  "sfan_submitted": "reports/step17_baselines.json: sfan.folds.<fold>.per_seed.<label>.test[*]",
+  "baselines": "reports/step17_baselines.json: classes.<class>.folds.<fold>.<row>.per_seed.test[*]",
+  "verdict_function": "thermal.eval.pilot.compare (the call of thermal.eval.baselines_collect._verdicts)",
+  "submitted_cells": "paper/symmetry/main.tex, tab:retrained (constants SUBMITTED_ROWS of this tool; the table is the same in the submission commit b8b5bc5)",
+  "sentences": "paper/symmetry/main.tex (lines found at run time; constants SENTENCES of this tool)"
+ },
+ "not_collected": "the parameter rows (no SFAN per-seed value); the baseline values (unchanged, reproduced by the self-check); the nine cells of the tuned GRU's 15-cell tallies outside this table; the ratios quoted in the sentences"
+}

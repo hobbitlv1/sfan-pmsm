@@ -1,0 +1,18 @@
+{
+ "plan": "71.28",
+ "stage": "run",
+ "outcome": "finished",
+ "time": "",
+ "wall_s": 514.0,
+ "marker": "reports/step25_headline_restart.read.json",
+ "marker_time": "",
+ "returncode": 0,
+ "error": null,
+ "json": "reports/step25_headline_restart.json",
+ "json_sha256": "61707461d4e7a7189586579a5e652382a22ca937cd9d1c8ba6a6e6e99dff605e",
+ "json_bytes": 10697642,
+ "rows": "reports/step25_headline_restart.rows.json",
+ "rows_sha256": "20d2806cdbe638dcf0bfaebde7f4a24d1697a2d93936d21fa6f22df126871f0d",
+ "rows_bytes": 9871622,
+ "read_once": "This read is made once: nine of its events lie in test sessions of the three folds, so the marker is written before the first session is opened and the read is never repeated or resumed."
+}

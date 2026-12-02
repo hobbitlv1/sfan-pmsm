@@ -1,0 +1,4 @@
+# No end-of-line conversion: the checkpoint files, the generated C headers and the golden files are compared by hash
+# or byte for byte, so every platform must check out the same bytes.
+* -text
+*.bat text eol=crlf

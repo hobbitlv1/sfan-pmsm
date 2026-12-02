@@ -1,0 +1,896 @@
+{
+ "plan": "71.28",
+ "stage": "compare",
+ "time": "",
+ "compare_json": "reports/step25_headline_restart_compare.json",
+ "records": {
+  "submitted": {
+   "path": "reports/step15_saved_state.json",
+   "sha256": "9c2b8f2c9c5e568941487702388e813f405b490c3cddd9566d3e7fe4e4145fde"
+  },
+  "new": {
+   "path": "reports/step25_headline_restart.json",
+   "sha256": "61707461d4e7a7189586579a5e652382a22ca937cd9d1c8ba6a6e6e99dff605e"
+  }
+ },
+ "machine_note": "A difference in the last printed digit can come from the machine (the two records name their machines above) and not from the model form.",
+ "difference": "new minus submitted, from the stored values",
+ "meta": {
+  "submitted": {
+   "created": "",
+   "machine": "arm64",
+   "torch": "2.10.0",
+   "python": "3.11.9",
+   "threads": 4,
+   "checkpoints": {
+    "C": [
+     "sfan__v3-dense__C__oracle__dg-slew1__s0",
+     "sfan__v3-dense__C__oracle__dg-slew1__s1",
+     "sfan__v3-dense__C__oracle__dg-slew1__s2"
+    ],
+    "A_prime": [
+     "sfan__v3d-v1__A_prime__oracle__dg-slew1__s0",
+     "sfan__v3d-v1__A_prime__oracle__dg-slew1__s1",
+     "sfan__v3d-v1__A_prime__oracle__dg-slew1__s2"
+    ],
+    "B_prime": [
+     "sfan__v3d-v1__B_prime__oracle__dg-slew1__s0",
+     "sfan__v3d-v1__B_prime__oracle__dg-slew1__s1",
+     "sfan__v3d-v1__B_prime__oracle__dg-slew1__s2"
+    ]
+   }
+  },
+  "new": {
+   "created": "",
+   "machine": "AMD64",
+   "torch": "2.10.0+cu128",
+   "python": "3.11.9",
+   "threads": 4,
+   "checkpoints": {
+    "C": [
+     "runs/sfan__v3d-rpos__C__oracle__dg-slew1__s0",
+     "runs/sfan__v3d-rpos__C__oracle__dg-slew1__s1",
+     "runs/sfan__v3d-rpos__C__oracle__dg-slew1__s2"
+    ],
+    "A_prime": [
+     "runs_minep800/sfan__v3d-rpos__A_prime__oracle__dg-slew1__s0",
+     "runs_minep800/sfan__v3d-rpos__A_prime__oracle__dg-slew1__s1",
+     "runs_minep800/sfan__v3d-rpos__A_prime__oracle__dg-slew1__s2"
+    ],
+    "B_prime": [
+     "runs_minep800/sfan__v3d-rpos__B_prime__oracle__dg-slew1__s0",
+     "runs_minep800/sfan__v3d-rpos__B_prime__oracle__dg-slew1__s1",
+     "runs_minep800/sfan__v3d-rpos__B_prime__oracle__dg-slew1__s2"
+    ]
+   }
+  }
+ },
+ "table": [
+  {
+   "row": "continuous",
+   "column": "train/val, key-on |e|",
+   "path": "summary/table/lsq/trainval/continuous/keyon/mae",
+   "submitted": {
+    "mean": 0.9979,
+    "sd": 0.04,
+    "n_events": 102,
+    "n_seg": 37
+   },
+   "new": {
+    "mean": 1.0082,
+    "sd": 0.0354,
+    "n_events": 102,
+    "n_seg": 37
+   },
+   "diff_mean": 0.010299999999999976,
+   "diff_sd": -0.0046
+  },
+  {
+   "row": "saved_interp",
+   "column": "train/val, key-on |e|",
+   "path": "summary/table/lsq/trainval/saved_interp/keyon/mae",
+   "submitted": {
+    "mean": 3.0649,
+    "sd": 0.0563,
+    "n_events": 102,
+    "n_seg": 37
+   },
+   "new": {
+    "mean": 3.0762,
+    "sd": 0.055,
+    "n_events": 102,
+    "n_seg": 37
+   },
+   "diff_mean": 0.011299999999999866,
+   "diff_sd": -0.0013000000000000025
+  },
+  {
+   "row": "saved_keyon",
+   "column": "train/val, key-on |e|",
+   "path": "summary/table/lsq/trainval/saved_keyon/keyon/mae",
+   "submitted": {
+    "mean": 2.97,
+    "sd": 0.0565,
+    "n_events": 102,
+    "n_seg": 37
+   },
+   "new": {
+    "mean": 2.9686,
+    "sd": 0.0568,
+    "n_events": 102,
+    "n_seg": 37
+   },
+   "diff_mean": -0.00140000000000029,
+   "diff_sd": 0.00030000000000000165
+  },
+  {
+   "row": "saved_keyoff",
+   "column": "train/val, key-on |e|",
+   "path": "summary/table/lsq/trainval/saved_keyoff/keyon/mae",
+   "submitted": {
+    "mean": 4.7565,
+    "sd": 0.049,
+    "n_events": 102,
+    "n_seg": 37
+   },
+   "new": {
+    "mean": 4.7588,
+    "sd": 0.0523,
+    "n_events": 102,
+    "n_seg": 37
+   },
+   "diff_mean": 0.0022999999999999687,
+   "diff_sd": 0.0032999999999999974
+  },
+  {
+   "row": "saved_interp_x0.5",
+   "column": "train/val, key-on |e|",
+   "path": "summary/table/lsq/trainval/saved_interp_x0.5/keyon/mae",
+   "submitted": {
+    "mean": 6.9449,
+    "sd": 0.0678,
+    "n_events": 102,
+    "n_seg": 37
+   },
+   "new": {
+    "mean": 6.9404,
+    "sd": 0.0683,
+    "n_events": 102,
+    "n_seg": 37
+   },
+   "diff_mean": -0.004499999999999282,
+   "diff_sd": 0.0005000000000000004
+  },
+  {
+   "row": "saved_interp_x2",
+   "column": "train/val, key-on |e|",
+   "path": "summary/table/lsq/trainval/saved_interp_x2/keyon/mae",
+   "submitted": {
+    "mean": 7.6961,
+    "sd": 0.0494,
+    "n_events": 102,
+    "n_seg": 37
+   },
+   "new": {
+    "mean": 7.7225,
+    "sd": 0.0446,
+    "n_events": 102,
+    "n_seg": 37
+   },
+   "diff_mean": 0.026399999999999757,
+   "diff_sd": -0.004799999999999999
+  },
+  {
+   "row": "corrupt_noise_s",
+   "column": "train/val, key-on |e|",
+   "path": "summary/table/lsq/trainval/corrupt_noise_s/keyon/mae",
+   "submitted": {
+    "mean": 3.0638,
+    "sd": 0.0502,
+    "n_events": 102,
+    "n_seg": 37
+   },
+   "new": {
+    "mean": 3.0774,
+    "sd": 0.0493,
+    "n_events": 102,
+    "n_seg": 37
+   },
+   "diff_mean": 0.013599999999999834,
+   "diff_sd": -0.000900000000000005
+  },
+  {
+   "row": "stale10",
+   "column": "train/val, key-on |e|",
+   "path": "summary/table/lsq/trainval/stale10/keyon/mae",
+   "submitted": {
+    "mean": 6.9235,
+    "sd": 0.0875,
+    "n_events": 102,
+    "n_seg": 37
+   },
+   "new": {
+    "mean": 6.9529,
+    "sd": 0.082,
+    "n_events": 102,
+    "n_seg": 37
+   },
+   "diff_mean": 0.02939999999999987,
+   "diff_sd": -0.005499999999999991
+  },
+  {
+   "row": "corrupt_reset_b",
+   "column": "train/val, key-on |e|",
+   "path": "summary/table/lsq/trainval/corrupt_reset_b/keyon/mae",
+   "submitted": {
+    "mean": 9.0741,
+    "sd": 0.0792,
+    "n_events": 102,
+    "n_seg": 37
+   },
+   "new": {
+    "mean": 9.0523,
+    "sd": 0.1068,
+    "n_events": 102,
+    "n_seg": 37
+   },
+   "diff_mean": -0.02179999999999893,
+   "diff_sd": 0.0276
+  },
+  {
+   "row": "corrupt_zero_s",
+   "column": "train/val, key-on |e|",
+   "path": "summary/table/lsq/trainval/corrupt_zero_s/keyon/mae",
+   "submitted": {
+    "mean": 14.8558,
+    "sd": 0.2275,
+    "n_events": 102,
+    "n_seg": 37
+   },
+   "new": {
+    "mean": 14.9129,
+    "sd": 0.1712,
+    "n_events": 102,
+    "n_seg": 37
+   },
+   "diff_mean": 0.05710000000000015,
+   "diff_sd": -0.05630000000000002
+  },
+  {
+   "row": "cold",
+   "column": "train/val, key-on |e|",
+   "path": "summary/table/lsq/trainval/cold/keyon/mae",
+   "submitted": {
+    "mean": 19.3332,
+    "sd": 0.0166,
+    "n_events": 102,
+    "n_seg": 37
+   },
+   "new": {
+    "mean": 19.332,
+    "sd": 0.0152,
+    "n_events": 102,
+    "n_seg": 37
+   },
+   "diff_mean": -0.001200000000000756,
+   "diff_sd": -0.0014000000000000002
+  },
+  {
+   "row": "continuous",
+   "column": "train/val, [0, 20] min max |e|",
+   "path": "summary/table/lsq/trainval/continuous/0-20/max_abs",
+   "submitted": {
+    "mean": 2.0986,
+    "sd": 0.0513,
+    "n_events": 65,
+    "n_seg": 24
+   },
+   "new": {
+    "mean": 2.1009,
+    "sd": 0.0593,
+    "n_events": 65,
+    "n_seg": 24
+   },
+   "diff_mean": 0.002300000000000413,
+   "diff_sd": 0.008
+  },
+  {
+   "row": "saved_interp",
+   "column": "train/val, [0, 20] min max |e|",
+   "path": "summary/table/lsq/trainval/saved_interp/0-20/max_abs",
+   "submitted": {
+    "mean": 4.505,
+    "sd": 0.0814,
+    "n_events": 65,
+    "n_seg": 24
+   },
+   "new": {
+    "mean": 4.4951,
+    "sd": 0.0686,
+    "n_events": 65,
+    "n_seg": 24
+   },
+   "diff_mean": -0.00990000000000002,
+   "diff_sd": -0.012800000000000006
+  },
+  {
+   "row": "saved_keyon",
+   "column": "train/val, [0, 20] min max |e|",
+   "path": "summary/table/lsq/trainval/saved_keyon/0-20/max_abs",
+   "submitted": {
+    "mean": 4.8144,
+    "sd": 0.0162,
+    "n_events": 65,
+    "n_seg": 24
+   },
+   "new": {
+    "mean": 4.7928,
+    "sd": 0.0015,
+    "n_events": 65,
+    "n_seg": 24
+   },
+   "diff_mean": -0.021600000000000286,
+   "diff_sd": -0.0147
+  },
+  {
+   "row": "saved_keyoff",
+   "column": "train/val, [0, 20] min max |e|",
+   "path": "summary/table/lsq/trainval/saved_keyoff/0-20/max_abs",
+   "submitted": {
+    "mean": 6.6295,
+    "sd": 0.0611,
+    "n_events": 65,
+    "n_seg": 24
+   },
+   "new": {
+    "mean": 6.6062,
+    "sd": 0.0524,
+    "n_events": 65,
+    "n_seg": 24
+   },
+   "diff_mean": -0.023299999999999876,
+   "diff_sd": -0.0087
+  },
+  {
+   "row": "saved_interp_x0.5",
+   "column": "train/val, [0, 20] min max |e|",
+   "path": "summary/table/lsq/trainval/saved_interp_x0.5/0-20/max_abs",
+   "submitted": {
+    "mean": 7.1139,
+    "sd": 0.0901,
+    "n_events": 65,
+    "n_seg": 24
+   },
+   "new": {
+    "mean": 7.1065,
+    "sd": 0.0988,
+    "n_events": 65,
+    "n_seg": 24
+   },
+   "diff_mean": -0.007400000000000517,
+   "diff_sd": 0.0087
+  },
+  {
+   "row": "saved_interp_x2",
+   "column": "train/val, [0, 20] min max |e|",
+   "path": "summary/table/lsq/trainval/saved_interp_x2/0-20/max_abs",
+   "submitted": {
+    "mean": 8.283,
+    "sd": 0.0572,
+    "n_events": 65,
+    "n_seg": 24
+   },
+   "new": {
+    "mean": 8.3073,
+    "sd": 0.0531,
+    "n_events": 65,
+    "n_seg": 24
+   },
+   "diff_mean": 0.02430000000000021,
+   "diff_sd": -0.0040999999999999995
+  },
+  {
+   "row": "corrupt_noise_s",
+   "column": "train/val, [0, 20] min max |e|",
+   "path": "summary/table/lsq/trainval/corrupt_noise_s/0-20/max_abs",
+   "submitted": {
+    "mean": 4.546,
+    "sd": 0.0693,
+    "n_events": 65,
+    "n_seg": 24
+   },
+   "new": {
+    "mean": 4.5338,
+    "sd": 0.0609,
+    "n_events": 65,
+    "n_seg": 24
+   },
+   "diff_mean": -0.012199999999999989,
+   "diff_sd": -0.008399999999999998
+  },
+  {
+   "row": "stale10",
+   "column": "train/val, [0, 20] min max |e|",
+   "path": "summary/table/lsq/trainval/stale10/0-20/max_abs",
+   "submitted": {
+    "mean": 7.9591,
+    "sd": 0.0495,
+    "n_events": 65,
+    "n_seg": 24
+   },
+   "new": {
+    "mean": 7.9777,
+    "sd": 0.0458,
+    "n_events": 65,
+    "n_seg": 24
+   },
+   "diff_mean": 0.018599999999999284,
+   "diff_sd": -0.003700000000000002
+  },
+  {
+   "row": "corrupt_reset_b",
+   "column": "train/val, [0, 20] min max |e|",
+   "path": "summary/table/lsq/trainval/corrupt_reset_b/0-20/max_abs",
+   "submitted": {
+    "mean": 12.779,
+    "sd": 0.0169,
+    "n_events": 65,
+    "n_seg": 24
+   },
+   "new": {
+    "mean": 12.7159,
+    "sd": 0.036,
+    "n_events": 65,
+    "n_seg": 24
+   },
+   "diff_mean": -0.06310000000000038,
+   "diff_sd": 0.0191
+  },
+  {
+   "row": "corrupt_zero_s",
+   "column": "train/val, [0, 20] min max |e|",
+   "path": "summary/table/lsq/trainval/corrupt_zero_s/0-20/max_abs",
+   "submitted": {
+    "mean": 16.8082,
+    "sd": 0.0836,
+    "n_events": 65,
+    "n_seg": 24
+   },
+   "new": {
+    "mean": 16.8493,
+    "sd": 0.0505,
+    "n_events": 65,
+    "n_seg": 24
+   },
+   "diff_mean": 0.041100000000000136,
+   "diff_sd": -0.03309999999999999
+  },
+  {
+   "row": "cold",
+   "column": "train/val, [0, 20] min max |e|",
+   "path": "summary/table/lsq/trainval/cold/0-20/max_abs",
+   "submitted": {
+    "mean": 20.1417,
+    "sd": 0.0631,
+    "n_events": 65,
+    "n_seg": 24
+   },
+   "new": {
+    "mean": 20.1701,
+    "sd": 0.0825,
+    "n_events": 65,
+    "n_seg": 24
+   },
+   "diff_mean": 0.028400000000001313,
+   "diff_sd": 0.0194
+  },
+  {
+   "row": "continuous",
+   "column": "test, [0, 20] min max |e|",
+   "path": "summary/table/lsq/test/continuous/0-20/max_abs",
+   "submitted": {
+    "mean": 2.4069,
+    "sd": 0.0616,
+    "n_events": 7,
+    "n_seg": 7
+   },
+   "new": {
+    "mean": 2.3676,
+    "sd": 0.0328,
+    "n_events": 7,
+    "n_seg": 7
+   },
+   "diff_mean": -0.03929999999999989,
+   "diff_sd": -0.0288
+  },
+  {
+   "row": "saved_interp",
+   "column": "test, [0, 20] min max |e|",
+   "path": "summary/table/lsq/test/saved_interp/0-20/max_abs",
+   "submitted": {
+    "mean": 3.7334,
+    "sd": 0.155,
+    "n_events": 7,
+    "n_seg": 7
+   },
+   "new": {
+    "mean": 3.6862,
+    "sd": 0.1545,
+    "n_events": 7,
+    "n_seg": 7
+   },
+   "diff_mean": -0.04720000000000013,
+   "diff_sd": -0.0005000000000000004
+  },
+  {
+   "row": "saved_keyon",
+   "column": "test, [0, 20] min max |e|",
+   "path": "summary/table/lsq/test/saved_keyon/0-20/max_abs",
+   "submitted": {
+    "mean": 5.5706,
+    "sd": 0.1386,
+    "n_events": 7,
+    "n_seg": 7
+   },
+   "new": {
+    "mean": 5.5464,
+    "sd": 0.1368,
+    "n_events": 7,
+    "n_seg": 7
+   },
+   "diff_mean": -0.024199999999999555,
+   "diff_sd": -0.001799999999999996
+  },
+  {
+   "row": "saved_keyoff",
+   "column": "test, [0, 20] min max |e|",
+   "path": "summary/table/lsq/test/saved_keyoff/0-20/max_abs",
+   "submitted": {
+    "mean": 8.5308,
+    "sd": 0.1692,
+    "n_events": 7,
+    "n_seg": 7
+   },
+   "new": {
+    "mean": 8.4343,
+    "sd": 0.1002,
+    "n_events": 7,
+    "n_seg": 7
+   },
+   "diff_mean": -0.09649999999999892,
+   "diff_sd": -0.06899999999999999
+  },
+  {
+   "row": "saved_interp_x0.5",
+   "column": "test, [0, 20] min max |e|",
+   "path": "summary/table/lsq/test/saved_interp_x0.5/0-20/max_abs",
+   "submitted": {
+    "mean": 7.0878,
+    "sd": 0.1767,
+    "n_events": 7,
+    "n_seg": 7
+   },
+   "new": {
+    "mean": 7.0763,
+    "sd": 0.1775,
+    "n_events": 7,
+    "n_seg": 7
+   },
+   "diff_mean": -0.011499999999999844,
+   "diff_sd": 0.0007999999999999952
+  },
+  {
+   "row": "saved_interp_x2",
+   "column": "test, [0, 20] min max |e|",
+   "path": "summary/table/lsq/test/saved_interp_x2/0-20/max_abs",
+   "submitted": {
+    "mean": 7.9287,
+    "sd": 0.0921,
+    "n_events": 7,
+    "n_seg": 7
+   },
+   "new": {
+    "mean": 7.9659,
+    "sd": 0.079,
+    "n_events": 7,
+    "n_seg": 7
+   },
+   "diff_mean": 0.037200000000000344,
+   "diff_sd": -0.0131
+  },
+  {
+   "row": "corrupt_noise_s",
+   "column": "test, [0, 20] min max |e|",
+   "path": "summary/table/lsq/test/corrupt_noise_s/0-20/max_abs",
+   "submitted": {
+    "mean": 3.7824,
+    "sd": 0.1311,
+    "n_events": 7,
+    "n_seg": 7
+   },
+   "new": {
+    "mean": 3.7264,
+    "sd": 0.1338,
+    "n_events": 7,
+    "n_seg": 7
+   },
+   "diff_mean": -0.05600000000000005,
+   "diff_sd": 0.002700000000000008
+  },
+  {
+   "row": "stale10",
+   "column": "test, [0, 20] min max |e|",
+   "path": "summary/table/lsq/test/stale10/0-20/max_abs",
+   "submitted": {
+    "mean": 6.2715,
+    "sd": 0.0236,
+    "n_events": 7,
+    "n_seg": 7
+   },
+   "new": {
+    "mean": 6.3176,
+    "sd": 0.0223,
+    "n_events": 7,
+    "n_seg": 7
+   },
+   "diff_mean": 0.04610000000000003,
+   "diff_sd": -0.001299999999999999
+  },
+  {
+   "row": "corrupt_reset_b",
+   "column": "test, [0, 20] min max |e|",
+   "path": "summary/table/lsq/test/corrupt_reset_b/0-20/max_abs",
+   "submitted": {
+    "mean": 13.0503,
+    "sd": 0.294,
+    "n_events": 7,
+    "n_seg": 7
+   },
+   "new": {
+    "mean": 12.9537,
+    "sd": 0.2862,
+    "n_events": 7,
+    "n_seg": 7
+   },
+   "diff_mean": -0.09660000000000046,
+   "diff_sd": -0.007799999999999974
+  },
+  {
+   "row": "corrupt_zero_s",
+   "column": "test, [0, 20] min max |e|",
+   "path": "summary/table/lsq/test/corrupt_zero_s/0-20/max_abs",
+   "submitted": {
+    "mean": 15.9856,
+    "sd": 0.1109,
+    "n_events": 7,
+    "n_seg": 7
+   },
+   "new": {
+    "mean": 15.9991,
+    "sd": 0.0717,
+    "n_events": 7,
+    "n_seg": 7
+   },
+   "diff_mean": 0.013500000000000512,
+   "diff_sd": -0.0392
+  },
+  {
+   "row": "cold",
+   "column": "test, [0, 20] min max |e|",
+   "path": "summary/table/lsq/test/cold/0-20/max_abs",
+   "submitted": {
+    "mean": 19.2567,
+    "sd": 0.0876,
+    "n_events": 7,
+    "n_seg": 7
+   },
+   "new": {
+    "mean": 19.2663,
+    "sd": 0.1054,
+    "n_events": 7,
+    "n_seg": 7
+   },
+   "diff_mean": 0.009600000000002495,
+   "diff_sd": 0.017799999999999996
+  }
+ ],
+ "counts": [
+  {
+   "id": "n_segments",
+   "text": "standstills",
+   "path": "meta/standstill/n_segments",
+   "submitted": 37,
+   "new": 37,
+   "diff": 0.0
+  },
+  {
+   "id": "n_sessions",
+   "text": "sessions with a standstill",
+   "path": "meta/standstill/n_sessions",
+   "submitted": 24,
+   "new": 24,
+   "diff": 0.0
+  },
+  {
+   "id": "n_with_post",
+   "text": "standstills with data after key-on",
+   "path": "meta/standstill/n_with_post",
+   "submitted": 24,
+   "new": 24,
+   "diff": 0.0
+  },
+  {
+   "id": "test_events",
+   "text": "test events scored in the windows, per seed (the record's 'scorable test events')",
+   "path": "summary/table/lsq/test/saved_interp/0-20/max_abs/n_events",
+   "submitted": 7,
+   "new": 7,
+   "diff": 0.0
+  },
+  {
+   "id": "test_events_keyon",
+   "text": "test events scored at key-on, per seed",
+   "path": "summary/table/lsq/test/saved_interp/keyon/mae/n_events",
+   "submitted": 9,
+   "new": 9,
+   "diff": 0.0
+  }
+ ],
+ "quoted": [
+  {
+   "id": "cold_keyon_mae_mean",
+   "text": "cold restart, train/val key-on |e|, mean over seeds",
+   "unit": "K",
+   "from": "summary/table/lsq/trainval/cold/keyon/mae/mean",
+   "submitted": {
+    "value": 19.3332
+   },
+   "new": {
+    "value": 19.332
+   },
+   "diff": -0.001200000000000756
+  },
+  {
+   "id": "cold_keyon_mae_seg_max",
+   "text": "cold restart, train/val key-on |e|, largest event (seg_max)",
+   "unit": "K",
+   "from": "summary/table/lsq/trainval/cold/keyon/mae/seg_max",
+   "submitted": {
+    "value": 53.0549
+   },
+   "new": {
+    "value": 53.0519
+   },
+   "diff": -0.0030000000000001137
+  },
+  {
+   "id": "x0.5_minus_interp",
+   "text": "off-time x0.5 minus saved (c), train/val [0, 20] min max, difference of the table means",
+   "unit": "K",
+   "from": "table mean saved_interp_x0.5 minus table mean saved_interp at summary/table/lsq/trainval/<policy>/0-20/max_abs/mean",
+   "submitted": {
+    "value": 2.6089,
+    "minuend": 7.1139,
+    "subtrahend": 4.505
+   },
+   "new": {
+    "value": 2.6113999999999997,
+    "minuend": 7.1065,
+    "subtrahend": 4.4951
+   },
+   "diff": 0.0024999999999995026
+  },
+  {
+   "id": "x2_minus_interp",
+   "text": "off-time x2 minus saved (c), train/val [0, 20] min max, difference of the table means",
+   "unit": "K",
+   "from": "table mean saved_interp_x2 minus table mean saved_interp at summary/table/lsq/trainval/<policy>/0-20/max_abs/mean",
+   "submitted": {
+    "value": 3.7779999999999996,
+    "minuend": 8.283,
+    "subtrahend": 4.505
+   },
+   "new": {
+    "value": 3.8122,
+    "minuend": 8.3073,
+    "subtrahend": 4.4951
+   },
+   "diff": 0.03420000000000023
+  },
+  {
+   "id": "noise_minus_interp",
+   "text": "s x U(0.8, 1.2) (mean of 5) minus saved (c), train/val [0, 20] min max, difference of the table means",
+   "unit": "K",
+   "from": "table mean corrupt_noise_s minus table mean saved_interp at summary/table/lsq/trainval/<policy>/0-20/max_abs/mean",
+   "submitted": {
+    "value": 0.04100000000000037,
+    "minuend": 4.546,
+    "subtrahend": 4.505
+   },
+   "new": {
+    "value": 0.0387000000000004,
+    "minuend": 4.5338,
+    "subtrahend": 4.4951
+   },
+   "diff": -0.0022999999999999687
+  },
+  {
+   "id": "interp_share_all",
+   "text": "saved (c) beats cold, share of all (model, event) pairs ([0, 20] min max)",
+   "unit": "%",
+   "from": "summary/win/lsq/saved_interp/max_abs/share_all",
+   "submitted": {
+    "value": 0.9213
+   },
+   "new": {
+    "value": 0.9259
+   },
+   "diff": 0.0045999999999999375
+  },
+  {
+   "id": "interp_n",
+   "text": "saved (c), number of (model, event) pairs",
+   "unit": "count",
+   "from": "summary/win/lsq/saved_interp/max_abs/n",
+   "submitted": {
+    "value": 216
+   },
+   "new": {
+    "value": 216
+   },
+   "diff": 0.0
+  },
+  {
+   "id": "interp_delta_max_min",
+   "text": "saved (c), Delta_max (cumulative rule)",
+   "unit": "min",
+   "from": "summary/win/lsq/saved_interp/max_abs/delta_max_min",
+   "submitted": {
+    "value": 119.8417
+   },
+   "new": {
+    "value": 119.8417
+   },
+   "diff": 0.0
+  },
+  {
+   "id": "keyon_share_all",
+   "text": "saved (b) key-on values beats cold, share of all (model, event) pairs",
+   "unit": "%",
+   "from": "summary/win/lsq/saved_keyon/max_abs/share_all",
+   "submitted": {
+    "value": 1.0
+   },
+   "new": {
+    "value": 1.0
+   },
+   "diff": 0.0
+  },
+  {
+   "id": "keyon_max_under",
+   "text": "saved (b), train/val [0, 20] min max under-prediction, mean over seeds",
+   "unit": "K",
+   "from": "summary/table/lsq/trainval/saved_keyon/0-20/max_under/mean",
+   "submitted": {
+    "value": 3.4696
+   },
+   "new": {
+    "value": 3.4766
+   },
+   "diff": 0.007000000000000117
+  },
+  {
+   "id": "interp_max_under",
+   "text": "saved (c), train/val [0, 20] min max under-prediction, mean over seeds",
+   "unit": "K",
+   "from": "summary/table/lsq/trainval/saved_interp/0-20/max_under/mean",
+   "submitted": {
+    "value": 2.4276
+   },
+   "new": {
+    "value": 2.4435
+   },
+   "diff": 0.015899999999999803
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+# Step-4b combination probe (brief item 7): V1 + V4 + group-DRO -- the one-pole-filtered error term (V4, lambda4 0.5;
+# lowered the sustained-bias metrics: shares > 2.5 K, cold pooled MSE) and the group-DRO weights (eta 0.25 / K; lowered
+# the oracle pooled MSE / p99 at seeds 0-1). Keys not listed = preset V1 (configs/loss/v1.yaml).
+version: v4+dro
+name: V1 + V4 + group-DRO
+status: step 4b arm (combination probe, seed 0)
+dro:
+  enabled: true
+  eta_per_k: 0.25
+  ema: 0.9
+  statistic: smooth_max
+error_filter:
+  enabled: true
+  lambda4: 0.5
+  tau_s: 300.0

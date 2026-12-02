@@ -1,0 +1,75 @@
+{
+ "plan": "71.28",
+ "stage": "run",
+ "status": "started",
+ "time": "",
+ "host": "windows-pc",
+ "machine": "AMD64",
+ "python": "3.11.9",
+ "torch": "2.10.0+cu128",
+ "command": "scripts/25_headline_restart.py run",
+ "git_head": "7d11d640c98a78d5d34d81b87f60626c538fb9a1",
+ "wrapped_script": "scripts/15_saved_state.py",
+ "wrapped_script_sha256": "c4c6b8db7e85f12a6dde021d98423441cc2e971ca31dae7a52c01a707fbf5a85",
+ "tool_sha256": "63277a3bfe3297be4448be79b228c635a5b9e00974e304191b9d4a18e50b54a3",
+ "replaced": {
+  "RUNS": "reports",
+  "OUT_JSON": "reports/step25_headline_restart.json",
+  "OUT_MD": "reports/step25_headline_restart.md",
+  "FIG_DIR": "reports/figures/step25_headline_restart"
+ },
+ "checkpoints": {
+  "C": [
+   {
+    "name": "runs/sfan__v3d-rpos__C__oracle__dg-slew1__s0",
+    "model_pt_sha256": "76a5694c7b3b38e53c96a2d7c088b1d7dce382a0cf813c80f57558600f804fc2",
+    "model_pt_bytes": 13127
+   },
+   {
+    "name": "runs/sfan__v3d-rpos__C__oracle__dg-slew1__s1",
+    "model_pt_sha256": "0e7e1bd93033fb7397ad37bac61cbcc0fe811167e88705bd51c1c73a5bea79e5",
+    "model_pt_bytes": 13127
+   },
+   {
+    "name": "runs/sfan__v3d-rpos__C__oracle__dg-slew1__s2",
+    "model_pt_sha256": "1725268e12d92d7c3e0df34dd5a96185d8338561c34021ef69cba074968c6a08",
+    "model_pt_bytes": 13127
+   }
+  ],
+  "A_prime": [
+   {
+    "name": "runs_minep800/sfan__v3d-rpos__A_prime__oracle__dg-slew1__s0",
+    "model_pt_sha256": "151df9006bd83621c0a90028e6b133172b19f4f5f31e95e51b1dfc929afbf563",
+    "model_pt_bytes": 13191
+   },
+   {
+    "name": "runs_minep800/sfan__v3d-rpos__A_prime__oracle__dg-slew1__s1",
+    "model_pt_sha256": "376b207a802437dbcf051814b7b28642154c2ea195c6f6df92d8367e2468da07",
+    "model_pt_bytes": 13191
+   },
+   {
+    "name": "runs_minep800/sfan__v3d-rpos__A_prime__oracle__dg-slew1__s2",
+    "model_pt_sha256": "2a18c141b38994de549d5e0b3fa93add25b679d348f122d60311e269fc201c43",
+    "model_pt_bytes": 13191
+   }
+  ],
+  "B_prime": [
+   {
+    "name": "runs_minep800/sfan__v3d-rpos__B_prime__oracle__dg-slew1__s0",
+    "model_pt_sha256": "20844dfdb6a6146b2e4fd67476b05819ee7100eaa19ebb355f35cf183e3efe8b",
+    "model_pt_bytes": 13191
+   },
+   {
+    "name": "runs_minep800/sfan__v3d-rpos__B_prime__oracle__dg-slew1__s1",
+    "model_pt_sha256": "0fef39e29bad42ea69bc91fcbdf4d307a06f3a342ce3737a87934455d5cbe2a4",
+    "model_pt_bytes": 13191
+   },
+   {
+    "name": "runs_minep800/sfan__v3d-rpos__B_prime__oracle__dg-slew1__s2",
+    "model_pt_sha256": "7cc4c77ffab67b51b54523eaff53b3cb2b5ffa0b18261cfa1eaf08343fa16455",
+    "model_pt_bytes": 13191
+   }
+  ]
+ },
+ "read_once": "This read is made once: nine of its events lie in test sessions of the three folds, so the marker is written before the first session is opened and the read is never repeated or resumed."
+}

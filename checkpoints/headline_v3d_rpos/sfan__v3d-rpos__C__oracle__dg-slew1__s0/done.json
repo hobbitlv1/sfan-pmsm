@@ -1,0 +1,11 @@
+{
+ "primary": "sfan__v3d-rpos__C__oracle__dg-slew1__s0",
+ "folders": [
+  "sfan__v3d-rpos__C__oracle__dg-slew1__s0",
+  "sfan__v3d-rpos__C__cold__dg-slew1__s0",
+  "sfan__v3d-rpos__C__oracle-pm__dg-slew1__s0"
+ ],
+ "wall_s": 3606.630374667002,
+ "train_time_s": 3601.2071994169964,
+ "epochs_run": 800
+}

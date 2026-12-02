@@ -1,0 +1,8 @@
+# Step-4b peak-term sensitivity: a strong peak setting, lambda2 = 0.5 and top-1 % (preset 0.1, 2 %) -- can the worst
+# case be bought at all, and at what MSE cost? Keys not listed = preset V1.
+version: v1-strong
+name: V1, strong peak term (lambda2 0.5, top-1 %)
+status: step 4b arm (sensitivity, seed 0)
+peak:
+  lambda2: 0.5
+  topk_frac: 0.01

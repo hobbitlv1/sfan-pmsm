@@ -1,0 +1,734 @@
+{
+ "plan": "71.27",
+ "stage": "gather",
+ "where": "pc",
+ "variant": "v3d-rpos",
+ "time": "",
+ "host": "windows-pc",
+ "command": "scripts/25_headline_tallies.py gather --where pc --runs-c reports/runs --runs-ab reports/runs_minep800 --reports-dir reports",
+ "roots": {
+  "runs-c": "reports/runs",
+  "runs-ab": "reports/runs_minep800"
+ },
+ "function": "thermal.eval.ensemble.headline_row(metrics.json['splits'], 'test')",
+ "fields": [
+  "pooled_mse",
+  "linf_max",
+  "t4_pooled_mse",
+  "t4_linf_max",
+  "rbi_max"
+ ],
+ "identity_fields": [
+  "run_name",
+  "variant",
+  "fold",
+  "seed",
+  "init"
+ ],
+ "identity_rule": "a present field equal to the folder name's value: match; absent: recorded as absent; a present field that contradicts it: refused",
+ "opened": "each file by its path (root joined to the fixed run name); no directory was listed",
+ "entries": [
+  {
+   "group": "lsq",
+   "fold": "C",
+   "seed": 0,
+   "run": "sfan__v3d-rpos__C__oracle__dg-slew1__s0",
+   "root": "runs-c",
+   "path": "reports/runs/sfan__v3d-rpos__C__oracle__dg-slew1__s0/metrics.json",
+   "sha256": "8f1f5953bac15be45dcc78ba8e68323f53bc82a78094625f8a9bcf70b1169fe5",
+   "bytes": 124986,
+   "identity": {
+    "run_name": {
+     "status": "match",
+     "value": "sfan__v3d-rpos__C__oracle__dg-slew1__s0"
+    },
+    "variant": {
+     "status": "match",
+     "value": "v3d-rpos"
+    },
+    "fold": {
+     "status": "match",
+     "value": "C"
+    },
+    "seed": {
+     "status": "match",
+     "value": 0
+    },
+    "init": {
+     "status": "match",
+     "value": "oracle"
+    }
+   },
+   "test": {
+    "pooled_mse": 0.8722842499308788,
+    "linf_max": 8.231250762939453,
+    "t4_pooled_mse": 0.6300060683459762,
+    "t4_linf_max": 8.231250762939453,
+    "rbi_max": 2.7445297241210938
+   }
+  },
+  {
+   "group": "lsq",
+   "fold": "C",
+   "seed": 1,
+   "run": "sfan__v3d-rpos__C__oracle__dg-slew1__s1",
+   "root": "runs-c",
+   "path": "reports/runs/sfan__v3d-rpos__C__oracle__dg-slew1__s1/metrics.json",
+   "sha256": "eb99c91cf0aff4c52bfa81c1a2d2eca42ae712d9e0e51e0a67586a883e6ddf96",
+   "bytes": 130092,
+   "identity": {
+    "run_name": {
+     "status": "match",
+     "value": "sfan__v3d-rpos__C__oracle__dg-slew1__s1"
+    },
+    "variant": {
+     "status": "match",
+     "value": "v3d-rpos"
+    },
+    "fold": {
+     "status": "match",
+     "value": "C"
+    },
+    "seed": {
+     "status": "match",
+     "value": 1
+    },
+    "init": {
+     "status": "match",
+     "value": "oracle"
+    }
+   },
+   "test": {
+    "pooled_mse": 0.8246907312572622,
+    "linf_max": 5.236724853515625,
+    "t4_pooled_mse": 0.7573636437712792,
+    "t4_linf_max": 6.583106994628906,
+    "rbi_max": 2.7913665771484375
+   }
+  },
+  {
+   "group": "lsq",
+   "fold": "C",
+   "seed": 2,
+   "run": "sfan__v3d-rpos__C__oracle__dg-slew1__s2",
+   "root": "runs-c",
+   "path": "reports/runs/sfan__v3d-rpos__C__oracle__dg-slew1__s2/metrics.json",
+   "sha256": "cb714b56ce778a1728094614913212e9dafdd7936a0f41be51a016f94fc264fe",
+   "bytes": 130481,
+   "identity": {
+    "run_name": {
+     "status": "match",
+     "value": "sfan__v3d-rpos__C__oracle__dg-slew1__s2"
+    },
+    "variant": {
+     "status": "match",
+     "value": "v3d-rpos"
+    },
+    "fold": {
+     "status": "match",
+     "value": "C"
+    },
+    "seed": {
+     "status": "match",
+     "value": 2
+    },
+    "init": {
+     "status": "match",
+     "value": "oracle"
+    }
+   },
+   "test": {
+    "pooled_mse": 0.7380121839614773,
+    "linf_max": 7.595249176025391,
+    "t4_pooled_mse": 0.6738331522562163,
+    "t4_linf_max": 7.595249176025391,
+    "rbi_max": 2.9347076416015625
+   }
+  },
+  {
+   "group": "lsq",
+   "fold": "A_prime",
+   "seed": 0,
+   "run": "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s0",
+   "root": "runs-ab",
+   "path": "reports/runs_minep800/sfan__v3d-rpos__A_prime__oracle__dg-slew1__s0/metrics.json",
+   "sha256": "9a0cb2e4f4b39ab6c49b73995fa1a5f4fbd9609cb98374020423e290ba989da2",
+   "bytes": 100855,
+   "identity": {
+    "run_name": {
+     "status": "match",
+     "value": "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s0"
+    },
+    "variant": {
+     "status": "match",
+     "value": "v3d-rpos"
+    },
+    "fold": {
+     "status": "match",
+     "value": "A_prime"
+    },
+    "seed": {
+     "status": "match",
+     "value": 0
+    },
+    "init": {
+     "status": "match",
+     "value": "oracle"
+    }
+   },
+   "test": {
+    "pooled_mse": 1.0215899300685287,
+    "linf_max": 5.3210296630859375,
+    "t4_pooled_mse": 0.9058976476769425,
+    "t4_linf_max": 5.3210296630859375,
+    "rbi_max": 5.312461853027344
+   }
+  },
+  {
+   "group": "lsq",
+   "fold": "A_prime",
+   "seed": 1,
+   "run": "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s1",
+   "root": "runs-ab",
+   "path": "reports/runs_minep800/sfan__v3d-rpos__A_prime__oracle__dg-slew1__s1/metrics.json",
+   "sha256": "11eb31f1b65fdd42d2559e855f8a2017eb0b67a0e0700f51b9f380f27d8aee73",
+   "bytes": 100775,
+   "identity": {
+    "run_name": {
+     "status": "match",
+     "value": "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s1"
+    },
+    "variant": {
+     "status": "match",
+     "value": "v3d-rpos"
+    },
+    "fold": {
+     "status": "match",
+     "value": "A_prime"
+    },
+    "seed": {
+     "status": "match",
+     "value": 1
+    },
+    "init": {
+     "status": "match",
+     "value": "oracle"
+    }
+   },
+   "test": {
+    "pooled_mse": 0.9686460975000737,
+    "linf_max": 5.5035247802734375,
+    "t4_pooled_mse": 0.9800607340221948,
+    "t4_linf_max": 5.5035247802734375,
+    "rbi_max": 5.494956970214844
+   }
+  },
+  {
+   "group": "lsq",
+   "fold": "A_prime",
+   "seed": 2,
+   "run": "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s2",
+   "root": "runs-ab",
+   "path": "reports/runs_minep800/sfan__v3d-rpos__A_prime__oracle__dg-slew1__s2/metrics.json",
+   "sha256": "d52be6c3dc1ab519a64fe073a34dbe73e50ff6d1733782afbae61616e6499587",
+   "bytes": 100975,
+   "identity": {
+    "run_name": {
+     "status": "match",
+     "value": "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s2"
+    },
+    "variant": {
+     "status": "match",
+     "value": "v3d-rpos"
+    },
+    "fold": {
+     "status": "match",
+     "value": "A_prime"
+    },
+    "seed": {
+     "status": "match",
+     "value": 2
+    },
+    "init": {
+     "status": "match",
+     "value": "oracle"
+    }
+   },
+   "test": {
+    "pooled_mse": 1.104031016800218,
+    "linf_max": 5.6947479248046875,
+    "t4_pooled_mse": 0.9832324353867472,
+    "t4_linf_max": 5.849552154541016,
+    "rbi_max": 5.686180114746094
+   }
+  },
+  {
+   "group": "lsq",
+   "fold": "B_prime",
+   "seed": 0,
+   "run": "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s0",
+   "root": "runs-ab",
+   "path": "reports/runs_minep800/sfan__v3d-rpos__B_prime__oracle__dg-slew1__s0/metrics.json",
+   "sha256": "291c562de68405c651a9b1720478985b5f0c386fa6ac1a07af3fd5684e1576ef",
+   "bytes": 148352,
+   "identity": {
+    "run_name": {
+     "status": "match",
+     "value": "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s0"
+    },
+    "variant": {
+     "status": "match",
+     "value": "v3d-rpos"
+    },
+    "fold": {
+     "status": "match",
+     "value": "B_prime"
+    },
+    "seed": {
+     "status": "match",
+     "value": 0
+    },
+    "init": {
+     "status": "match",
+     "value": "oracle"
+    }
+   },
+   "test": {
+    "pooled_mse": 0.7190627110707497,
+    "linf_max": 4.760337829589844,
+    "t4_pooled_mse": 0.7758256320694207,
+    "t4_linf_max": 4.760337829589844,
+    "rbi_max": 2.9933090209960938
+   }
+  },
+  {
+   "group": "lsq",
+   "fold": "B_prime",
+   "seed": 1,
+   "run": "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s1",
+   "root": "runs-ab",
+   "path": "reports/runs_minep800/sfan__v3d-rpos__B_prime__oracle__dg-slew1__s1/metrics.json",
+   "sha256": "684e252abdc99552b430dc3738dd640db5e969fba4d9e50bbb4bd028b22d2140",
+   "bytes": 148844,
+   "identity": {
+    "run_name": {
+     "status": "match",
+     "value": "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s1"
+    },
+    "variant": {
+     "status": "match",
+     "value": "v3d-rpos"
+    },
+    "fold": {
+     "status": "match",
+     "value": "B_prime"
+    },
+    "seed": {
+     "status": "match",
+     "value": 1
+    },
+    "init": {
+     "status": "match",
+     "value": "oracle"
+    }
+   },
+   "test": {
+    "pooled_mse": 0.7747789600008533,
+    "linf_max": 5.052959442138672,
+    "t4_pooled_mse": 0.7885371241271082,
+    "t4_linf_max": 5.052959442138672,
+    "rbi_max": 3.1260147094726562
+   }
+  },
+  {
+   "group": "lsq",
+   "fold": "B_prime",
+   "seed": 2,
+   "run": "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s2",
+   "root": "runs-ab",
+   "path": "reports/runs_minep800/sfan__v3d-rpos__B_prime__oracle__dg-slew1__s2/metrics.json",
+   "sha256": "20efc66ddd6ead790305d0c02a7b6d54f68a4cd705b882c77a0a27ce19df6598",
+   "bytes": 149335,
+   "identity": {
+    "run_name": {
+     "status": "match",
+     "value": "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s2"
+    },
+    "variant": {
+     "status": "match",
+     "value": "v3d-rpos"
+    },
+    "fold": {
+     "status": "match",
+     "value": "B_prime"
+    },
+    "seed": {
+     "status": "match",
+     "value": 2
+    },
+    "init": {
+     "status": "match",
+     "value": "oracle"
+    }
+   },
+   "test": {
+    "pooled_mse": 0.8864324681042431,
+    "linf_max": 5.0695343017578125,
+    "t4_pooled_mse": 0.7884952259518545,
+    "t4_linf_max": 5.370063781738281,
+    "rbi_max": 2.7688140869140625
+   }
+  },
+  {
+   "group": "gru",
+   "fold": "C",
+   "seed": 0,
+   "run": "gru__hpobest__C__oracle__dg-slew1__s0",
+   "root": "runs-c",
+   "path": "reports/runs/gru__hpobest__C__oracle__dg-slew1__s0/metrics.json",
+   "sha256": "dc683ef179e026b07a756ce8d2e072fcca49fc181d139338beccee43d920bbf8",
+   "bytes": 133856,
+   "identity": {
+    "run_name": {
+     "status": "match",
+     "value": "gru__hpobest__C__oracle__dg-slew1__s0"
+    },
+    "variant": {
+     "status": "match",
+     "value": "hpobest"
+    },
+    "fold": {
+     "status": "match",
+     "value": "C"
+    },
+    "seed": {
+     "status": "match",
+     "value": 0
+    },
+    "init": {
+     "status": "match",
+     "value": "oracle"
+    }
+   },
+   "test": {
+    "pooled_mse": 1.8299479081562984,
+    "linf_max": 9.128876703187998,
+    "t4_pooled_mse": 0.9880619632296864,
+    "t4_linf_max": 9.671094135383996,
+    "rbi_max": 3.5764292987634576
+   }
+  },
+  {
+   "group": "gru",
+   "fold": "C",
+   "seed": 1,
+   "run": "gru__hpobest__C__oracle__dg-slew1__s1",
+   "root": "runs-c",
+   "path": "reports/runs/gru__hpobest__C__oracle__dg-slew1__s1/metrics.json",
+   "sha256": "d5f6f09fbf055b2524660a6b22a0de248cebdbe63aff4c4c321e103ecfc69ecb",
+   "bytes": 133931,
+   "identity": {
+    "run_name": {
+     "status": "match",
+     "value": "gru__hpobest__C__oracle__dg-slew1__s1"
+    },
+    "variant": {
+     "status": "match",
+     "value": "hpobest"
+    },
+    "fold": {
+     "status": "match",
+     "value": "C"
+    },
+    "seed": {
+     "status": "match",
+     "value": 1
+    },
+    "init": {
+     "status": "match",
+     "value": "oracle"
+    }
+   },
+   "test": {
+    "pooled_mse": 0.9679394307294898,
+    "linf_max": 12.811278862613001,
+    "t4_pooled_mse": 0.7452190753648398,
+    "t4_linf_max": 12.811278862613001,
+    "rbi_max": 3.146005272333838
+   }
+  },
+  {
+   "group": "gru",
+   "fold": "C",
+   "seed": 2,
+   "run": "gru__hpobest__C__oracle__dg-slew1__s2",
+   "root": "runs-c",
+   "path": "reports/runs/gru__hpobest__C__oracle__dg-slew1__s2/metrics.json",
+   "sha256": "929353f2dac5a88a154eeb98e3027c5d06eb66a996383acfa1f71a733aedf13e",
+   "bytes": 133661,
+   "identity": {
+    "run_name": {
+     "status": "match",
+     "value": "gru__hpobest__C__oracle__dg-slew1__s2"
+    },
+    "variant": {
+     "status": "match",
+     "value": "hpobest"
+    },
+    "fold": {
+     "status": "match",
+     "value": "C"
+    },
+    "seed": {
+     "status": "match",
+     "value": 2
+    },
+    "init": {
+     "status": "match",
+     "value": "oracle"
+    }
+   },
+   "test": {
+    "pooled_mse": 1.6933395091410073,
+    "linf_max": 6.447889717233302,
+    "t4_pooled_mse": 0.9997586398683144,
+    "t4_linf_max": 8.550569027909017,
+    "rbi_max": 4.110486153385992
+   }
+  },
+  {
+   "group": "gru",
+   "fold": "A_prime",
+   "seed": 0,
+   "run": "gru__hpobest__A_prime__oracle__dg-slew1__s0",
+   "root": "runs-c",
+   "path": "reports/runs/gru__hpobest__A_prime__oracle__dg-slew1__s0/metrics.json",
+   "sha256": "7c5456ad6c59731637b9b904d88723cb1fafe3a5b3bd031a7a8b61162ceb8c66",
+   "bytes": 98936,
+   "identity": {
+    "run_name": {
+     "status": "match",
+     "value": "gru__hpobest__A_prime__oracle__dg-slew1__s0"
+    },
+    "variant": {
+     "status": "match",
+     "value": "hpobest"
+    },
+    "fold": {
+     "status": "match",
+     "value": "A_prime"
+    },
+    "seed": {
+     "status": "match",
+     "value": 0
+    },
+    "init": {
+     "status": "match",
+     "value": "oracle"
+    }
+   },
+   "test": {
+    "pooled_mse": 3.1888230467445364,
+    "linf_max": 4.814621448780841,
+    "t4_pooled_mse": 1.4154532366126935,
+    "t4_linf_max": 5.707627850565487,
+    "rbi_max": 4.324002203493478
+   }
+  },
+  {
+   "group": "gru",
+   "fold": "A_prime",
+   "seed": 1,
+   "run": "gru__hpobest__A_prime__oracle__dg-slew1__s1",
+   "root": "runs-c",
+   "path": "reports/runs/gru__hpobest__A_prime__oracle__dg-slew1__s1/metrics.json",
+   "sha256": "502b27f2c7a0a2738e500d25c885051c85f594a5a60c397e6caf75e6786d107c",
+   "bytes": 99129,
+   "identity": {
+    "run_name": {
+     "status": "match",
+     "value": "gru__hpobest__A_prime__oracle__dg-slew1__s1"
+    },
+    "variant": {
+     "status": "match",
+     "value": "hpobest"
+    },
+    "fold": {
+     "status": "match",
+     "value": "A_prime"
+    },
+    "seed": {
+     "status": "match",
+     "value": 1
+    },
+    "init": {
+     "status": "match",
+     "value": "oracle"
+    }
+   },
+   "test": {
+    "pooled_mse": 0.9410831028730632,
+    "linf_max": 6.152130397014716,
+    "t4_pooled_mse": 0.8332340529556931,
+    "t4_linf_max": 6.152130397014716,
+    "rbi_max": 6.143562586956122
+   }
+  },
+  {
+   "group": "gru",
+   "fold": "A_prime",
+   "seed": 2,
+   "run": "gru__hpobest__A_prime__oracle__dg-slew1__s2",
+   "root": "runs-c",
+   "path": "reports/runs/gru__hpobest__A_prime__oracle__dg-slew1__s2/metrics.json",
+   "sha256": "4655cd6a2ea60e01c81d93a5ff167f853e499e4e4add0f38484407932c6481d1",
+   "bytes": 98918,
+   "identity": {
+    "run_name": {
+     "status": "match",
+     "value": "gru__hpobest__A_prime__oracle__dg-slew1__s2"
+    },
+    "variant": {
+     "status": "match",
+     "value": "hpobest"
+    },
+    "fold": {
+     "status": "match",
+     "value": "A_prime"
+    },
+    "seed": {
+     "status": "match",
+     "value": 2
+    },
+    "init": {
+     "status": "match",
+     "value": "oracle"
+    }
+   },
+   "test": {
+    "pooled_mse": 0.5555298841148335,
+    "linf_max": 5.423936153981174,
+    "t4_pooled_mse": 0.6411955721808541,
+    "t4_linf_max": 6.875142424526786,
+    "rbi_max": 5.41536834392258
+   }
+  },
+  {
+   "group": "gru",
+   "fold": "B_prime",
+   "seed": 0,
+   "run": "gru__hpobest__B_prime__oracle__dg-slew1__s0",
+   "root": "runs-c",
+   "path": "reports/runs/gru__hpobest__B_prime__oracle__dg-slew1__s0/metrics.json",
+   "sha256": "3ed4e8c408176f136b4abfced7b2c6ad031065649da59232884bd3b35535db86",
+   "bytes": 148375,
+   "identity": {
+    "run_name": {
+     "status": "match",
+     "value": "gru__hpobest__B_prime__oracle__dg-slew1__s0"
+    },
+    "variant": {
+     "status": "match",
+     "value": "hpobest"
+    },
+    "fold": {
+     "status": "match",
+     "value": "B_prime"
+    },
+    "seed": {
+     "status": "match",
+     "value": 0
+    },
+    "init": {
+     "status": "match",
+     "value": "oracle"
+    }
+   },
+   "test": {
+    "pooled_mse": 1.7258862930372245,
+    "linf_max": 4.465460114019066,
+    "t4_pooled_mse": 1.4942312477805475,
+    "t4_linf_max": 6.062516208052507,
+    "rbi_max": 4.092094548456828
+   }
+  },
+  {
+   "group": "gru",
+   "fold": "B_prime",
+   "seed": 1,
+   "run": "gru__hpobest__B_prime__oracle__dg-slew1__s1",
+   "root": "runs-c",
+   "path": "reports/runs/gru__hpobest__B_prime__oracle__dg-slew1__s1/metrics.json",
+   "sha256": "408078c71dd528c1acc072d469be47f2af3f02c0298b02bbac729eaf4b26e71a",
+   "bytes": 148772,
+   "identity": {
+    "run_name": {
+     "status": "match",
+     "value": "gru__hpobest__B_prime__oracle__dg-slew1__s1"
+    },
+    "variant": {
+     "status": "match",
+     "value": "hpobest"
+    },
+    "fold": {
+     "status": "match",
+     "value": "B_prime"
+    },
+    "seed": {
+     "status": "match",
+     "value": 1
+    },
+    "init": {
+     "status": "match",
+     "value": "oracle"
+    }
+   },
+   "test": {
+    "pooled_mse": 1.5781159913348641,
+    "linf_max": 3.759552094901025,
+    "t4_pooled_mse": 1.565908848365814,
+    "t4_linf_max": 6.45702209073778,
+    "rbi_max": 3.61566171404165
+   }
+  },
+  {
+   "group": "gru",
+   "fold": "B_prime",
+   "seed": 2,
+   "run": "gru__hpobest__B_prime__oracle__dg-slew1__s2",
+   "root": "runs-c",
+   "path": "reports/runs/gru__hpobest__B_prime__oracle__dg-slew1__s2/metrics.json",
+   "sha256": "21a34f44e7246b2c193ca7ce6602f72cc4b5c5ae0e31541ab389c49414b3e419",
+   "bytes": 148248,
+   "identity": {
+    "run_name": {
+     "status": "match",
+     "value": "gru__hpobest__B_prime__oracle__dg-slew1__s2"
+    },
+    "variant": {
+     "status": "match",
+     "value": "hpobest"
+    },
+    "fold": {
+     "status": "match",
+     "value": "B_prime"
+    },
+    "seed": {
+     "status": "match",
+     "value": 2
+    },
+    "init": {
+     "status": "match",
+     "value": "oracle"
+    }
+   },
+   "test": {
+    "pooled_mse": 0.7040705302356743,
+    "linf_max": 3.379933988975111,
+    "t4_pooled_mse": 0.7296147845895884,
+    "t4_linf_max": 5.011956950338984,
+    "rbi_max": 2.938300130778572
+   }
+  }
+ ]
+}

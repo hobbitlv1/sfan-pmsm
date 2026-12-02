@@ -1,0 +1,30 @@
+# Step-1 anchor (c), paper-faithful stopping: EWMA-TCN, early stopping on validation pm MSE (TPEL 2021: validation loss).
+# thermal.models.ewma_tcn.EwmaTCN + thermal.models.baselines.ewma_features (108 features).
+model: ewma_tcn
+variant: tpel-esmse
+window: 32                      # samples (16 s); receptive field of the convs = 16 samples
+stride: 4                       # window ends every 4 samples, random phase per epoch
+batch_size: 1024
+model_kwargs:
+  channels: 16
+  kernel: 2
+  shared_dilations: [1, 2]
+  head_dilations: [4, 8]
+train:
+  epochs: 100
+  optimizer: adam               # paper: Adam
+  lr: 0.001
+  weight_decay: 0.0
+  schedule: plateau             # paper: lr / 10 after 10 epochs without training-loss improvement
+  plateau_factor: 0.1
+  plateau_patience: 10
+  plateau_monitor: train
+  min_lr: 1.0e-6
+  grad_clip: null
+  ema_decay: null
+  eval_every: 1
+  patience: 20                  # early stopping on the validation pm MSE (paper: validation loss)
+  score_metric: mse
+  restore_best: true
+  device: cpu
+  num_threads: 4

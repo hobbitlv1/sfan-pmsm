@@ -1,0 +1,2199 @@
+{
+ "plan": "71.27",
+ "stage": "collect",
+ "time": "",
+ "variant": "v3d-rpos",
+ "inputs": {
+  "baselines": {
+   "path": "reports/step17_baselines.json",
+   "sha256": "e4da90524086545f585855f478297b36a0caa7385fb186e3073d3c4e5d986fe8"
+  },
+  "gather_pc": {
+   "path": "reports/step25_tallies_gather_pc.json",
+   "sha256": "9146e57faff3044968684dd22a371fc589efdb924208e7f984a14feed349a5ba"
+  },
+  "gather_mac": {
+   "path": "reports/step25_tallies_gather_mac.json",
+   "sha256": "6b7f48509c37b12b36740f6c130fe8668cee1b0d73c2604a70b3a3f39040b1d7"
+  },
+  "headline": {
+   "path": "reports/step25_headline_tables.json",
+   "sha256": "f55a5013749b8b7d7734b3312ce47e34c4ffe2de75519ffd081999af827ed2ec"
+  },
+  "bprime": {
+   "path": "reports/step25_headline_bprime.json",
+   "sha256": "d4e5abdcfce569cd76ed75191e6301417bdca907b387d004d788babb5d168828"
+  },
+  "ladder": {
+   "path": "reports/step17_size_ladder.json",
+   "sha256": "83fa4576b1e700ddfc0afb7206b20860de51d80bf35fe542778e88146983b0ae"
+  },
+  "retrained": {
+   "path": "reports/step25_headline_retrained.json",
+   "sha256": "dbba9a4b7af8afb73ecb1bf8eb62b250fdcd9bf0f3625353d37aafb4a22bd4ba"
+  }
+ },
+ "selfcheck": {
+  "status": "pass",
+  "counts": {
+   "tally_f0-rest": "better 10, tie 5, worse 0 of 15",
+   "tally_lsq": "better 9, tie 5, worse 1 of 15",
+   "stored_classes": 24,
+   "ratio_ranges": 8,
+   "quoted_numbers": 8
+  }
+ },
+ "gather_records": {
+  "pc": {
+   "time": "",
+   "host": "windows-pc",
+   "command": "scripts/25_headline_tallies.py gather --where pc --runs-c reports/runs --runs-ab reports/runs_minep800 --reports-dir reports",
+   "roots": {
+    "runs-c": "reports/runs",
+    "runs-ab": "reports/runs_minep800"
+   },
+   "n_entries": 18
+  },
+  "mac": {
+   "time": "",
+   "host": "mac",
+   "command": "scripts/25_headline_tallies.py gather --where mac --f0rest-runs <f0rest-runs> --reports-dir reports",
+   "roots": {
+    "f0rest-runs": "<f0rest-runs>"
+   },
+   "n_entries": 6
+  }
+ },
+ "cross_checks": [
+  {
+   "check": "GRU rbi_max: mean and population sd of the gathered seeds = the stored summary (step17_baselines)",
+   "compared": 6,
+   "status": "pass"
+  },
+  {
+   "check": "GRU rotor and four-target fields per seed = the stored per-seed values (step17_baselines)",
+   "compared": 36,
+   "status": "pass"
+  },
+  {
+   "check": "SFAN lsq per seed = the cells rules.lsq.pm_mse / pm_linf (every fold) and t4_mse / t4_linf (C, A') of step25_headline_tables",
+   "compared": 30,
+   "status": "pass",
+   "note": "rules.lsq.t4_mse.B_prime: not compared (the cell's source split 'test@0.25Hz'; on B' this record holds the 0.25 Hz value, the tally cell is 2 Hz); rules.lsq.t4_linf.B_prime: not compared (the cell's source split 'test@0.25Hz'; on B' this record holds the 0.25 Hz value, the tally cell is 2 Hz)"
+  },
+  {
+   "check": "SFAN declared start C, A' per seed = folds.<fold>.rungs.default.per_seed[f0-rest] of step17_size_ladder (four stored fields)",
+   "compared": 24,
+   "status": "pass"
+  },
+  {
+   "check": "fold-B' record (declared start on B'): run names, 2 Hz keys = its headline rows, rotor cells = rules.f0-rest.pm_*.B_prime of step25_headline_tables",
+   "compared": 18,
+   "status": "pass"
+  }
+ ],
+ "retrained_record_check": {
+  "f0-rest": "6 rotor cells: class, means and sds of both forms checked (verdict_cells[].rows[])",
+  "lsq": "6 rotor cells: the record stores only the word of each comparison against lsq (lsq_comparisons[].new and .submitted_form, from the baseline's side): the words were checked, no means"
+ },
+ "rule": "pilot.compare(GRU per-seed values, SFAN per-seed values): the difference of the seed means against the larger of the two population sds; the class read from SFAN's side (the GRU worse = SFAN better). Submitted rbi_max cells: the same rule on the stored (mean, sd) pairs (compare_summary).",
+ "tallies": {
+  "f0-rest": {
+   "cells": [
+    {
+     "cell": "C | rotor MSE | against f0-rest",
+     "fold": "C",
+     "field": "pooled_mse",
+     "start": "f0-rest",
+     "baseline_row": "gru/hpobest/oracle",
+     "baseline_per_seed": [
+      1.8299479081562984,
+      0.9679394307294898,
+      1.6933395091410073
+     ],
+     "sfan_new_per_seed": [
+      0.5085577609994295,
+      0.5485825499884628,
+      0.42477638341670193
+     ],
+     "new": {
+      "baseline_mean": 1.4970756160089318,
+      "baseline_sd": 0.37828938710942817,
+      "sfan_mean": 0.4939722314681981,
+      "sfan_sd": 0.051585172120668335,
+      "diff": 1.0031033845407338,
+      "threshold": 0.37828938710942817,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "submitted": {
+      "baseline_mean": 1.4970756160089318,
+      "baseline_sd": 0.37828938710942817,
+      "sfan_mean": 0.4977851025875028,
+      "sfan_sd": 0.05636183824318497,
+      "diff": 0.9992905134214289,
+      "threshold": 0.37828938710942817,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "class_new": "better",
+     "class_submitted": "better",
+     "changed": false,
+     "mark": "",
+     "source_new": {
+      "baseline": "reports/step17_baselines.json: classes.gru.folds.C.gru/hpobest/oracle.per_seed.test[*].pooled_mse",
+      "sfan": "reports/step25_tallies_gather_mac.json: entries f0-rest C s0-s2, test.pooled_mse"
+     },
+     "source_submitted": "reports/step17_baselines.json: gru/hpobest/oracle per_seed.test[*].pooled_mse and sfan.folds.C.per_seed[sfan.labels[f0-rest]].test[*].pooled_mse (pilot.compare)",
+     "label_submitted": "SFAN v3d, f0-rest (declared comparable, \u00a736.15)"
+    },
+    {
+     "cell": "C | rotor worst case | against f0-rest",
+     "fold": "C",
+     "field": "linf_max",
+     "start": "f0-rest",
+     "baseline_row": "gru/hpobest/oracle",
+     "baseline_per_seed": [
+      9.128876703187998,
+      12.811278862613001,
+      6.447889717233302
+     ],
+     "sfan_new_per_seed": [
+      3.3405303955078125,
+      3.48333740234375,
+      2.9379425048828125
+     ],
+     "new": {
+      "baseline_mean": 9.462681761011433,
+      "baseline_sd": 2.608543618746602,
+      "sfan_mean": 3.253936767578125,
+      "sfan_sd": 0.23092241242839623,
+      "diff": 6.208744993433308,
+      "threshold": 2.608543618746602,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "submitted": {
+      "baseline_mean": 9.462681761011433,
+      "baseline_sd": 2.608543618746602,
+      "sfan_mean": 3.2986729939778647,
+      "sfan_sd": 0.10941386070580521,
+      "diff": 6.164008767033568,
+      "threshold": 2.608543618746602,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "class_new": "better",
+     "class_submitted": "better",
+     "changed": false,
+     "mark": "",
+     "source_new": {
+      "baseline": "reports/step17_baselines.json: classes.gru.folds.C.gru/hpobest/oracle.per_seed.test[*].linf_max",
+      "sfan": "reports/step25_tallies_gather_mac.json: entries f0-rest C s0-s2, test.linf_max"
+     },
+     "source_submitted": "reports/step17_baselines.json: gru/hpobest/oracle per_seed.test[*].linf_max and sfan.folds.C.per_seed[sfan.labels[f0-rest]].test[*].linf_max (pilot.compare)",
+     "label_submitted": "SFAN v3d, f0-rest (declared comparable, \u00a736.15)"
+    },
+    {
+     "cell": "C | four-target MSE | against f0-rest",
+     "fold": "C",
+     "field": "t4_pooled_mse",
+     "start": "f0-rest",
+     "baseline_row": "gru/hpobest/oracle",
+     "baseline_per_seed": [
+      0.9880619632296864,
+      0.7452190753648398,
+      0.9997586398683144
+     ],
+     "sfan_new_per_seed": [
+      0.5208284973921367,
+      0.6349046404017167,
+      0.5816139506387755
+     ],
+     "new": {
+      "baseline_mean": 0.9110132261542802,
+      "baseline_sd": 0.11733137798017754,
+      "sfan_mean": 0.5791156961442097,
+      "sfan_sd": 0.04660488213070423,
+      "diff": 0.3318975300100705,
+      "threshold": 0.11733137798017754,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "submitted": {
+      "baseline_mean": 0.9110132261542802,
+      "baseline_sd": 0.11733137798017754,
+      "sfan_mean": 0.5825290367840822,
+      "sfan_sd": 0.049033090223303995,
+      "diff": 0.32848418937019797,
+      "threshold": 0.11733137798017754,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "class_new": "better",
+     "class_submitted": "better",
+     "changed": false,
+     "mark": "",
+     "source_new": {
+      "baseline": "reports/step17_baselines.json: classes.gru.folds.C.gru/hpobest/oracle.per_seed.test[*].t4_pooled_mse",
+      "sfan": "reports/step25_tallies_gather_mac.json: entries f0-rest C s0-s2, test.t4_pooled_mse"
+     },
+     "source_submitted": "reports/step17_baselines.json: gru/hpobest/oracle per_seed.test[*].t4_pooled_mse and sfan.folds.C.per_seed[sfan.labels[f0-rest]].test[*].t4_pooled_mse (pilot.compare)",
+     "label_submitted": "SFAN v3d, f0-rest (declared comparable, \u00a736.15)"
+    },
+    {
+     "cell": "C | four-target worst case | against f0-rest",
+     "fold": "C",
+     "field": "t4_linf_max",
+     "start": "f0-rest",
+     "baseline_row": "gru/hpobest/oracle",
+     "baseline_per_seed": [
+      9.671094135383996,
+      12.811278862613001,
+      8.550569027909017
+     ],
+     "sfan_new_per_seed": [
+      4.732982635498047,
+      5.6484832763671875,
+      4.770267486572266
+     ],
+     "new": {
+      "baseline_mean": 10.344314008635338,
+      "baseline_sd": 1.8033914018114554,
+      "sfan_mean": 5.050577799479167,
+      "sfan_sd": 0.4230569382478166,
+      "diff": 5.2937362091561715,
+      "threshold": 1.8033914018114554,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "submitted": {
+      "baseline_mean": 10.344314008635338,
+      "baseline_sd": 1.8033914018114554,
+      "sfan_mean": 5.017738342285156,
+      "sfan_sd": 0.2902732664913549,
+      "diff": 5.326575666350182,
+      "threshold": 1.8033914018114554,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "class_new": "better",
+     "class_submitted": "better",
+     "changed": false,
+     "mark": "",
+     "source_new": {
+      "baseline": "reports/step17_baselines.json: classes.gru.folds.C.gru/hpobest/oracle.per_seed.test[*].t4_linf_max",
+      "sfan": "reports/step25_tallies_gather_mac.json: entries f0-rest C s0-s2, test.t4_linf_max"
+     },
+     "source_submitted": "reports/step17_baselines.json: gru/hpobest/oracle per_seed.test[*].t4_linf_max and sfan.folds.C.per_seed[sfan.labels[f0-rest]].test[*].t4_linf_max (pilot.compare)",
+     "label_submitted": "SFAN v3d, f0-rest (declared comparable, \u00a736.15)"
+    },
+    {
+     "cell": "C | robust rotor worst case after burn-in | against f0-rest",
+     "fold": "C",
+     "field": "rbi_max",
+     "start": "f0-rest",
+     "baseline_row": "gru/hpobest/oracle",
+     "baseline_per_seed": [
+      3.5764292987634576,
+      3.146005272333838,
+      4.110486153385992
+     ],
+     "sfan_new_per_seed": [
+      2.7395172119140625,
+      2.4787750244140625,
+      2.9163360595703125
+     ],
+     "new": {
+      "baseline_mean": 3.6109735748277623,
+      "baseline_sd": 0.3945046030448736,
+      "sfan_mean": 2.711542765299479,
+      "sfan_sd": 0.17972542413228831,
+      "diff": 0.8994308095282832,
+      "threshold": 0.3945046030448736,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "submitted": {
+      "baseline_mean": 3.6109735748277623,
+      "baseline_sd": 0.3945046030448736,
+      "sfan_mean": 2.6783765157063804,
+      "sfan_sd": 0.1142786881952528,
+      "diff": 0.9325970591213819,
+      "threshold": 0.3945046030448736,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "class_new": "better",
+     "class_submitted": "better",
+     "changed": false,
+     "mark": "",
+     "source_new": {
+      "baseline": "reports/step25_tallies_gather_pc.json: entries gru C s0-s2, test.rbi_max",
+      "sfan": "reports/step25_tallies_gather_mac.json: entries f0-rest C s0-s2, test.rbi_max"
+     },
+     "source_submitted": "reports/step17_baselines.json: gru/hpobest/oracle test.rbi_max.{mean,sd} and sfan.folds.C.rows[sfan.labels[f0-rest]].test.rbi_max.{mean,sd} (compare_summary)",
+     "label_submitted": "SFAN v3d, f0-rest (declared comparable, \u00a736.15)"
+    },
+    {
+     "cell": "A' | rotor MSE | against f0-rest",
+     "fold": "A_prime",
+     "field": "pooled_mse",
+     "start": "f0-rest",
+     "baseline_row": "gru/hpobest/oracle",
+     "baseline_per_seed": [
+      3.1888230467445364,
+      0.9410831028730632,
+      0.5555298841148335
+     ],
+     "sfan_new_per_seed": [
+      1.0560394142861014,
+      1.017386278621295,
+      1.131885763022585
+     ],
+     "new": {
+      "baseline_mean": 1.5618120112441443,
+      "baseline_sd": 1.1611880420080551,
+      "sfan_mean": 1.0684371519766607,
+      "sfan_sd": 0.04755916250260117,
+      "diff": 0.4933748592674836,
+      "threshold": 1.1611880420080551,
+      "class_baseline_side": "indistinguishable",
+      "class": "tie"
+     },
+     "submitted": {
+      "baseline_mean": 1.5618120112441443,
+      "baseline_sd": 1.1611880420080551,
+      "sfan_mean": 1.0162736680369582,
+      "sfan_sd": 0.06866349803835989,
+      "diff": 0.5455383432071861,
+      "threshold": 1.1611880420080551,
+      "class_baseline_side": "indistinguishable",
+      "class": "tie"
+     },
+     "class_new": "tie",
+     "class_submitted": "tie",
+     "changed": false,
+     "mark": "",
+     "source_new": {
+      "baseline": "reports/step17_baselines.json: classes.gru.folds.A_prime.gru/hpobest/oracle.per_seed.test[*].pooled_mse",
+      "sfan": "reports/step25_tallies_gather_mac.json: entries f0-rest A_prime s0-s2, test.pooled_mse"
+     },
+     "source_submitted": "reports/step17_baselines.json: gru/hpobest/oracle per_seed.test[*].pooled_mse and sfan.folds.A_prime.per_seed[sfan.labels[f0-rest]].test[*].pooled_mse (pilot.compare)",
+     "label_submitted": "SFAN v3d, f0-rest (declared comparable, \u00a736.15)"
+    },
+    {
+     "cell": "A' | rotor worst case | against f0-rest",
+     "fold": "A_prime",
+     "field": "linf_max",
+     "start": "f0-rest",
+     "baseline_row": "gru/hpobest/oracle",
+     "baseline_per_seed": [
+      4.814621448780841,
+      6.152130397014716,
+      5.423936153981174
+     ],
+     "sfan_new_per_seed": [
+      5.345130920410156,
+      5.500404357910156,
+      5.714912414550781
+     ],
+     "new": {
+      "baseline_mean": 5.463562666592243,
+      "baseline_sd": 0.546754205609619,
+      "sfan_mean": 5.520149230957031,
+      "sfan_sd": 0.15160691136608553,
+      "diff": -0.05658656436478804,
+      "threshold": 0.546754205609619,
+      "class_baseline_side": "indistinguishable",
+      "class": "tie"
+     },
+     "submitted": {
+      "baseline_mean": 5.463562666592243,
+      "baseline_sd": 0.546754205609619,
+      "sfan_mean": 5.668642679850261,
+      "sfan_sd": 0.1894768818331326,
+      "diff": -0.2050800132580175,
+      "threshold": 0.546754205609619,
+      "class_baseline_side": "indistinguishable",
+      "class": "tie"
+     },
+     "class_new": "tie",
+     "class_submitted": "tie",
+     "changed": false,
+     "mark": "",
+     "source_new": {
+      "baseline": "reports/step17_baselines.json: classes.gru.folds.A_prime.gru/hpobest/oracle.per_seed.test[*].linf_max",
+      "sfan": "reports/step25_tallies_gather_mac.json: entries f0-rest A_prime s0-s2, test.linf_max"
+     },
+     "source_submitted": "reports/step17_baselines.json: gru/hpobest/oracle per_seed.test[*].linf_max and sfan.folds.A_prime.per_seed[sfan.labels[f0-rest]].test[*].linf_max (pilot.compare)",
+     "label_submitted": "SFAN v3d, f0-rest (declared comparable, \u00a736.15)"
+    },
+    {
+     "cell": "A' | four-target MSE | against f0-rest",
+     "fold": "A_prime",
+     "field": "t4_pooled_mse",
+     "start": "f0-rest",
+     "baseline_row": "gru/hpobest/oracle",
+     "baseline_per_seed": [
+      1.4154532366126935,
+      0.8332340529556931,
+      0.6411955721808541
+     ],
+     "sfan_new_per_seed": [
+      0.8955125269911195,
+      0.9873340241200106,
+      0.9685113554205971
+     ],
+     "new": {
+      "baseline_mean": 0.9632942872497469,
+      "baseline_sd": 0.32919647744301056,
+      "sfan_mean": 0.9504526355105757,
+      "sfan_sd": 0.03960121931910001,
+      "diff": 0.012841651739171178,
+      "threshold": 0.32919647744301056,
+      "class_baseline_side": "indistinguishable",
+      "class": "tie"
+     },
+     "submitted": {
+      "baseline_mean": 0.9632942872497469,
+      "baseline_sd": 0.32919647744301056,
+      "sfan_mean": 0.9438734597601789,
+      "sfan_sd": 0.03998848748000523,
+      "diff": 0.01942082748956797,
+      "threshold": 0.32919647744301056,
+      "class_baseline_side": "indistinguishable",
+      "class": "tie"
+     },
+     "class_new": "tie",
+     "class_submitted": "tie",
+     "changed": false,
+     "mark": "",
+     "source_new": {
+      "baseline": "reports/step17_baselines.json: classes.gru.folds.A_prime.gru/hpobest/oracle.per_seed.test[*].t4_pooled_mse",
+      "sfan": "reports/step25_tallies_gather_mac.json: entries f0-rest A_prime s0-s2, test.t4_pooled_mse"
+     },
+     "source_submitted": "reports/step17_baselines.json: gru/hpobest/oracle per_seed.test[*].t4_pooled_mse and sfan.folds.A_prime.per_seed[sfan.labels[f0-rest]].test[*].t4_pooled_mse (pilot.compare)",
+     "label_submitted": "SFAN v3d, f0-rest (declared comparable, \u00a736.15)"
+    },
+    {
+     "cell": "A' | four-target worst case | against f0-rest",
+     "fold": "A_prime",
+     "field": "t4_linf_max",
+     "start": "f0-rest",
+     "baseline_row": "gru/hpobest/oracle",
+     "baseline_per_seed": [
+      5.707627850565487,
+      6.152130397014716,
+      6.875142424526786
+     ],
+     "sfan_new_per_seed": [
+      5.345130920410156,
+      5.500404357910156,
+      5.813793182373047
+     ],
+     "new": {
+      "baseline_mean": 6.2449668907023295,
+      "baseline_sd": 0.4811351376506507,
+      "sfan_mean": 5.553109486897786,
+      "sfan_sd": 0.19492639963713712,
+      "diff": 0.6918574038045433,
+      "threshold": 0.4811351376506507,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "submitted": {
+      "baseline_mean": 6.2449668907023295,
+      "baseline_sd": 0.4811351376506507,
+      "sfan_mean": 5.668642679850261,
+      "sfan_sd": 0.1894768818331326,
+      "diff": 0.5763242108520688,
+      "threshold": 0.4811351376506507,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "class_new": "better",
+     "class_submitted": "better",
+     "changed": false,
+     "mark": "",
+     "source_new": {
+      "baseline": "reports/step17_baselines.json: classes.gru.folds.A_prime.gru/hpobest/oracle.per_seed.test[*].t4_linf_max",
+      "sfan": "reports/step25_tallies_gather_mac.json: entries f0-rest A_prime s0-s2, test.t4_linf_max"
+     },
+     "source_submitted": "reports/step17_baselines.json: gru/hpobest/oracle per_seed.test[*].t4_linf_max and sfan.folds.A_prime.per_seed[sfan.labels[f0-rest]].test[*].t4_linf_max (pilot.compare)",
+     "label_submitted": "SFAN v3d, f0-rest (declared comparable, \u00a736.15)"
+    },
+    {
+     "cell": "A' | robust rotor worst case after burn-in | against f0-rest",
+     "fold": "A_prime",
+     "field": "rbi_max",
+     "start": "f0-rest",
+     "baseline_row": "gru/hpobest/oracle",
+     "baseline_per_seed": [
+      4.324002203493478,
+      6.143562586956122,
+      5.41536834392258
+     ],
+     "sfan_new_per_seed": [
+      5.3365631103515625,
+      5.4918365478515625,
+      5.7063446044921875
+     ],
+     "new": {
+      "baseline_mean": 5.294311044790727,
+      "baseline_sd": 0.747748241732695,
+      "sfan_mean": 5.5115814208984375,
+      "sfan_sd": 0.15160691136608553,
+      "diff": -0.21727037610771038,
+      "threshold": 0.747748241732695,
+      "class_baseline_side": "indistinguishable",
+      "class": "tie"
+     },
+     "submitted": {
+      "baseline_mean": 5.294311044790727,
+      "baseline_sd": 0.7477482417326949,
+      "sfan_mean": 5.660074869791667,
+      "sfan_sd": 0.1894768818331326,
+      "diff": -0.36576382500093985,
+      "threshold": 0.7477482417326949,
+      "class_baseline_side": "indistinguishable",
+      "class": "tie"
+     },
+     "class_new": "tie",
+     "class_submitted": "tie",
+     "changed": false,
+     "mark": "",
+     "source_new": {
+      "baseline": "reports/step25_tallies_gather_pc.json: entries gru A_prime s0-s2, test.rbi_max",
+      "sfan": "reports/step25_tallies_gather_mac.json: entries f0-rest A_prime s0-s2, test.rbi_max"
+     },
+     "source_submitted": "reports/step17_baselines.json: gru/hpobest/oracle test.rbi_max.{mean,sd} and sfan.folds.A_prime.rows[sfan.labels[f0-rest]].test.rbi_max.{mean,sd} (compare_summary)",
+     "label_submitted": "SFAN v3d, f0-rest (declared comparable, \u00a736.15)"
+    },
+    {
+     "cell": "B' | rotor MSE | against f0-rest",
+     "fold": "B_prime",
+     "field": "pooled_mse",
+     "start": "f0-rest",
+     "baseline_row": "gru/hpobest/oracle",
+     "baseline_per_seed": [
+      1.7258862930372245,
+      1.5781159913348641,
+      0.7040705302356743
+     ],
+     "sfan_new_per_seed": [
+      0.664621908009666,
+      0.7398372515340481,
+      0.887239100904106
+     ],
+     "new": {
+      "baseline_mean": 1.336024271535921,
+      "baseline_sd": 0.4509125294879529,
+      "sfan_mean": 0.7638994201492734,
+      "sfan_sd": 0.09246204486851427,
+      "diff": 0.5721248513866476,
+      "threshold": 0.4509125294879529,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "submitted": {
+      "baseline_mean": 1.336024271535921,
+      "baseline_sd": 0.4509125294879529,
+      "sfan_mean": 0.7404336671022452,
+      "sfan_sd": 0.07705164450625591,
+      "diff": 0.5955906044336757,
+      "threshold": 0.4509125294879529,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "class_new": "better",
+     "class_submitted": "better",
+     "changed": false,
+     "mark": "",
+     "source_new": {
+      "baseline": "reports/step17_baselines.json: classes.gru.folds.B_prime.gru/hpobest/oracle.per_seed.test[*].pooled_mse",
+      "sfan": "reports/step25_headline_bprime.json: per_seed.<seed>.pm_mse_2hz"
+     },
+     "source_submitted": "reports/step17_baselines.json: gru/hpobest/oracle per_seed.test[*].pooled_mse and sfan.folds.B_prime.per_seed[sfan.labels[f0-rest]].test[*].pooled_mse (pilot.compare)",
+     "label_submitted": "SFAN v3d, f0-rest (declared comparable, \u00a736.15)"
+    },
+    {
+     "cell": "B' | rotor worst case | against f0-rest",
+     "fold": "B_prime",
+     "field": "linf_max",
+     "start": "f0-rest",
+     "baseline_row": "gru/hpobest/oracle",
+     "baseline_per_seed": [
+      4.465460114019066,
+      3.759552094901025,
+      3.379933988975111
+     ],
+     "sfan_new_per_seed": [
+      4.469715118408203,
+      4.443538665771484,
+      4.271816253662109
+     ],
+     "new": {
+      "baseline_mean": 3.868315399298401,
+      "baseline_sd": 0.44978797547719707,
+      "sfan_mean": 4.395023345947266,
+      "sfan_sd": 0.08777354331909228,
+      "diff": -0.5267079466488647,
+      "threshold": 0.44978797547719707,
+      "class_baseline_side": "better",
+      "class": "worse"
+     },
+     "submitted": {
+      "baseline_mean": 3.868315399298401,
+      "baseline_sd": 0.44978797547719707,
+      "sfan_mean": 4.277258555094401,
+      "sfan_sd": 0.17490940930620721,
+      "diff": -0.4089431557960004,
+      "threshold": 0.44978797547719707,
+      "class_baseline_side": "indistinguishable",
+      "class": "tie"
+     },
+     "class_new": "worse",
+     "class_submitted": "tie",
+     "changed": true,
+     "mark": "CHANGED",
+     "source_new": {
+      "baseline": "reports/step17_baselines.json: classes.gru.folds.B_prime.gru/hpobest/oracle.per_seed.test[*].linf_max",
+      "sfan": "reports/step25_headline_bprime.json: per_seed.<seed>.pm_linf_2hz"
+     },
+     "source_submitted": "reports/step17_baselines.json: gru/hpobest/oracle per_seed.test[*].linf_max and sfan.folds.B_prime.per_seed[sfan.labels[f0-rest]].test[*].linf_max (pilot.compare)",
+     "label_submitted": "SFAN v3d, f0-rest (declared comparable, \u00a736.15)"
+    },
+    {
+     "cell": "B' | four-target MSE | against f0-rest",
+     "fold": "B_prime",
+     "field": "t4_pooled_mse",
+     "start": "f0-rest",
+     "baseline_row": "gru/hpobest/oracle",
+     "baseline_per_seed": [
+      1.4942312477805475,
+      1.565908848365814,
+      0.7296147845895884
+     ],
+     "sfan_new_per_seed": [
+      0.799748056574441,
+      0.8159246866668557,
+      0.8315267902208642
+     ],
+     "new": {
+      "baseline_mean": 1.2632516269119833,
+      "baseline_sd": 0.3784711606972431,
+      "sfan_mean": 0.8157331778207203,
+      "sfan_sd": 0.012974320400215898,
+      "diff": 0.44751844909126304,
+      "threshold": 0.3784711606972431,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "submitted": {
+      "baseline_mean": 1.2632516269119833,
+      "baseline_sd": 0.3784711606972431,
+      "sfan_mean": 0.8181738516151856,
+      "sfan_sd": 0.01913347237671313,
+      "diff": 0.4450777752967977,
+      "threshold": 0.3784711606972431,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "class_new": "better",
+     "class_submitted": "better",
+     "changed": false,
+     "mark": "",
+     "source_new": {
+      "baseline": "reports/step17_baselines.json: classes.gru.folds.B_prime.gru/hpobest/oracle.per_seed.test[*].t4_pooled_mse",
+      "sfan": "reports/step25_headline_bprime.json: per_seed.<seed>.t4_mse_2hz"
+     },
+     "source_submitted": "reports/step17_baselines.json: gru/hpobest/oracle per_seed.test[*].t4_pooled_mse and sfan.folds.B_prime.per_seed[sfan.labels[f0-rest]].test[*].t4_pooled_mse (pilot.compare)",
+     "label_submitted": "SFAN v3d, f0-rest (declared comparable, \u00a736.15)"
+    },
+    {
+     "cell": "B' | four-target worst case | against f0-rest",
+     "fold": "B_prime",
+     "field": "t4_linf_max",
+     "start": "f0-rest",
+     "baseline_row": "gru/hpobest/oracle",
+     "baseline_per_seed": [
+      6.062516208052507,
+      6.45702209073778,
+      5.011956950338984
+     ],
+     "sfan_new_per_seed": [
+      4.689262390136719,
+      4.9904022216796875,
+      5.371490478515625
+     ],
+     "new": {
+      "baseline_mean": 5.843831749709757,
+      "baseline_sd": 0.6098745686556892,
+      "sfan_mean": 5.017051696777344,
+      "sfan_sd": 0.27915519821480383,
+      "diff": 0.8267800529324134,
+      "threshold": 0.6098745686556892,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "submitted": {
+      "baseline_mean": 5.843831749709757,
+      "baseline_sd": 0.6098745686556892,
+      "sfan_mean": 4.899691263834636,
+      "sfan_sd": 0.29904004146122143,
+      "diff": 0.9441404858751214,
+      "threshold": 0.6098745686556892,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "class_new": "better",
+     "class_submitted": "better",
+     "changed": false,
+     "mark": "",
+     "source_new": {
+      "baseline": "reports/step17_baselines.json: classes.gru.folds.B_prime.gru/hpobest/oracle.per_seed.test[*].t4_linf_max",
+      "sfan": "reports/step25_headline_bprime.json: per_seed.<seed>.t4_linf_2hz"
+     },
+     "source_submitted": "reports/step17_baselines.json: gru/hpobest/oracle per_seed.test[*].t4_linf_max and sfan.folds.B_prime.per_seed[sfan.labels[f0-rest]].test[*].t4_linf_max (pilot.compare)",
+     "label_submitted": "SFAN v3d, f0-rest (declared comparable, \u00a736.15)"
+    },
+    {
+     "cell": "B' | robust rotor worst case after burn-in | against f0-rest",
+     "fold": "B_prime",
+     "field": "rbi_max",
+     "start": "f0-rest",
+     "baseline_row": "gru/hpobest/oracle",
+     "baseline_per_seed": [
+      4.092094548456828,
+      3.61566171404165,
+      2.938300130778572
+     ],
+     "sfan_new_per_seed": [
+      3.0957717895507812,
+      3.1071929931640625,
+      2.8928756713867188
+     ],
+     "new": {
+      "baseline_mean": 3.548685464425683,
+      "baseline_sd": 0.47340944440363786,
+      "sfan_mean": 3.031946818033854,
+      "sfan_sd": 0.09844862905869839,
+      "diff": 0.5167386463918291,
+      "threshold": 0.47340944440363786,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "submitted": {
+      "baseline_mean": 3.548685464425683,
+      "baseline_sd": 0.47340944440363786,
+      "sfan_mean": 3.0206069946289062,
+      "sfan_sd": 0.13117777389562615,
+      "diff": 0.5280784697967769,
+      "threshold": 0.47340944440363786,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "class_new": "better",
+     "class_submitted": "better",
+     "changed": false,
+     "mark": "",
+     "source_new": {
+      "baseline": "reports/step25_tallies_gather_pc.json: entries gru B_prime s0-s2, test.rbi_max",
+      "sfan": "reports/step25_headline_bprime.json: folders.<seed>.headline.test.rbi_max"
+     },
+     "source_submitted": "reports/step17_baselines.json: gru/hpobest/oracle test.rbi_max.{mean,sd} and sfan.folds.B_prime.rows[sfan.labels[f0-rest]].test.rbi_max.{mean,sd} (compare_summary)",
+     "label_submitted": "SFAN v3d, f0-rest (declared comparable, \u00a736.15)"
+    }
+   ],
+   "counts": {
+    "sentence": "SFAN v3d was better in 10 of the 15 cells, tied in 5 and worse in none",
+    "line_at_writing": 600,
+    "printed": {
+     "better": 10,
+     "tie": 5,
+     "worse": 0
+    },
+    "submitted_form": {
+     "better": 10,
+     "tie": 5,
+     "worse": 0
+    },
+    "new": {
+     "better": 10,
+     "tie": 4,
+     "worse": 1
+    },
+    "same": false,
+    "per_fold": {
+     "C": {
+      "new": {
+       "better": 5,
+       "tie": 0,
+       "worse": 0
+      },
+      "submitted": {
+       "better": 5,
+       "tie": 0,
+       "worse": 0
+      }
+     },
+     "A_prime": {
+      "new": {
+       "better": 1,
+       "tie": 4,
+       "worse": 0
+      },
+      "submitted": {
+       "better": 1,
+       "tie": 4,
+       "worse": 0
+      }
+     },
+     "B_prime": {
+      "new": {
+       "better": 4,
+       "tie": 0,
+       "worse": 1
+      },
+      "submitted": {
+       "better": 4,
+       "tie": 1,
+       "worse": 0
+      }
+     }
+    }
+   }
+  },
+  "lsq": {
+   "cells": [
+    {
+     "cell": "C | rotor MSE | against lsq",
+     "fold": "C",
+     "field": "pooled_mse",
+     "start": "lsq",
+     "baseline_row": "gru/hpobest/oracle",
+     "baseline_per_seed": [
+      1.8299479081562984,
+      0.9679394307294898,
+      1.6933395091410073
+     ],
+     "sfan_new_per_seed": [
+      0.8722842499308788,
+      0.8246907312572622,
+      0.7380121839614773
+     ],
+     "new": {
+      "baseline_mean": 1.4970756160089318,
+      "baseline_sd": 0.37828938710942817,
+      "sfan_mean": 0.811662388383206,
+      "sfan_sd": 0.05558507121794369,
+      "diff": 0.6854132276257258,
+      "threshold": 0.37828938710942817,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "submitted": {
+      "baseline_mean": 1.4970756160089318,
+      "baseline_sd": 0.37828938710942817,
+      "sfan_mean": 0.8027576450317536,
+      "sfan_sd": 0.04631310751093554,
+      "diff": 0.6943179709771782,
+      "threshold": 0.37828938710942817,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "class_new": "better",
+     "class_submitted": "better",
+     "changed": false,
+     "mark": "",
+     "source_new": {
+      "baseline": "reports/step17_baselines.json: classes.gru.folds.C.gru/hpobest/oracle.per_seed.test[*].pooled_mse",
+      "sfan": "reports/step25_tallies_gather_pc.json: entries lsq C s0-s2, test.pooled_mse"
+     },
+     "source_submitted": "reports/step17_baselines.json: gru/hpobest/oracle per_seed.test[*].pooled_mse and sfan.folds.C.per_seed[sfan.labels[lsq]].test[*].pooled_mse (pilot.compare)",
+     "label_submitted": "SFAN v3d, lsq (previous declared rule)"
+    },
+    {
+     "cell": "C | rotor worst case | against lsq",
+     "fold": "C",
+     "field": "linf_max",
+     "start": "lsq",
+     "baseline_row": "gru/hpobest/oracle",
+     "baseline_per_seed": [
+      9.128876703187998,
+      12.811278862613001,
+      6.447889717233302
+     ],
+     "sfan_new_per_seed": [
+      8.231250762939453,
+      5.236724853515625,
+      7.595249176025391
+     ],
+     "new": {
+      "baseline_mean": 9.462681761011433,
+      "baseline_sd": 2.608543618746602,
+      "sfan_mean": 7.021074930826823,
+      "sfan_sd": 1.288164948920145,
+      "diff": 2.44160683018461,
+      "threshold": 2.608543618746602,
+      "class_baseline_side": "indistinguishable",
+      "class": "tie"
+     },
+     "submitted": {
+      "baseline_mean": 9.462681761011433,
+      "baseline_sd": 2.608543618746602,
+      "sfan_mean": 7.114552815755208,
+      "sfan_sd": 0.9853988573371871,
+      "diff": 2.3481289452562253,
+      "threshold": 2.608543618746602,
+      "class_baseline_side": "indistinguishable",
+      "class": "tie"
+     },
+     "class_new": "tie",
+     "class_submitted": "tie",
+     "changed": false,
+     "mark": "",
+     "source_new": {
+      "baseline": "reports/step17_baselines.json: classes.gru.folds.C.gru/hpobest/oracle.per_seed.test[*].linf_max",
+      "sfan": "reports/step25_tallies_gather_pc.json: entries lsq C s0-s2, test.linf_max"
+     },
+     "source_submitted": "reports/step17_baselines.json: gru/hpobest/oracle per_seed.test[*].linf_max and sfan.folds.C.per_seed[sfan.labels[lsq]].test[*].linf_max (pilot.compare)",
+     "label_submitted": "SFAN v3d, lsq (previous declared rule)"
+    },
+    {
+     "cell": "C | four-target MSE | against lsq",
+     "fold": "C",
+     "field": "t4_pooled_mse",
+     "start": "lsq",
+     "baseline_row": "gru/hpobest/oracle",
+     "baseline_per_seed": [
+      0.9880619632296864,
+      0.7452190753648398,
+      0.9997586398683144
+     ],
+     "sfan_new_per_seed": [
+      0.6300060683459762,
+      0.7573636437712792,
+      0.6738331522562163
+     ],
+     "new": {
+      "baseline_mean": 0.9110132261542802,
+      "baseline_sd": 0.11733137798017754,
+      "sfan_mean": 0.6870676214578239,
+      "sfan_sd": 0.0528289780697372,
+      "diff": 0.2239456046964563,
+      "threshold": 0.11733137798017754,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "submitted": {
+      "baseline_mean": 0.9110132261542802,
+      "baseline_sd": 0.11733137798017754,
+      "sfan_mean": 0.6859926904404702,
+      "sfan_sd": 0.05587338531365314,
+      "diff": 0.22502053571380998,
+      "threshold": 0.11733137798017754,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "class_new": "better",
+     "class_submitted": "better",
+     "changed": false,
+     "mark": "",
+     "source_new": {
+      "baseline": "reports/step17_baselines.json: classes.gru.folds.C.gru/hpobest/oracle.per_seed.test[*].t4_pooled_mse",
+      "sfan": "reports/step25_tallies_gather_pc.json: entries lsq C s0-s2, test.t4_pooled_mse"
+     },
+     "source_submitted": "reports/step17_baselines.json: gru/hpobest/oracle per_seed.test[*].t4_pooled_mse and sfan.folds.C.per_seed[sfan.labels[lsq]].test[*].t4_pooled_mse (pilot.compare)",
+     "label_submitted": "SFAN v3d, lsq (previous declared rule)"
+    },
+    {
+     "cell": "C | four-target worst case | against lsq",
+     "fold": "C",
+     "field": "t4_linf_max",
+     "start": "lsq",
+     "baseline_row": "gru/hpobest/oracle",
+     "baseline_per_seed": [
+      9.671094135383996,
+      12.811278862613001,
+      8.550569027909017
+     ],
+     "sfan_new_per_seed": [
+      8.231250762939453,
+      6.583106994628906,
+      7.595249176025391
+     ],
+     "new": {
+      "baseline_mean": 10.344314008635338,
+      "baseline_sd": 1.8033914018114554,
+      "sfan_mean": 7.469868977864583,
+      "sfan_sd": 0.6786676240121055,
+      "diff": 2.8744450307707554,
+      "threshold": 1.8033914018114554,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "submitted": {
+      "baseline_mean": 10.344314008635338,
+      "baseline_sd": 1.8033914018114554,
+      "sfan_mean": 7.142007191975911,
+      "sfan_sd": 0.9478734435617168,
+      "diff": 3.2023068166594273,
+      "threshold": 1.8033914018114554,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "class_new": "better",
+     "class_submitted": "better",
+     "changed": false,
+     "mark": "",
+     "source_new": {
+      "baseline": "reports/step17_baselines.json: classes.gru.folds.C.gru/hpobest/oracle.per_seed.test[*].t4_linf_max",
+      "sfan": "reports/step25_tallies_gather_pc.json: entries lsq C s0-s2, test.t4_linf_max"
+     },
+     "source_submitted": "reports/step17_baselines.json: gru/hpobest/oracle per_seed.test[*].t4_linf_max and sfan.folds.C.per_seed[sfan.labels[lsq]].test[*].t4_linf_max (pilot.compare)",
+     "label_submitted": "SFAN v3d, lsq (previous declared rule)"
+    },
+    {
+     "cell": "C | robust rotor worst case after burn-in | against lsq",
+     "fold": "C",
+     "field": "rbi_max",
+     "start": "lsq",
+     "baseline_row": "gru/hpobest/oracle",
+     "baseline_per_seed": [
+      3.5764292987634576,
+      3.146005272333838,
+      4.110486153385992
+     ],
+     "sfan_new_per_seed": [
+      2.7445297241210938,
+      2.7913665771484375,
+      2.9347076416015625
+     ],
+     "new": {
+      "baseline_mean": 3.6109735748277623,
+      "baseline_sd": 0.3945046030448736,
+      "sfan_mean": 2.8235346476236978,
+      "sfan_sd": 0.08090322878961831,
+      "diff": 0.7874389272040645,
+      "threshold": 0.3945046030448736,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "submitted": {
+      "baseline_mean": 3.6109735748277623,
+      "baseline_sd": 0.3945046030448736,
+      "sfan_mean": 2.734074910481771,
+      "sfan_sd": 0.057084148327311277,
+      "diff": 0.8768986643459913,
+      "threshold": 0.3945046030448736,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "class_new": "better",
+     "class_submitted": "better",
+     "changed": false,
+     "mark": "",
+     "source_new": {
+      "baseline": "reports/step25_tallies_gather_pc.json: entries gru C s0-s2, test.rbi_max",
+      "sfan": "reports/step25_tallies_gather_pc.json: entries lsq C s0-s2, test.rbi_max"
+     },
+     "source_submitted": "reports/step17_baselines.json: gru/hpobest/oracle test.rbi_max.{mean,sd} and sfan.folds.C.rows[sfan.labels[lsq]].test.rbi_max.{mean,sd} (compare_summary)",
+     "label_submitted": "SFAN v3d, lsq (previous declared rule)"
+    },
+    {
+     "cell": "A' | rotor MSE | against lsq",
+     "fold": "A_prime",
+     "field": "pooled_mse",
+     "start": "lsq",
+     "baseline_row": "gru/hpobest/oracle",
+     "baseline_per_seed": [
+      3.1888230467445364,
+      0.9410831028730632,
+      0.5555298841148335
+     ],
+     "sfan_new_per_seed": [
+      1.0215899300685287,
+      0.9686460975000737,
+      1.104031016800218
+     ],
+     "new": {
+      "baseline_mean": 1.5618120112441443,
+      "baseline_sd": 1.1611880420080551,
+      "sfan_mean": 1.03142234812294,
+      "sfan_sd": 0.05570623200967847,
+      "diff": 0.5303896631212042,
+      "threshold": 1.1611880420080551,
+      "class_baseline_side": "indistinguishable",
+      "class": "tie"
+     },
+     "submitted": {
+      "baseline_mean": 1.5618120112441443,
+      "baseline_sd": 1.1611880420080551,
+      "sfan_mean": 0.9873627391804307,
+      "sfan_sd": 0.06615256427216523,
+      "diff": 0.5744492720637135,
+      "threshold": 1.1611880420080551,
+      "class_baseline_side": "indistinguishable",
+      "class": "tie"
+     },
+     "class_new": "tie",
+     "class_submitted": "tie",
+     "changed": false,
+     "mark": "",
+     "source_new": {
+      "baseline": "reports/step17_baselines.json: classes.gru.folds.A_prime.gru/hpobest/oracle.per_seed.test[*].pooled_mse",
+      "sfan": "reports/step25_tallies_gather_pc.json: entries lsq A_prime s0-s2, test.pooled_mse"
+     },
+     "source_submitted": "reports/step17_baselines.json: gru/hpobest/oracle per_seed.test[*].pooled_mse and sfan.folds.A_prime.per_seed[sfan.labels[lsq]].test[*].pooled_mse (pilot.compare)",
+     "label_submitted": "SFAN v3d, lsq (previous declared rule)"
+    },
+    {
+     "cell": "A' | rotor worst case | against lsq",
+     "fold": "A_prime",
+     "field": "linf_max",
+     "start": "lsq",
+     "baseline_row": "gru/hpobest/oracle",
+     "baseline_per_seed": [
+      4.814621448780841,
+      6.152130397014716,
+      5.423936153981174
+     ],
+     "sfan_new_per_seed": [
+      5.3210296630859375,
+      5.5035247802734375,
+      5.6947479248046875
+     ],
+     "new": {
+      "baseline_mean": 5.463562666592243,
+      "baseline_sd": 0.546754205609619,
+      "sfan_mean": 5.5064341227213545,
+      "sfan_sd": 0.15258371033770385,
+      "diff": -0.04287145612911125,
+      "threshold": 0.546754205609619,
+      "class_baseline_side": "indistinguishable",
+      "class": "tie"
+     },
+     "submitted": {
+      "baseline_mean": 5.463562666592243,
+      "baseline_sd": 0.546754205609619,
+      "sfan_mean": 5.6519114176432295,
+      "sfan_sd": 0.1900051194500001,
+      "diff": -0.18834875105098625,
+      "threshold": 0.546754205609619,
+      "class_baseline_side": "indistinguishable",
+      "class": "tie"
+     },
+     "class_new": "tie",
+     "class_submitted": "tie",
+     "changed": false,
+     "mark": "",
+     "source_new": {
+      "baseline": "reports/step17_baselines.json: classes.gru.folds.A_prime.gru/hpobest/oracle.per_seed.test[*].linf_max",
+      "sfan": "reports/step25_tallies_gather_pc.json: entries lsq A_prime s0-s2, test.linf_max"
+     },
+     "source_submitted": "reports/step17_baselines.json: gru/hpobest/oracle per_seed.test[*].linf_max and sfan.folds.A_prime.per_seed[sfan.labels[lsq]].test[*].linf_max (pilot.compare)",
+     "label_submitted": "SFAN v3d, lsq (previous declared rule)"
+    },
+    {
+     "cell": "A' | four-target MSE | against lsq",
+     "fold": "A_prime",
+     "field": "t4_pooled_mse",
+     "start": "lsq",
+     "baseline_row": "gru/hpobest/oracle",
+     "baseline_per_seed": [
+      1.4154532366126935,
+      0.8332340529556931,
+      0.6411955721808541
+     ],
+     "sfan_new_per_seed": [
+      0.9058976476769425,
+      0.9800607340221948,
+      0.9832324353867472
+     ],
+     "new": {
+      "baseline_mean": 0.9632942872497469,
+      "baseline_sd": 0.32919647744301056,
+      "sfan_mean": 0.9563969390286281,
+      "sfan_sd": 0.03573186013119855,
+      "diff": 0.00689734822111876,
+      "threshold": 0.32919647744301056,
+      "class_baseline_side": "indistinguishable",
+      "class": "tie"
+     },
+     "submitted": {
+      "baseline_mean": 0.9632942872497469,
+      "baseline_sd": 0.32919647744301056,
+      "sfan_mean": 0.9503115162032757,
+      "sfan_sd": 0.039990180789648236,
+      "diff": 0.012982771046471164,
+      "threshold": 0.32919647744301056,
+      "class_baseline_side": "indistinguishable",
+      "class": "tie"
+     },
+     "class_new": "tie",
+     "class_submitted": "tie",
+     "changed": false,
+     "mark": "",
+     "source_new": {
+      "baseline": "reports/step17_baselines.json: classes.gru.folds.A_prime.gru/hpobest/oracle.per_seed.test[*].t4_pooled_mse",
+      "sfan": "reports/step25_tallies_gather_pc.json: entries lsq A_prime s0-s2, test.t4_pooled_mse"
+     },
+     "source_submitted": "reports/step17_baselines.json: gru/hpobest/oracle per_seed.test[*].t4_pooled_mse and sfan.folds.A_prime.per_seed[sfan.labels[lsq]].test[*].t4_pooled_mse (pilot.compare)",
+     "label_submitted": "SFAN v3d, lsq (previous declared rule)"
+    },
+    {
+     "cell": "A' | four-target worst case | against lsq",
+     "fold": "A_prime",
+     "field": "t4_linf_max",
+     "start": "lsq",
+     "baseline_row": "gru/hpobest/oracle",
+     "baseline_per_seed": [
+      5.707627850565487,
+      6.152130397014716,
+      6.875142424526786
+     ],
+     "sfan_new_per_seed": [
+      5.3210296630859375,
+      5.5035247802734375,
+      5.849552154541016
+     ],
+     "new": {
+      "baseline_mean": 6.2449668907023295,
+      "baseline_sd": 0.4811351376506507,
+      "sfan_mean": 5.558035532633464,
+      "sfan_sd": 0.21918420348436432,
+      "diff": 0.6869313580688656,
+      "threshold": 0.4811351376506507,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "submitted": {
+      "baseline_mean": 6.2449668907023295,
+      "baseline_sd": 0.4811351376506507,
+      "sfan_mean": 5.6519114176432295,
+      "sfan_sd": 0.1900051194500001,
+      "diff": 0.5930554730591,
+      "threshold": 0.4811351376506507,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "class_new": "better",
+     "class_submitted": "better",
+     "changed": false,
+     "mark": "",
+     "source_new": {
+      "baseline": "reports/step17_baselines.json: classes.gru.folds.A_prime.gru/hpobest/oracle.per_seed.test[*].t4_linf_max",
+      "sfan": "reports/step25_tallies_gather_pc.json: entries lsq A_prime s0-s2, test.t4_linf_max"
+     },
+     "source_submitted": "reports/step17_baselines.json: gru/hpobest/oracle per_seed.test[*].t4_linf_max and sfan.folds.A_prime.per_seed[sfan.labels[lsq]].test[*].t4_linf_max (pilot.compare)",
+     "label_submitted": "SFAN v3d, lsq (previous declared rule)"
+    },
+    {
+     "cell": "A' | robust rotor worst case after burn-in | against lsq",
+     "fold": "A_prime",
+     "field": "rbi_max",
+     "start": "lsq",
+     "baseline_row": "gru/hpobest/oracle",
+     "baseline_per_seed": [
+      4.324002203493478,
+      6.143562586956122,
+      5.41536834392258
+     ],
+     "sfan_new_per_seed": [
+      5.312461853027344,
+      5.494956970214844,
+      5.686180114746094
+     ],
+     "new": {
+      "baseline_mean": 5.294311044790727,
+      "baseline_sd": 0.747748241732695,
+      "sfan_mean": 5.497866312662761,
+      "sfan_sd": 0.15258371033770385,
+      "diff": -0.2035552678720336,
+      "threshold": 0.747748241732695,
+      "class_baseline_side": "indistinguishable",
+      "class": "tie"
+     },
+     "submitted": {
+      "baseline_mean": 5.294311044790727,
+      "baseline_sd": 0.7477482417326949,
+      "sfan_mean": 5.643343607584636,
+      "sfan_sd": 0.1900051194500001,
+      "diff": -0.3490325627939086,
+      "threshold": 0.7477482417326949,
+      "class_baseline_side": "indistinguishable",
+      "class": "tie"
+     },
+     "class_new": "tie",
+     "class_submitted": "tie",
+     "changed": false,
+     "mark": "",
+     "source_new": {
+      "baseline": "reports/step25_tallies_gather_pc.json: entries gru A_prime s0-s2, test.rbi_max",
+      "sfan": "reports/step25_tallies_gather_pc.json: entries lsq A_prime s0-s2, test.rbi_max"
+     },
+     "source_submitted": "reports/step17_baselines.json: gru/hpobest/oracle test.rbi_max.{mean,sd} and sfan.folds.A_prime.rows[sfan.labels[lsq]].test.rbi_max.{mean,sd} (compare_summary)",
+     "label_submitted": "SFAN v3d, lsq (previous declared rule)"
+    },
+    {
+     "cell": "B' | rotor MSE | against lsq",
+     "fold": "B_prime",
+     "field": "pooled_mse",
+     "start": "lsq",
+     "baseline_row": "gru/hpobest/oracle",
+     "baseline_per_seed": [
+      1.7258862930372245,
+      1.5781159913348641,
+      0.7040705302356743
+     ],
+     "sfan_new_per_seed": [
+      0.7190627110707497,
+      0.7747789600008533,
+      0.8864324681042431
+     ],
+     "new": {
+      "baseline_mean": 1.336024271535921,
+      "baseline_sd": 0.4509125294879529,
+      "sfan_mean": 0.7934247130586153,
+      "sfan_sd": 0.06958882560047956,
+      "diff": 0.5425995584773057,
+      "threshold": 0.4509125294879529,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "submitted": {
+      "baseline_mean": 1.336024271535921,
+      "baseline_sd": 0.4509125294879529,
+      "sfan_mean": 0.7744510621594504,
+      "sfan_sd": 0.06327266596510904,
+      "diff": 0.5615732093764706,
+      "threshold": 0.4509125294879529,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "class_new": "better",
+     "class_submitted": "better",
+     "changed": false,
+     "mark": "",
+     "source_new": {
+      "baseline": "reports/step17_baselines.json: classes.gru.folds.B_prime.gru/hpobest/oracle.per_seed.test[*].pooled_mse",
+      "sfan": "reports/step25_tallies_gather_pc.json: entries lsq B_prime s0-s2, test.pooled_mse"
+     },
+     "source_submitted": "reports/step17_baselines.json: gru/hpobest/oracle per_seed.test[*].pooled_mse and sfan.folds.B_prime.per_seed[sfan.labels[lsq]].test[*].pooled_mse (pilot.compare)",
+     "label_submitted": "SFAN v3d, lsq (previous declared rule)"
+    },
+    {
+     "cell": "B' | rotor worst case | against lsq",
+     "fold": "B_prime",
+     "field": "linf_max",
+     "start": "lsq",
+     "baseline_row": "gru/hpobest/oracle",
+     "baseline_per_seed": [
+      4.465460114019066,
+      3.759552094901025,
+      3.379933988975111
+     ],
+     "sfan_new_per_seed": [
+      4.760337829589844,
+      5.052959442138672,
+      5.0695343017578125
+     ],
+     "new": {
+      "baseline_mean": 3.868315399298401,
+      "baseline_sd": 0.44978797547719707,
+      "sfan_mean": 4.960943857828776,
+      "sfan_sd": 0.1420111859847621,
+      "diff": -1.0926284585303754,
+      "threshold": 0.44978797547719707,
+      "class_baseline_side": "better",
+      "class": "worse"
+     },
+     "submitted": {
+      "baseline_mean": 3.868315399298401,
+      "baseline_sd": 0.44978797547719707,
+      "sfan_mean": 4.955626169840495,
+      "sfan_sd": 0.2182876744812782,
+      "diff": -1.0873107705420941,
+      "threshold": 0.44978797547719707,
+      "class_baseline_side": "better",
+      "class": "worse"
+     },
+     "class_new": "worse",
+     "class_submitted": "worse",
+     "changed": false,
+     "mark": "",
+     "source_new": {
+      "baseline": "reports/step17_baselines.json: classes.gru.folds.B_prime.gru/hpobest/oracle.per_seed.test[*].linf_max",
+      "sfan": "reports/step25_tallies_gather_pc.json: entries lsq B_prime s0-s2, test.linf_max"
+     },
+     "source_submitted": "reports/step17_baselines.json: gru/hpobest/oracle per_seed.test[*].linf_max and sfan.folds.B_prime.per_seed[sfan.labels[lsq]].test[*].linf_max (pilot.compare)",
+     "label_submitted": "SFAN v3d, lsq (previous declared rule)"
+    },
+    {
+     "cell": "B' | four-target MSE | against lsq",
+     "fold": "B_prime",
+     "field": "t4_pooled_mse",
+     "start": "lsq",
+     "baseline_row": "gru/hpobest/oracle",
+     "baseline_per_seed": [
+      1.4942312477805475,
+      1.565908848365814,
+      0.7296147845895884
+     ],
+     "sfan_new_per_seed": [
+      0.7758256320694207,
+      0.7885371241271082,
+      0.7884952259518545
+     ],
+     "new": {
+      "baseline_mean": 1.2632516269119833,
+      "baseline_sd": 0.3784711606972431,
+      "sfan_mean": 0.7842859940494611,
+      "sfan_sd": 0.005982403780491463,
+      "diff": 0.47896563286252225,
+      "threshold": 0.3784711606972431,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "submitted": {
+      "baseline_mean": 1.2632516269119833,
+      "baseline_sd": 0.3784711606972431,
+      "sfan_mean": 0.7813078178316322,
+      "sfan_sd": 0.013261320400368204,
+      "diff": 0.48194380908035117,
+      "threshold": 0.3784711606972431,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "class_new": "better",
+     "class_submitted": "better",
+     "changed": false,
+     "mark": "",
+     "source_new": {
+      "baseline": "reports/step17_baselines.json: classes.gru.folds.B_prime.gru/hpobest/oracle.per_seed.test[*].t4_pooled_mse",
+      "sfan": "reports/step25_tallies_gather_pc.json: entries lsq B_prime s0-s2, test.t4_pooled_mse"
+     },
+     "source_submitted": "reports/step17_baselines.json: gru/hpobest/oracle per_seed.test[*].t4_pooled_mse and sfan.folds.B_prime.per_seed[sfan.labels[lsq]].test[*].t4_pooled_mse (pilot.compare)",
+     "label_submitted": "SFAN v3d, lsq (previous declared rule)"
+    },
+    {
+     "cell": "B' | four-target worst case | against lsq",
+     "fold": "B_prime",
+     "field": "t4_linf_max",
+     "start": "lsq",
+     "baseline_row": "gru/hpobest/oracle",
+     "baseline_per_seed": [
+      6.062516208052507,
+      6.45702209073778,
+      5.011956950338984
+     ],
+     "sfan_new_per_seed": [
+      4.760337829589844,
+      5.052959442138672,
+      5.370063781738281
+     ],
+     "new": {
+      "baseline_mean": 5.843831749709757,
+      "baseline_sd": 0.6098745686556892,
+      "sfan_mean": 5.061120351155599,
+      "sfan_sd": 0.2489864581428966,
+      "diff": 0.7827113985541585,
+      "threshold": 0.6098745686556892,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "submitted": {
+      "baseline_mean": 5.843831749709757,
+      "baseline_sd": 0.6098745686556892,
+      "sfan_mean": 4.996927897135417,
+      "sfan_sd": 0.26625773101971506,
+      "diff": 0.8469038525743402,
+      "threshold": 0.6098745686556892,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "class_new": "better",
+     "class_submitted": "better",
+     "changed": false,
+     "mark": "",
+     "source_new": {
+      "baseline": "reports/step17_baselines.json: classes.gru.folds.B_prime.gru/hpobest/oracle.per_seed.test[*].t4_linf_max",
+      "sfan": "reports/step25_tallies_gather_pc.json: entries lsq B_prime s0-s2, test.t4_linf_max"
+     },
+     "source_submitted": "reports/step17_baselines.json: gru/hpobest/oracle per_seed.test[*].t4_linf_max and sfan.folds.B_prime.per_seed[sfan.labels[lsq]].test[*].t4_linf_max (pilot.compare)",
+     "label_submitted": "SFAN v3d, lsq (previous declared rule)"
+    },
+    {
+     "cell": "B' | robust rotor worst case after burn-in | against lsq",
+     "fold": "B_prime",
+     "field": "rbi_max",
+     "start": "lsq",
+     "baseline_row": "gru/hpobest/oracle",
+     "baseline_per_seed": [
+      4.092094548456828,
+      3.61566171404165,
+      2.938300130778572
+     ],
+     "sfan_new_per_seed": [
+      2.9933090209960938,
+      3.1260147094726562,
+      2.7688140869140625
+     ],
+     "new": {
+      "baseline_mean": 3.548685464425683,
+      "baseline_sd": 0.47340944440363786,
+      "sfan_mean": 2.962712605794271,
+      "sfan_sd": 0.14742269535016986,
+      "diff": 0.5859728586314121,
+      "threshold": 0.47340944440363786,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "submitted": {
+      "baseline_mean": 3.548685464425683,
+      "baseline_sd": 0.47340944440363786,
+      "sfan_mean": 2.966252644856771,
+      "sfan_sd": 0.15403527206869422,
+      "diff": 0.5824328195689121,
+      "threshold": 0.47340944440363786,
+      "class_baseline_side": "worse",
+      "class": "better"
+     },
+     "class_new": "better",
+     "class_submitted": "better",
+     "changed": false,
+     "mark": "",
+     "source_new": {
+      "baseline": "reports/step25_tallies_gather_pc.json: entries gru B_prime s0-s2, test.rbi_max",
+      "sfan": "reports/step25_tallies_gather_pc.json: entries lsq B_prime s0-s2, test.rbi_max"
+     },
+     "source_submitted": "reports/step17_baselines.json: gru/hpobest/oracle test.rbi_max.{mean,sd} and sfan.folds.B_prime.rows[sfan.labels[lsq]].test.rbi_max.{mean,sd} (compare_summary)",
+     "label_submitted": "SFAN v3d, lsq (previous declared rule)"
+    }
+   ],
+   "counts": {
+    "sentence": "Against the lsq start the tally was 9 better, 5 tied and 1 worse",
+    "line_at_writing": 600,
+    "printed": {
+     "better": 9,
+     "tie": 5,
+     "worse": 1
+    },
+    "submitted_form": {
+     "better": 9,
+     "tie": 5,
+     "worse": 1
+    },
+    "new": {
+     "better": 9,
+     "tie": 5,
+     "worse": 1
+    },
+    "same": true,
+    "per_fold": {
+     "C": {
+      "new": {
+       "better": 4,
+       "tie": 1,
+       "worse": 0
+      },
+      "submitted": {
+       "better": 4,
+       "tie": 1,
+       "worse": 0
+      }
+     },
+     "A_prime": {
+      "new": {
+       "better": 1,
+       "tie": 4,
+       "worse": 0
+      },
+      "submitted": {
+       "better": 1,
+       "tie": 4,
+       "worse": 0
+      }
+     },
+     "B_prime": {
+      "new": {
+       "better": 4,
+       "tie": 0,
+       "worse": 1
+      },
+      "submitted": {
+       "better": 4,
+       "tie": 0,
+       "worse": 1
+      }
+     }
+    }
+   }
+  }
+ },
+ "quotes_line_600": [
+  {
+   "quote": "(4.28 against 3.87~K)",
+   "line_at_writing": 600,
+   "numbers": [
+    {
+     "printed": "4.28",
+     "cell": "B' | rotor worst case | SFAN v3d f0-rest | mean over seeds",
+     "who": "sfan",
+     "start": "f0-rest",
+     "submitted_form": 4.277258555094401,
+     "new": 4.395023345947266,
+     "new_printed": "4.40",
+     "same": false,
+     "source_new": "reports/step25_headline_bprime.json: per_seed.<seed>.pm_linf_2hz"
+    },
+    {
+     "printed": "3.87",
+     "cell": "B' | rotor worst case | tuned GRU (gru/hpobest/oracle) | mean over seeds",
+     "who": "gru",
+     "start": null,
+     "submitted_form": 3.868315399298401,
+     "new": 3.868315399298401,
+     "new_printed": "3.87",
+     "same": true,
+     "source_new": "reports/step17_baselines.json: classes.gru.folds.B_prime.gru/hpobest/oracle.per_seed.test[*].linf_max"
+    }
+   ]
+  },
+  {
+   "quote": "(5.67 against 6.24~K)",
+   "line_at_writing": 600,
+   "numbers": [
+    {
+     "printed": "5.67",
+     "cell": "A' | four-target worst case | SFAN v3d f0-rest | mean over seeds",
+     "who": "sfan",
+     "start": "f0-rest",
+     "submitted_form": 5.668642679850261,
+     "new": 5.553109486897786,
+     "new_printed": "5.55",
+     "same": false,
+     "source_new": "reports/step25_tallies_gather_mac.json: entries f0-rest A_prime s0-s2, test.t4_linf_max"
+    },
+    {
+     "printed": "6.24",
+     "cell": "A' | four-target worst case | tuned GRU (gru/hpobest/oracle) | mean over seeds",
+     "who": "gru",
+     "start": null,
+     "submitted_form": 6.2449668907023295,
+     "new": 6.2449668907023295,
+     "new_printed": "6.24",
+     "same": true,
+     "source_new": "reports/step17_baselines.json: classes.gru.folds.A_prime.gru/hpobest/oracle.per_seed.test[*].t4_linf_max"
+    }
+   ]
+  },
+  {
+   "quote": "(rotor MSE 0.56--3.19~\\Ksq{} per seed)",
+   "line_at_writing": 600,
+   "numbers": [
+    {
+     "printed": "0.56",
+     "cell": "A' | rotor MSE | tuned GRU (gru/hpobest/oracle) | min over seeds",
+     "who": "gru",
+     "start": null,
+     "submitted_form": 0.5555298841148335,
+     "new": 0.5555298841148335,
+     "new_printed": "0.56",
+     "same": true,
+     "source_new": "reports/step17_baselines.json: classes.gru.folds.A_prime.gru/hpobest/oracle.per_seed.test[*].pooled_mse"
+    },
+    {
+     "printed": "3.19",
+     "cell": "A' | rotor MSE | tuned GRU (gru/hpobest/oracle) | max over seeds",
+     "who": "gru",
+     "start": null,
+     "submitted_form": 3.1888230467445364,
+     "new": 3.1888230467445364,
+     "new_printed": "3.19",
+     "same": true,
+     "source_new": "reports/step17_baselines.json: classes.gru.folds.A_prime.gru/hpobest/oracle.per_seed.test[*].pooled_mse"
+    }
+   ]
+  },
+  {
+   "quote": "(3.87~K)",
+   "line_at_writing": 600,
+   "numbers": [
+    {
+     "printed": "3.87",
+     "cell": "B' | rotor worst case | tuned GRU (gru/hpobest/oracle) | mean over seeds",
+     "who": "gru",
+     "start": null,
+     "submitted_form": 3.868315399298401,
+     "new": 3.868315399298401,
+     "new_printed": "3.87",
+     "same": true,
+     "source_new": "reports/step17_baselines.json: classes.gru.folds.B_prime.gru/hpobest/oracle.per_seed.test[*].linf_max"
+    }
+   ]
+  },
+  {
+   "quote": "(4.96~K)",
+   "line_at_writing": 600,
+   "numbers": [
+    {
+     "printed": "4.96",
+     "cell": "B' | rotor worst case | SFAN v3d lsq | mean over seeds",
+     "who": "sfan",
+     "start": "lsq",
+     "submitted_form": 4.955626169840495,
+     "new": 4.960943857828776,
+     "new_printed": "4.96",
+     "same": true,
+     "source_new": "reports/step25_tallies_gather_pc.json: entries lsq B_prime s0-s2, test.linf_max"
+    }
+   ]
+  }
+ ],
+ "ratios": [
+  {
+   "id": "lstm_vs_declared_602",
+   "line_at_writing": 602,
+   "fragment": "(2.7--6.2 times)",
+   "printed": "2.7--6.2",
+   "rows": [
+    "lstm/ref/oracle",
+    "lstm/hpobest/oracle"
+   ],
+   "start": "f0-rest",
+   "submitted_form": {
+    "min": {
+     "row": "lstm/ref/oracle",
+     "fold": "A_prime",
+     "numerator": 2.7213632793017006,
+     "denominator": 1.0162736680369582,
+     "ratio": 2.6777858808034516
+    },
+    "max": {
+     "row": "lstm/ref/oracle",
+     "fold": "C",
+     "numerator": 3.0765891383504,
+     "denominator": 0.4977851025875028,
+     "ratio": 6.180556875563756
+    },
+    "text": "2.7--6.2",
+    "denominators": {
+     "C": 0.4977851025875028,
+     "A_prime": 1.0162736680369582,
+     "B_prime": 0.7404336671022452
+    }
+   },
+   "new": {
+    "min": {
+     "row": "lstm/ref/oracle",
+     "fold": "A_prime",
+     "numerator": 2.7213632793017006,
+     "denominator": 1.0684371519766607,
+     "ratio": 2.547050403729453
+    },
+    "max": {
+     "row": "lstm/ref/oracle",
+     "fold": "C",
+     "numerator": 3.0765891383504,
+     "denominator": 0.4939722314681981,
+     "ratio": 6.228263336192149
+    },
+    "text": "2.5--6.2"
+   },
+   "same": false,
+   "denominator_source_new": "reports/step25_headline_tables.json: mean of rules.f0-rest.pm_mse.<fold> values.per_seed",
+   "numerator_source": "reports/step17_baselines.json: mean of classes.<class>.folds.<fold>.<row>.per_seed.test[*].pooled_mse"
+  },
+  {
+   "id": "tcn_oracle_vs_declared_602",
+   "line_at_writing": 602,
+   "fragment": "4--28 times the pooled MSE of the declared start",
+   "printed": "4--28",
+   "rows": [
+    "tcn/oracle/oracle"
+   ],
+   "start": "f0-rest",
+   "submitted_form": {
+    "min": {
+     "row": "tcn/oracle/oracle",
+     "fold": "A_prime",
+     "numerator": 4.327581078218322,
+     "denominator": 1.0162736680369582,
+     "ratio": 4.258283191158057
+    },
+    "max": {
+     "row": "tcn/oracle/oracle",
+     "fold": "C",
+     "numerator": 13.791492959450844,
+     "denominator": 0.4977851025875028,
+     "ratio": 27.705716558736338
+    },
+    "text": "4--28",
+    "denominators": {
+     "C": 0.4977851025875028,
+     "A_prime": 1.0162736680369582,
+     "B_prime": 0.7404336671022452
+    }
+   },
+   "new": {
+    "min": {
+     "row": "tcn/oracle/oracle",
+     "fold": "A_prime",
+     "numerator": 4.327581078218322,
+     "denominator": 1.0684371519766607,
+     "ratio": 4.050384311526501
+    },
+    "max": {
+     "row": "tcn/oracle/oracle",
+     "fold": "C",
+     "numerator": 13.791492959450844,
+     "denominator": 0.4939722314681981,
+     "ratio": 27.919571346064096
+    },
+    "text": "4--28"
+   },
+   "same": true,
+   "denominator_source_new": "reports/step25_headline_tables.json: mean of rules.f0-rest.pm_mse.<fold> values.per_seed",
+   "numerator_source": "reports/step17_baselines.json: mean of classes.<class>.folds.<fold>.<row>.per_seed.test[*].pooled_mse"
+  },
+  {
+   "id": "tcn_cold_vs_cold_602",
+   "line_at_writing": 602,
+   "fragment": "1.9--3.8 times the cold start of SFAN v3d",
+   "printed": "1.9--3.8",
+   "rows": [
+    "tcn/cold/cold"
+   ],
+   "start": "cold",
+   "submitted_form": {
+    "min": {
+     "row": "tcn/cold/cold",
+     "fold": "C",
+     "numerator": 15.025569353012164,
+     "denominator": 7.876287642194865,
+     "ratio": 1.9076968789861295
+    },
+    "max": {
+     "row": "tcn/cold/cold",
+     "fold": "A_prime",
+     "numerator": 5.771117773403273,
+     "denominator": 1.5155390106454798,
+     "ratio": 3.8079638550150614
+    },
+    "text": "1.9--3.8",
+    "denominators": {
+     "C": 7.876287642194865,
+     "A_prime": 1.5155390106454798,
+     "B_prime": 3.124158382227575
+    }
+   },
+   "new": {
+    "min": {
+     "row": "tcn/cold/cold",
+     "fold": "C",
+     "numerator": 15.025569353012164,
+     "denominator": 7.877711836823564,
+     "ratio": 1.9073519905585612
+    },
+    "max": {
+     "row": "tcn/cold/cold",
+     "fold": "A_prime",
+     "numerator": 5.771117773403273,
+     "denominator": 1.5989303887929924,
+     "ratio": 3.609361491815663
+    },
+    "text": "1.9--3.6"
+   },
+   "same": false,
+   "denominator_source_new": "reports/step25_headline_tables.json: mean of rules.cold.pm_mse.<fold> values.per_seed",
+   "numerator_source": "reports/step17_baselines.json: mean of classes.<class>.folds.<fold>.<row>.per_seed.test[*].pooled_mse"
+  },
+  {
+   "id": "gru_tuned_vs_declared_977",
+   "line_at_writing": 977,
+   "fragment": "1.5--3.0 times the pooled MSE of the declared start",
+   "printed": "1.5--3.0",
+   "rows": [
+    "gru/hpobest/oracle"
+   ],
+   "start": "f0-rest",
+   "submitted_form": {
+    "min": {
+     "row": "gru/hpobest/oracle",
+     "fold": "A_prime",
+     "numerator": 1.5618120112441443,
+     "denominator": 1.0162736680369582,
+     "ratio": 1.5368025959591691
+    },
+    "max": {
+     "row": "gru/hpobest/oracle",
+     "fold": "C",
+     "numerator": 1.4970756160089318,
+     "denominator": 0.4977851025875028,
+     "ratio": 3.007473723554773
+    },
+    "text": "1.5--3.0",
+    "denominators": {
+     "C": 0.4977851025875028,
+     "A_prime": 1.0162736680369582,
+     "B_prime": 0.7404336671022452
+    }
+   },
+   "new": {
+    "min": {
+     "row": "gru/hpobest/oracle",
+     "fold": "A_prime",
+     "numerator": 1.5618120112441443,
+     "denominator": 1.0684371519766607,
+     "ratio": 1.4617724667798346
+    },
+    "max": {
+     "row": "gru/hpobest/oracle",
+     "fold": "C",
+     "numerator": 1.4970756160089318,
+     "denominator": 0.4939722314681981,
+     "ratio": 3.03068780113263
+    },
+    "text": "1.5--3.0"
+   },
+   "same": true,
+   "denominator_source_new": "reports/step25_headline_tables.json: mean of rules.f0-rest.pm_mse.<fold> values.per_seed",
+   "numerator_source": "reports/step17_baselines.json: mean of classes.<class>.folds.<fold>.<row>.per_seed.test[*].pooled_mse"
+  },
+  {
+   "id": "lstm_vs_declared_977",
+   "line_at_writing": 977,
+   "fragment": "the LSTM 2.7--6.2 times under both recipes",
+   "printed": "2.7--6.2",
+   "rows": [
+    "lstm/ref/oracle",
+    "lstm/hpobest/oracle"
+   ],
+   "start": "f0-rest",
+   "submitted_form": {
+    "min": {
+     "row": "lstm/ref/oracle",
+     "fold": "A_prime",
+     "numerator": 2.7213632793017006,
+     "denominator": 1.0162736680369582,
+     "ratio": 2.6777858808034516
+    },
+    "max": {
+     "row": "lstm/ref/oracle",
+     "fold": "C",
+     "numerator": 3.0765891383504,
+     "denominator": 0.4977851025875028,
+     "ratio": 6.180556875563756
+    },
+    "text": "2.7--6.2",
+    "denominators": {
+     "C": 0.4977851025875028,
+     "A_prime": 1.0162736680369582,
+     "B_prime": 0.7404336671022452
+    }
+   },
+   "new": {
+    "min": {
+     "row": "lstm/ref/oracle",
+     "fold": "A_prime",
+     "numerator": 2.7213632793017006,
+     "denominator": 1.0684371519766607,
+     "ratio": 2.547050403729453
+    },
+    "max": {
+     "row": "lstm/ref/oracle",
+     "fold": "C",
+     "numerator": 3.0765891383504,
+     "denominator": 0.4939722314681981,
+     "ratio": 6.228263336192149
+    },
+    "text": "2.5--6.2"
+   },
+   "same": false,
+   "denominator_source_new": "reports/step25_headline_tables.json: mean of rules.f0-rest.pm_mse.<fold> values.per_seed",
+   "numerator_source": "reports/step17_baselines.json: mean of classes.<class>.folds.<fold>.<row>.per_seed.test[*].pooled_mse"
+  },
+  {
+   "id": "tcn_oracle_vs_declared_977",
+   "line_at_writing": 977,
+   "fragment": "the raw-input convolutional network 4--28 times",
+   "printed": "4--28",
+   "rows": [
+    "tcn/oracle/oracle"
+   ],
+   "start": "f0-rest",
+   "submitted_form": {
+    "min": {
+     "row": "tcn/oracle/oracle",
+     "fold": "A_prime",
+     "numerator": 4.327581078218322,
+     "denominator": 1.0162736680369582,
+     "ratio": 4.258283191158057
+    },
+    "max": {
+     "row": "tcn/oracle/oracle",
+     "fold": "C",
+     "numerator": 13.791492959450844,
+     "denominator": 0.4977851025875028,
+     "ratio": 27.705716558736338
+    },
+    "text": "4--28",
+    "denominators": {
+     "C": 0.4977851025875028,
+     "A_prime": 1.0162736680369582,
+     "B_prime": 0.7404336671022452
+    }
+   },
+   "new": {
+    "min": {
+     "row": "tcn/oracle/oracle",
+     "fold": "A_prime",
+     "numerator": 4.327581078218322,
+     "denominator": 1.0684371519766607,
+     "ratio": 4.050384311526501
+    },
+    "max": {
+     "row": "tcn/oracle/oracle",
+     "fold": "C",
+     "numerator": 13.791492959450844,
+     "denominator": 0.4939722314681981,
+     "ratio": 27.919571346064096
+    },
+    "text": "4--28"
+   },
+   "same": true,
+   "denominator_source_new": "reports/step25_headline_tables.json: mean of rules.f0-rest.pm_mse.<fold> values.per_seed",
+   "numerator_source": "reports/step17_baselines.json: mean of classes.<class>.folds.<fold>.<row>.per_seed.test[*].pooled_mse"
+  },
+  {
+   "id": "stateless_vs_cold_977",
+   "line_at_writing": 977,
+   "fragment": "2.4--14 times worse than the cold start of SFAN v3d",
+   "printed": "2.4--14",
+   "rows": [
+    "ewma_tcn/tpel/cold",
+    "rf/ref/cold",
+    "rf/tuned/cold",
+    "hgb/ref/cold",
+    "hgb/tuned/cold"
+   ],
+   "start": "cold",
+   "submitted_form": {
+    "min": {
+     "row": "hgb/ref/cold",
+     "fold": "C",
+     "numerator": 18.569806061608826,
+     "denominator": 7.876287642194865,
+     "ratio": 2.357685105623444
+    },
+    "max": {
+     "row": "rf/ref/cold",
+     "fold": "A_prime",
+     "numerator": 21.17730775755711,
+     "denominator": 1.5155390106454798,
+     "ratio": 13.973449451847188
+    },
+    "text": "2.4--14",
+    "denominators": {
+     "C": 7.876287642194865,
+     "A_prime": 1.5155390106454798,
+     "B_prime": 3.124158382227575
+    }
+   },
+   "new": {
+    "min": {
+     "row": "hgb/ref/cold",
+     "fold": "C",
+     "numerator": 18.569806061608826,
+     "denominator": 7.877711836823564,
+     "ratio": 2.357258864789412
+    },
+    "max": {
+     "row": "rf/ref/cold",
+     "fold": "A_prime",
+     "numerator": 21.17730775755711,
+     "denominator": 1.5989303887929924,
+     "ratio": 13.244671504144423
+    },
+    "text": "2.4--13"
+   },
+   "same": false,
+   "denominator_source_new": "reports/step25_headline_tables.json: mean of rules.cold.pm_mse.<fold> values.per_seed",
+   "numerator_source": "reports/step17_baselines.json: mean of classes.<class>.folds.<fold>.<row>.per_seed.test[*].pooled_mse"
+  },
+  {
+   "id": "stateless_vs_declared_977",
+   "line_at_writing": 977,
+   "fragment": "10--55 times worse than its declared start",
+   "printed": "10--55",
+   "rows": [
+    "ewma_tcn/tpel/cold",
+    "rf/ref/cold",
+    "rf/tuned/cold",
+    "hgb/ref/cold",
+    "hgb/tuned/cold"
+   ],
+   "start": "f0-rest",
+   "submitted_form": {
+    "min": {
+     "row": "hgb/ref/cold",
+     "fold": "A_prime",
+     "numerator": 10.409354824311691,
+     "denominator": 1.0162736680369582,
+     "ratio": 10.242669028725775
+    },
+    "max": {
+     "row": "rf/ref/cold",
+     "fold": "C",
+     "numerator": 27.487223765153534,
+     "denominator": 0.4977851025875028,
+     "ratio": 55.219056621570374
+    },
+    "text": "10--55",
+    "denominators": {
+     "C": 0.4977851025875028,
+     "A_prime": 1.0162736680369582,
+     "B_prime": 0.7404336671022452
+    }
+   },
+   "new": {
+    "min": {
+     "row": "hgb/ref/cold",
+     "fold": "A_prime",
+     "numerator": 10.409354824311691,
+     "denominator": 1.0684371519766607,
+     "ratio": 9.742599089758231
+    },
+    "max": {
+     "row": "rf/ref/cold",
+     "fold": "C",
+     "numerator": 27.487223765153534,
+     "denominator": 0.4939722314681981,
+     "ratio": 55.645281281207325
+    },
+    "text": "10--56"
+   },
+   "same": false,
+   "denominator_source_new": "reports/step25_headline_tables.json: mean of rules.f0-rest.pm_mse.<fold> values.per_seed",
+   "numerator_source": "reports/step17_baselines.json: mean of classes.<class>.folds.<fold>.<row>.per_seed.test[*].pooled_mse"
+  }
+ ],
+ "changed": [
+  "tally against f0-rest, B' | rotor worst case | against f0-rest: tie -> worse",
+  "tally against f0-rest (line 600): better 10, tie 5, worse 0 of 15 -> better 10, tie 4, worse 1 of 15",
+  "quoted number 4.28 in (4.28 against 3.87~K) (B' | rotor worst case | SFAN v3d f0-rest | mean over seeds): -> 4.40",
+  "quoted number 5.67 in (5.67 against 6.24~K) (A' | four-target worst case | SFAN v3d f0-rest | mean over seeds): -> 5.55",
+  "ratio lstm_vs_declared_602 (line 602): 2.7--6.2 -> 2.5--6.2",
+  "ratio tcn_cold_vs_cold_602 (line 602): 1.9--3.8 -> 1.9--3.6",
+  "ratio lstm_vs_declared_977 (line 977): 2.7--6.2 -> 2.5--6.2",
+  "ratio stateless_vs_cold_977 (line 977): 2.4--14 -> 2.4--13",
+  "ratio stateless_vs_declared_977 (line 977): 10--55 -> 10--56"
+ ],
+ "notes": [
+  "Fold B': the headline record's four-target cells are the 0.25 Hz values; the tally cells are 2 Hz. The lsq four-target values on B' come from the pc gather record and are not cross-checked against the headline record. The declared start on B' comes from the fold-B' record (2 Hz keys).",
+  "Numerators of the ratios are unchanged (stored baseline means); only the SFAN denominators are new."
+ ]
+}

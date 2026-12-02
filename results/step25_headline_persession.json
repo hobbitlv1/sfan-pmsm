@@ -1,0 +1,614 @@
+{
+ "plan": "71.38 (figure 5)",
+ "what": "Per-session rotor worst cases (raw L-inf and robust L-inf after the 20-min burn-in, split 'test', target 'pm', 2 Hz) of the headline form v3d-rpos on folds A' (test sessions 60, 62, 74) and B' (65, 72), under the lsq start (evaluation tag 'oracle') and the cold start, seeds 0-2, collected from the per_profile.csv and metrics.json that the evaluations of these runs stored on the PC when the folds were read. No model was loaded, no session of the dataset was opened, nothing was written on the PC. The three-seed ensemble of the submitted figure is not in these files and is not computed here.",
+ "command": "ssh -o ConnectTimeout=20 rtx4070 \"cmd /c thermal_prediction\\.venv\\Scripts\\python.exe -I -B -\" < collect_persession.py",
+ "collector_sha256": "68d07aa9b391ed953939725ddd956c227958aa830189c4a1049de7a09d3a452e",
+ "received_on_mac": "",
+ "time_start": "",
+ "host": "windows-pc",
+ "python": "3.11.9",
+ "clone": "~/thermal_prediction",
+ "clone_head": "76b6c1264a9892a71b9852c685cf0325515d566c",
+ "run_root": "reports/runs_minep800",
+ "variant": "v3d-rpos",
+ "test_sessions": {
+  "A_prime": [
+   60,
+   62,
+   74
+  ],
+  "B_prime": [
+   65,
+   72
+  ]
+ },
+ "folders": {
+  "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s0": {
+   "fold": "A_prime",
+   "start": "oracle",
+   "seed": 0,
+   "metrics_meta": {
+    "variant": "v3d-rpos",
+    "fold": "A_prime",
+    "seed": 0,
+    "init": "oracle",
+    "epochs_run": 800,
+    "params": 1355,
+    "n_state": 73
+   },
+   "stored_pooled": {
+    "linf_max": 5.3210296630859375,
+    "linf_robust_after_burn_in_max": 5.312461853027344
+   },
+   "max_abs_diff_sessions_vs_stored": 0.0,
+   "per_session": {
+    "60": {
+     "start_class": "near_coolant",
+     "linf": 2.7272796630859375,
+     "linf_robust_after_burn_in": 2.7263031005859375
+    },
+    "62": {
+     "start_class": "near_coolant",
+     "linf": 2.56488037109375,
+     "linf_robust_after_burn_in": 1.8767929077148438
+    },
+    "74": {
+     "start_class": "near_coolant",
+     "linf": 5.3210296630859375,
+     "linf_robust_after_burn_in": 5.312461853027344
+    }
+   }
+  },
+  "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s1": {
+   "fold": "A_prime",
+   "start": "oracle",
+   "seed": 1,
+   "metrics_meta": {
+    "variant": "v3d-rpos",
+    "fold": "A_prime",
+    "seed": 1,
+    "init": "oracle",
+    "epochs_run": 800,
+    "params": 1355,
+    "n_state": 73
+   },
+   "stored_pooled": {
+    "linf_max": 5.5035247802734375,
+    "linf_robust_after_burn_in_max": 5.494956970214844
+   },
+   "max_abs_diff_sessions_vs_stored": 0.0,
+   "per_session": {
+    "60": {
+     "start_class": "near_coolant",
+     "linf": 3.228607177734375,
+     "linf_robust_after_burn_in": 2.2212295532226562
+    },
+    "62": {
+     "start_class": "near_coolant",
+     "linf": 2.5526161193847656,
+     "linf_robust_after_burn_in": 1.6453857421875
+    },
+    "74": {
+     "start_class": "near_coolant",
+     "linf": 5.5035247802734375,
+     "linf_robust_after_burn_in": 5.494956970214844
+    }
+   }
+  },
+  "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s2": {
+   "fold": "A_prime",
+   "start": "oracle",
+   "seed": 2,
+   "metrics_meta": {
+    "variant": "v3d-rpos",
+    "fold": "A_prime",
+    "seed": 2,
+    "init": "oracle",
+    "epochs_run": 800,
+    "params": 1355,
+    "n_state": 73
+   },
+   "stored_pooled": {
+    "linf_max": 5.6947479248046875,
+    "linf_robust_after_burn_in_max": 5.686180114746094
+   },
+   "max_abs_diff_sessions_vs_stored": 0.0,
+   "per_session": {
+    "60": {
+     "start_class": "near_coolant",
+     "linf": 2.5162200927734375,
+     "linf_robust_after_burn_in": 2.3857955932617188
+    },
+    "62": {
+     "start_class": "near_coolant",
+     "linf": 3.160991668701172,
+     "linf_robust_after_burn_in": 1.5727767944335938
+    },
+    "74": {
+     "start_class": "near_coolant",
+     "linf": 5.6947479248046875,
+     "linf_robust_after_burn_in": 5.686180114746094
+    }
+   }
+  },
+  "sfan__v3d-rpos__A_prime__cold__dg-slew1__s0": {
+   "fold": "A_prime",
+   "start": "cold",
+   "seed": 0,
+   "metrics_meta": {
+    "variant": "v3d-rpos",
+    "fold": "A_prime",
+    "seed": 0,
+    "init": "cold",
+    "epochs_run": 800,
+    "params": 1355,
+    "n_state": 73
+   },
+   "stored_pooled": {
+    "linf_max": 9.093673706054688,
+    "linf_robust_after_burn_in_max": 5.346092224121094
+   },
+   "max_abs_diff_sessions_vs_stored": 0.0,
+   "per_session": {
+    "60": {
+     "start_class": "near_coolant",
+     "linf": 2.5616836547851562,
+     "linf_robust_after_burn_in": 2.4500579833984375
+    },
+    "62": {
+     "start_class": "near_coolant",
+     "linf": 3.0182838439941406,
+     "linf_robust_after_burn_in": 1.7472343444824219
+    },
+    "74": {
+     "start_class": "near_coolant",
+     "linf": 9.093673706054688,
+     "linf_robust_after_burn_in": 5.346092224121094
+    }
+   }
+  },
+  "sfan__v3d-rpos__A_prime__cold__dg-slew1__s1": {
+   "fold": "A_prime",
+   "start": "cold",
+   "seed": 1,
+   "metrics_meta": {
+    "variant": "v3d-rpos",
+    "fold": "A_prime",
+    "seed": 1,
+    "init": "cold",
+    "epochs_run": 800,
+    "params": 1355,
+    "n_state": 73
+   },
+   "stored_pooled": {
+    "linf_max": 9.92569351196289,
+    "linf_robust_after_burn_in_max": 5.498260498046875
+   },
+   "max_abs_diff_sessions_vs_stored": 0.0,
+   "per_session": {
+    "60": {
+     "start_class": "near_coolant",
+     "linf": 3.0373001098632812,
+     "linf_robust_after_burn_in": 2.197601318359375
+    },
+    "62": {
+     "start_class": "near_coolant",
+     "linf": 2.6120681762695312,
+     "linf_robust_after_burn_in": 1.5258026123046875
+    },
+    "74": {
+     "start_class": "near_coolant",
+     "linf": 9.92569351196289,
+     "linf_robust_after_burn_in": 5.498260498046875
+    }
+   }
+  },
+  "sfan__v3d-rpos__A_prime__cold__dg-slew1__s2": {
+   "fold": "A_prime",
+   "start": "cold",
+   "seed": 2,
+   "metrics_meta": {
+    "variant": "v3d-rpos",
+    "fold": "A_prime",
+    "seed": 2,
+    "init": "cold",
+    "epochs_run": 800,
+    "params": 1355,
+    "n_state": 73
+   },
+   "stored_pooled": {
+    "linf_max": 9.999015808105469,
+    "linf_robust_after_burn_in_max": 5.724037170410156
+   },
+   "max_abs_diff_sessions_vs_stored": 0.0,
+   "per_session": {
+    "60": {
+     "start_class": "near_coolant",
+     "linf": 2.4914779663085938,
+     "linf_robust_after_burn_in": 2.1559982299804688
+    },
+    "62": {
+     "start_class": "near_coolant",
+     "linf": 3.6634864807128906,
+     "linf_robust_after_burn_in": 1.9376640319824219
+    },
+    "74": {
+     "start_class": "near_coolant",
+     "linf": 9.999015808105469,
+     "linf_robust_after_burn_in": 5.724037170410156
+    }
+   }
+  },
+  "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s0": {
+   "fold": "B_prime",
+   "start": "oracle",
+   "seed": 0,
+   "metrics_meta": {
+    "variant": "v3d-rpos",
+    "fold": "B_prime",
+    "seed": 0,
+    "init": "oracle",
+    "epochs_run": 800,
+    "params": 1355,
+    "n_state": 73
+   },
+   "stored_pooled": {
+    "linf_max": 4.760337829589844,
+    "linf_robust_after_burn_in_max": 2.9933090209960938
+   },
+   "max_abs_diff_sessions_vs_stored": 0.0,
+   "per_session": {
+    "65": {
+     "start_class": "near_coolant",
+     "linf": 2.88360595703125,
+     "linf_robust_after_burn_in": 2.0543975830078125
+    },
+    "72": {
+     "start_class": "warm",
+     "linf": 4.760337829589844,
+     "linf_robust_after_burn_in": 2.9933090209960938
+    }
+   }
+  },
+  "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s1": {
+   "fold": "B_prime",
+   "start": "oracle",
+   "seed": 1,
+   "metrics_meta": {
+    "variant": "v3d-rpos",
+    "fold": "B_prime",
+    "seed": 1,
+    "init": "oracle",
+    "epochs_run": 800,
+    "params": 1355,
+    "n_state": 73
+   },
+   "stored_pooled": {
+    "linf_max": 5.052959442138672,
+    "linf_robust_after_burn_in_max": 3.1260147094726562
+   },
+   "max_abs_diff_sessions_vs_stored": 0.0,
+   "per_session": {
+    "65": {
+     "start_class": "near_coolant",
+     "linf": 3.2658538818359375,
+     "linf_robust_after_burn_in": 2.47918701171875
+    },
+    "72": {
+     "start_class": "warm",
+     "linf": 5.052959442138672,
+     "linf_robust_after_burn_in": 3.1260147094726562
+    }
+   }
+  },
+  "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s2": {
+   "fold": "B_prime",
+   "start": "oracle",
+   "seed": 2,
+   "metrics_meta": {
+    "variant": "v3d-rpos",
+    "fold": "B_prime",
+    "seed": 2,
+    "init": "oracle",
+    "epochs_run": 800,
+    "params": 1355,
+    "n_state": 73
+   },
+   "stored_pooled": {
+    "linf_max": 5.0695343017578125,
+    "linf_robust_after_burn_in_max": 2.7688140869140625
+   },
+   "max_abs_diff_sessions_vs_stored": 0.0,
+   "per_session": {
+    "65": {
+     "start_class": "near_coolant",
+     "linf": 2.9669952392578125,
+     "linf_robust_after_burn_in": 2.5716323852539062
+    },
+    "72": {
+     "start_class": "warm",
+     "linf": 5.0695343017578125,
+     "linf_robust_after_burn_in": 2.7688140869140625
+    }
+   }
+  },
+  "sfan__v3d-rpos__B_prime__cold__dg-slew1__s0": {
+   "fold": "B_prime",
+   "start": "cold",
+   "seed": 0,
+   "metrics_meta": {
+    "variant": "v3d-rpos",
+    "fold": "B_prime",
+    "seed": 0,
+    "init": "cold",
+    "epochs_run": 800,
+    "params": 1355,
+    "n_state": 73
+   },
+   "stored_pooled": {
+    "linf_max": 12.393360137939453,
+    "linf_robust_after_burn_in_max": 4.719402313232422
+   },
+   "max_abs_diff_sessions_vs_stored": 0.0,
+   "per_session": {
+    "65": {
+     "start_class": "near_coolant",
+     "linf": 2.8860015869140625,
+     "linf_robust_after_burn_in": 2.0549163818359375
+    },
+    "72": {
+     "start_class": "warm",
+     "linf": 12.393360137939453,
+     "linf_robust_after_burn_in": 4.719402313232422
+    }
+   }
+  },
+  "sfan__v3d-rpos__B_prime__cold__dg-slew1__s1": {
+   "fold": "B_prime",
+   "start": "cold",
+   "seed": 1,
+   "metrics_meta": {
+    "variant": "v3d-rpos",
+    "fold": "B_prime",
+    "seed": 1,
+    "init": "cold",
+    "epochs_run": 800,
+    "params": 1355,
+    "n_state": 73
+   },
+   "stored_pooled": {
+    "linf_max": 12.044269561767578,
+    "linf_robust_after_burn_in_max": 4.196846008300781
+   },
+   "max_abs_diff_sessions_vs_stored": 0.0,
+   "per_session": {
+    "65": {
+     "start_class": "near_coolant",
+     "linf": 3.266143798828125,
+     "linf_robust_after_burn_in": 2.4932937622070312
+    },
+    "72": {
+     "start_class": "warm",
+     "linf": 12.044269561767578,
+     "linf_robust_after_burn_in": 4.196846008300781
+    }
+   }
+  },
+  "sfan__v3d-rpos__B_prime__cold__dg-slew1__s2": {
+   "fold": "B_prime",
+   "start": "cold",
+   "seed": 2,
+   "metrics_meta": {
+    "variant": "v3d-rpos",
+    "fold": "B_prime",
+    "seed": 2,
+    "init": "cold",
+    "epochs_run": 800,
+    "params": 1355,
+    "n_state": 73
+   },
+   "stored_pooled": {
+    "linf_max": 12.019744873046875,
+    "linf_robust_after_burn_in_max": 4.6595458984375
+   },
+   "max_abs_diff_sessions_vs_stored": 0.0,
+   "per_session": {
+    "65": {
+     "start_class": "near_coolant",
+     "linf": 2.9377365112304688,
+     "linf_robust_after_burn_in": 2.5422592163085938
+    },
+    "72": {
+     "start_class": "warm",
+     "linf": 12.019744873046875,
+     "linf_robust_after_burn_in": 4.6595458984375
+    }
+   }
+  }
+ },
+ "files_read": [
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__A_prime__oracle__dg-slew1__s0/config.yaml",
+   "bytes": 4959,
+   "sha256": "7d59960a77cb606478be7d610fdf64e8bc040ece2f6b531429a8da4d9a613bf2"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__A_prime__oracle__dg-slew1__s0/metrics.json",
+   "bytes": 100855,
+   "sha256": "9a0cb2e4f4b39ab6c49b73995fa1a5f4fbd9609cb98374020423e290ba989da2"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__A_prime__oracle__dg-slew1__s0/per_profile.csv",
+   "bytes": 12152,
+   "sha256": "ea268cdafa1d5371823dbdac054aacbe80bb40d14b8bf35d08bf88ecd3af668b"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__A_prime__oracle__dg-slew1__s1/config.yaml",
+   "bytes": 4959,
+   "sha256": "0e8342bbed3cdad6e9f88b80f5988922120dc8a69f839230f234300f87a10a59"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__A_prime__oracle__dg-slew1__s1/metrics.json",
+   "bytes": 100775,
+   "sha256": "11eb31f1b65fdd42d2559e855f8a2017eb0b67a0e0700f51b9f380f27d8aee73"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__A_prime__oracle__dg-slew1__s1/per_profile.csv",
+   "bytes": 12132,
+   "sha256": "23e9ac5f4a1e5b4fdbc2725fef0f019a8289b8c9355cbed1a2d0c367b70773ae"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__A_prime__oracle__dg-slew1__s2/config.yaml",
+   "bytes": 4959,
+   "sha256": "71c91928cb49622daa9da71328315070d9ace2eb2d2f35787d650426cc7a7347"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__A_prime__oracle__dg-slew1__s2/metrics.json",
+   "bytes": 100975,
+   "sha256": "d52be6c3dc1ab519a64fe073a34dbe73e50ff6d1733782afbae61616e6499587"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__A_prime__oracle__dg-slew1__s2/per_profile.csv",
+   "bytes": 12163,
+   "sha256": "cd73a5a9b0ceb9e62d4169e25ae90170b5fbd021f3c7c8024d4fed67a6d4379f"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__A_prime__cold__dg-slew1__s0/config.yaml",
+   "bytes": 4957,
+   "sha256": "b43aabb8f221f8125113c1a4a82056a04ac3924b68c9434773218515a4e1241e"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__A_prime__cold__dg-slew1__s0/metrics.json",
+   "bytes": 101161,
+   "sha256": "45878538c23c1a664e5d68d49c6ab85fbbe56fd6a6cd28d06598edeb43b4f6d6"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__A_prime__cold__dg-slew1__s0/per_profile.csv",
+   "bytes": 12285,
+   "sha256": "2729f1fe03b19611327364026f39e48b49d2a475043bbce730c2160eb9038d9e"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__A_prime__cold__dg-slew1__s1/config.yaml",
+   "bytes": 4957,
+   "sha256": "1b6758cab5c410bd2c8e391fde7046ea3d0a952cc80ca75bec56f4c58be93505"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__A_prime__cold__dg-slew1__s1/metrics.json",
+   "bytes": 101017,
+   "sha256": "b917537f945abc340088a6d96bf54eea7d0aa3c5a1a13755f0fe3a89061248a2"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__A_prime__cold__dg-slew1__s1/per_profile.csv",
+   "bytes": 12230,
+   "sha256": "413883a666e8d5195bdb8a721bae141012e0b30a2961474461d519ec21210d3d"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__A_prime__cold__dg-slew1__s2/config.yaml",
+   "bytes": 4957,
+   "sha256": "d34020f65a46f05cea5b867e3d709cab004ec344561c04a2961323076b52a409"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__A_prime__cold__dg-slew1__s2/metrics.json",
+   "bytes": 101058,
+   "sha256": "ef2c81c506b153dde0ddc0b02dc29a1b03ae94ac597da626b982d7d17b875b8a"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__A_prime__cold__dg-slew1__s2/per_profile.csv",
+   "bytes": 12237,
+   "sha256": "e583368c7e21dca01cbef5928ebe7697248d5426306b9a7e66d801f1c7892a9d"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__B_prime__oracle__dg-slew1__s0/config.yaml",
+   "bytes": 4959,
+   "sha256": "3a92b7ede1d886b190b023c042964c9f631866fba034eb278ac0ca6fd8f6a9e9"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__B_prime__oracle__dg-slew1__s0/metrics.json",
+   "bytes": 148352,
+   "sha256": "291c562de68405c651a9b1720478985b5f0c386fa6ac1a07af3fd5684e1576ef"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__B_prime__oracle__dg-slew1__s0/per_profile.csv",
+   "bytes": 10016,
+   "sha256": "b473ffd3bbfda914c619e2cf92eca6998334a664d7a780d5600c0954110a2e0f"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__B_prime__oracle__dg-slew1__s1/config.yaml",
+   "bytes": 4959,
+   "sha256": "9a0a692f88769adede6e44f69bbc9ebcaf31be34c6f2bf7ecd314a3f4c7dfc7b"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__B_prime__oracle__dg-slew1__s1/metrics.json",
+   "bytes": 148844,
+   "sha256": "684e252abdc99552b430dc3738dd640db5e969fba4d9e50bbb4bd028b22d2140"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__B_prime__oracle__dg-slew1__s1/per_profile.csv",
+   "bytes": 10127,
+   "sha256": "4144b6d24ce3369a31300d0dbdb8113b010e8c4399bc5fea8fffb24f39dc39a9"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__B_prime__oracle__dg-slew1__s2/config.yaml",
+   "bytes": 4959,
+   "sha256": "ac806f94b90ba0a0975a749fea97ca3a71fffa2790076a06cb5838e0bb2b0936"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__B_prime__oracle__dg-slew1__s2/metrics.json",
+   "bytes": 149335,
+   "sha256": "20efc66ddd6ead790305d0c02a7b6d54f68a4cd705b882c77a0a27ce19df6598"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__B_prime__oracle__dg-slew1__s2/per_profile.csv",
+   "bytes": 10208,
+   "sha256": "ed60ab8bae4962770d3dd91a1f58401bd65f42cba26b799b375fc8e7a34a8418"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__B_prime__cold__dg-slew1__s0/config.yaml",
+   "bytes": 4957,
+   "sha256": "08ae596f84de74d2c6442f6c2b0714b18ad88ce3e6710db9216bd633e3f41944"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__B_prime__cold__dg-slew1__s0/metrics.json",
+   "bytes": 148805,
+   "sha256": "0324bf04ec69846feb78ecd19540702bb87e47f410d9fc4b75b9da3127b81070"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__B_prime__cold__dg-slew1__s0/per_profile.csv",
+   "bytes": 10111,
+   "sha256": "c985c6055491735d45c342826dcbd8b98ed146b7f698b3d27d4ba311b87d2b89"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__B_prime__cold__dg-slew1__s1/config.yaml",
+   "bytes": 4957,
+   "sha256": "c1643728387abf5a9800b31d896a7fb3eb403d8763a10d075336ef5c5ae53475"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__B_prime__cold__dg-slew1__s1/metrics.json",
+   "bytes": 149010,
+   "sha256": "7848b98c5ab60075438673626f90da8ba9b093482369067e7d9785986dedacee"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__B_prime__cold__dg-slew1__s1/per_profile.csv",
+   "bytes": 10159,
+   "sha256": "cf5842a4dbc17b44aecadf5f8de1a3beb2900c138883bfe6262497c0f01a9578"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__B_prime__cold__dg-slew1__s2/config.yaml",
+   "bytes": 4957,
+   "sha256": "fc34a43673ecfa7e2aaad367273fb250b83477623f6f53179fcf882435f3f332"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__B_prime__cold__dg-slew1__s2/metrics.json",
+   "bytes": 149201,
+   "sha256": "f26dc0b7b8e77d022a3b00431b41ea7777d110e3b9a18d5c18bf8d14c72b126a"
+  },
+  {
+   "path": "reports/runs_minep800/sfan__v3d-rpos__B_prime__cold__dg-slew1__s2/per_profile.csv",
+   "bytes": 10193,
+   "sha256": "ed84fddcf69261cf9c43c7ae79004c678a7410669869406fd6a7eff410c5ec0d"
+  }
+ ],
+ "problems": [],
+ "time_end": "",
+ "collector_source": "\"\"\"Figure 5: per-session rotor worst cases of the headline form on folds A' and B', collected from the\nfiles that the evaluations of its runs stored when those folds were read (71.3, 71.18). Read on stdin by the clone's\npython; it writes nothing, loads no model, opens no session of the dataset, and prints one JSON document.\n\nPer fold (A', B'), start (oracle = lsq, cold) and seed (0, 1, 2), the evaluation folder\nreports/runs_minep800/sfan__v3d-rpos__<fold>__<start>__dg-slew1__s<seed>: config.yaml (identity of the run),\nmetrics.json (identity and the stored pooled rotor maxima of the test split), per_profile.csv (rows split 'test',\ntarget 'pm': raw L-inf and robust L-inf after the burn-in per session). Checks: the identity, exactly the fold's test\nsessions, and the maximum over the sessions equal to the stored pooled maximum.\n\"\"\"\nimport csv\nimport hashlib\nimport json\nimport math\nimport os\nimport platform\nimport socket\nimport subprocess\nimport sys\nimport time\nfrom pathlib import Path\n\nimport yaml\n\nROOT = Path.home() / \"thermal_prediction\"\nos.chdir(ROOT)\nRUN_ROOT = Path(\"reports\") / \"runs_minep800\"\nFOLDS = {\"A_prime\": [60, 62, 74], \"B_prime\": [65, 72]}\nSTARTS = (\"oracle\", \"cold\")\nSEEDS = (0, 1, 2)\nVARIANT, EPOCHS, PARAMS, N_STATE = \"v3d-rpos\", 800, 1355, 73\nTOL = 1e-9\n\nproblems = []\nfiles = []\n\n\ndef sha(path):\n    h = hashlib.sha256()\n    with open(path, \"rb\") as f:\n        for block in iter(lambda: f.read(1 << 20), b\"\"):\n            h.update(block)\n    return h.hexdigest()\n\n\ndef note(path):\n    files.append({\"path\": path.as_posix(), \"bytes\": path.stat().st_size, \"sha256\": sha(path)})\n\n\ndef git_head():\n    try:\n        return subprocess.run([\"git\", \"rev-parse\", \"HEAD\"], capture_output=True, text=True, timeout=30).stdout.strip()\n    except Exception as exc:                                  # recorded, not fatal\n        return f\"unavailable: {type(exc).__name__}\"\n\n\nout = {\"plan\": \"71.38 (figure 5)\", \"time_start\": time.strftime(\"%Y-%m-%d %H:%M:%S %Z\"), \"host\": socket.gethostname(),\n       \"python\": platform.python_version(), \"clone\": \"~/thermal_prediction\", \"clone_head\": git_head(),\n       \"run_root\": RUN_ROOT.as_posix(), \"variant\": VARIANT, \"test_sessions\": FOLDS, \"folders\": {}}\nfor fold, tests in FOLDS.items():\n    for start in STARTS:\n        for seed in SEEDS:\n            name = f\"sfan__{VARIANT}__{fold}__{start}__dg-slew1__s{seed}\"\n            d = RUN_ROOT / name\n            entry = {\"fold\": fold, \"start\": start, \"seed\": seed}\n            for fn in (\"config.yaml\", \"metrics.json\", \"per_profile.csv\"):\n                note(d / fn)\n            cfg = yaml.safe_load((d / \"config.yaml\").read_text(encoding=\"utf-8\")) or {}\n            spec = cfg.get(\"spec\", cfg)\n            ident = {k: spec.get(k) for k in (\"variant\", \"fold\", \"seed\")}\n            if ident != {\"variant\": VARIANT, \"fold\": fold, \"seed\": seed}:\n                problems.append(f\"{name}: config.yaml spec {ident}\")\n            m = json.loads((d / \"metrics.json\").read_text(encoding=\"utf-8\"))\n            params = (m.get(\"param_counts\") or {}).get(\"total\", m.get(\"n_params\"))\n            meta = {\"variant\": m.get(\"variant\"), \"fold\": m.get(\"fold\"), \"seed\": m.get(\"seed\"), \"init\": m.get(\"init\"),\n                    \"epochs_run\": m.get(\"epochs_run\"), \"params\": params, \"n_state\": m.get(\"n_state\")}\n            want = {\"variant\": VARIANT, \"fold\": fold, \"seed\": seed, \"init\": start, \"epochs_run\": EPOCHS,\n                    \"params\": PARAMS, \"n_state\": N_STATE}\n            if {k: (int(v) if isinstance(v, (int, float)) and k not in (\"variant\", \"fold\", \"init\") else v)\n                    for k, v in meta.items()} != want:\n                problems.append(f\"{name}: metrics.json meta {meta}\")\n            pm = m[\"splits\"][\"test\"][\"pm\"][\"metrics\"]\n            stored = {\"linf_max\": float(pm[\"linf\"][\"max\"]),\n                      \"linf_robust_after_burn_in_max\": float(pm[\"linf_robust_after_burn_in\"][\"max\"])}\n            per = {}\n            with open(d / \"per_profile.csv\", newline=\"\", encoding=\"utf-8\") as f:\n                for row in csv.DictReader(f):\n                    if row.get(\"split\") != \"test\" or row.get(\"target\") != \"pm\":\n                        continue\n                    pid = int(float(row[\"profile_id\"]))\n                    if pid in per:\n                        problems.append(f\"{name}: session {pid} twice in per_profile.csv\")\n                    per[pid] = {\"start_class\": row.get(\"start_class\"), \"linf\": float(row[\"linf\"]),\n                                \"linf_robust_after_burn_in\": float(row[\"linf_robust_after_burn_in\"])}\n            if sorted(per) != tests:\n                problems.append(f\"{name}: test sessions {sorted(per)}, expected {tests}\")\n            got = {\"linf_max\": max(v[\"linf\"] for v in per.values()),\n                   \"linf_robust_after_burn_in_max\": max(v[\"linf_robust_after_burn_in\"] for v in per.values())}\n            diff = max(abs(got[k] - stored[k]) for k in stored)\n            if not math.isfinite(diff) or diff > TOL:\n                problems.append(f\"{name}: per-session maximum {got} against stored {stored}\")\n            entry.update({\"metrics_meta\": meta, \"stored_pooled\": stored, \"max_abs_diff_sessions_vs_stored\": diff,\n                          \"per_session\": {str(p): per[p] for p in sorted(per)}})\n            out[\"folders\"][name] = entry\nout[\"files_read\"] = files\nout[\"problems\"] = problems\nout[\"time_end\"] = time.strftime(\"%Y-%m-%d %H:%M:%S %Z\")\nprint(\"BEGIN-JSON\")\nprint(json.dumps(out, indent=1, sort_keys=False))\nprint(\"END-JSON\")\nsys.exit(1 if problems else 0)\n"
+}

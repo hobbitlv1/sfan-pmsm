@@ -1,0 +1,61 @@
+{
+ "status": "started",
+ "stage": "test",
+ "what": "the test read of the twins",
+ "time": "",
+ "host": "windows-pc",
+ "command": "scripts/25_transfer_reads.py test",
+ "runs_root": "reports/runs/step25_transfer_rpos",
+ "dev_record": "reports/step25_transfer_dev.json",
+ "selected_arms": [
+  "v3d-rpos-rwth-S1S3"
+ ],
+ "folders": {
+  "rwth": [
+   "sfan__v3d-rpos-rwth-A__paper__oracle__dg-slew2__s0",
+   "sfan__v3d-rpos-rwth-A__paper__oracle__dg-slew2__s1",
+   "sfan__v3d-rpos-rwth-A__paper__oracle__dg-slew2__s2",
+   "sfan__v3d-rpos-rwth-A__paper__cold__dg-slew2__s0",
+   "sfan__v3d-rpos-rwth-A__paper__cold__dg-slew2__s1",
+   "sfan__v3d-rpos-rwth-A__paper__cold__dg-slew2__s2",
+   "sfan__v3d-rpos-rwth-A__paper__oracle-pm__dg-slew2__s0",
+   "sfan__v3d-rpos-rwth-A__paper__oracle-pm__dg-slew2__s1",
+   "sfan__v3d-rpos-rwth-A__paper__oracle-pm__dg-slew2__s2",
+   "sfan__v3d-rpos-rwth-S1__paper__oracle__dg-slew2__s0",
+   "sfan__v3d-rpos-rwth-S1__paper__oracle__dg-slew2__s1",
+   "sfan__v3d-rpos-rwth-S1__paper__oracle__dg-slew2__s2",
+   "sfan__v3d-rpos-rwth-S1__paper__cold__dg-slew2__s0",
+   "sfan__v3d-rpos-rwth-S1__paper__cold__dg-slew2__s1",
+   "sfan__v3d-rpos-rwth-S1__paper__cold__dg-slew2__s2",
+   "sfan__v3d-rpos-rwth-S1__paper__oracle-pm__dg-slew2__s0",
+   "sfan__v3d-rpos-rwth-S1__paper__oracle-pm__dg-slew2__s1",
+   "sfan__v3d-rpos-rwth-S1__paper__oracle-pm__dg-slew2__s2",
+   "sfan__v3d-rpos-rwth-S1S3__paper__oracle__dg-slew2__s0",
+   "sfan__v3d-rpos-rwth-S1S3__paper__oracle__dg-slew2__s1",
+   "sfan__v3d-rpos-rwth-S1S3__paper__oracle__dg-slew2__s2",
+   "sfan__v3d-rpos-rwth-S1S3__paper__cold__dg-slew2__s0",
+   "sfan__v3d-rpos-rwth-S1S3__paper__cold__dg-slew2__s1",
+   "sfan__v3d-rpos-rwth-S1S3__paper__cold__dg-slew2__s2"
+  ],
+  "hust": [
+   "sfan__v3d-rpos-hust4__released__oracle__dg-slew2__s0",
+   "sfan__v3d-rpos-hust4__released__oracle__dg-slew2__s1",
+   "sfan__v3d-rpos-hust4__released__oracle__dg-slew2__s2",
+   "sfan__v3d-rpos-hust4__released__cold__dg-slew2__s0",
+   "sfan__v3d-rpos-hust4__released__cold__dg-slew2__s1",
+   "sfan__v3d-rpos-hust4__released__cold__dg-slew2__s2",
+   "sfan__v3d-rpos-hust4__released__oracle-pm__dg-slew2__s0",
+   "sfan__v3d-rpos-hust4__released__oracle-pm__dg-slew2__s1",
+   "sfan__v3d-rpos-hust4__released__oracle-pm__dg-slew2__s2",
+   "sfan__v3d-rpos-hust10__released__oracle__dg-slew2__s0",
+   "sfan__v3d-rpos-hust10__released__oracle__dg-slew2__s1",
+   "sfan__v3d-rpos-hust10__released__oracle__dg-slew2__s2",
+   "sfan__v3d-rpos-hust10__released__cold__dg-slew2__s0",
+   "sfan__v3d-rpos-hust10__released__cold__dg-slew2__s1",
+   "sfan__v3d-rpos-hust10__released__cold__dg-slew2__s2",
+   "sfan__v3d-rpos-hust10__released__oracle-pm__dg-slew2__s0",
+   "sfan__v3d-rpos-hust10__released__oracle-pm__dg-slew2__s1",
+   "sfan__v3d-rpos-hust10__released__oracle-pm__dg-slew2__s2"
+  ]
+ }
+}

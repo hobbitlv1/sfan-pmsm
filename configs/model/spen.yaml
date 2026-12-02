@@ -1,0 +1,18 @@
+# SPEN: literal one pole per output (~600 params) (src/thermal/models/spen.py, step 2a).
+# y_o <- a_o y_o + (1 - a_o)(T_b + Theta_o(phi)), Theta = MLP 14-16-16-4 (tanh, tanh, sigmoid * Theta_max),
+# tau_o = tau0_o exp(beta g_o), g = tanh(V phi[sched] + d). Keys mirror SPENConfig (defaults asserted by tests).
+status: implemented (step 2a; untrained)
+
+n_phi: 14
+hidden: 16
+n_out: 4                                  # pm, stator_winding, stator_tooth, stator_yoke
+theta_max_k: 130.0                        # max steady-state rise above T_b (stator_winding reaches 141 degC)
+tau0_init_s: [750.0, 220.0, 260.0, 400.0] # pm 12.5 min (audit median 12.4), sw 3.7 min (audit), st, sy (guesses)
+tau_min_s: 10.0                           # tau0 = tau_min exp(softplus(delta)) > tau_min
+beta: 0.6931471805599453                  # ln 2
+schedule: true
+sched_phi_names: [motor_speed, n2, coolant]
+ts_s: 0.5
+chunk: 128
+max_exponent: 60.0
+eta_init: -2.0

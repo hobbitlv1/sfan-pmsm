@@ -1,0 +1,29 @@
+# Datasets and everything generated from them (downloaded separately from official public sources)
+/data/
+
+# Local virtual environments and caches
+/.sfan-therm/
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# Generated training runs & temporary evaluation outputs
+/reports/runs/
+/reports/runs_minep800/
+/reports/runs_gpu/
+/reports/runs_retrained/
+/reproduced_headline.json
+# Everything a script writes under reports/ (records, tables, figures, exports, the copies made by
+# `reproduce.py records`). The few files tracked there (the two exported cells with their headers and test vectors
+# under reports/export/, and reports/step17_samples_per_param.json) stay tracked; a new one needs `git add -f`.
+/reports/
+
+# Compiled C firmware binaries & vendor toolchains
+/firmware/sfan/build/
+/firmware/n6570dk/build/
+/tools/

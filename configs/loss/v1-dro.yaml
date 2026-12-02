@@ -1,0 +1,12 @@
+# Step-4b arm "V1 + group-DRO" (the specification V1 + DRO; reports/step4a_losses.md §2 group-DRO).
+# Additive variant: keys not listed take the code defaults = preset V1 (configs/loss/v1.yaml).
+# Difference to V1: dro.enabled = true (q_p = |V| softmax(eta S_p), S_p = EMA of the spike-masked top-2 % |e| of pm
+# per profile id; the weights ramp in with the peak terms after the 10-epoch warm-up).
+version: v1+dro
+name: V1 + group-DRO (eta 0.25 / K)
+status: step 4b arm
+dro:
+  enabled: true
+  eta_per_k: 0.25                 # K^-1 (a profile 4 K worse in SM gets 2.7x the weight)
+  ema: 0.9
+  statistic: smooth_max

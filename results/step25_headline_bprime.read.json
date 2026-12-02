@@ -1,0 +1,55 @@
+{
+ "status": "started",
+ "what": "the one read of fold B' of the headline form under the declared start",
+ "time": "",
+ "host": "windows-pc",
+ "command": "scripts/25_headline_bprime_read.py read --manifest reports/step25_headline_bprime.manifest.json",
+ "runs_root": "reports/runs_minep800",
+ "f0_dir": "reports/runs_minep800/_step11_f0",
+ "evaluation_folders": [
+  "sfan__v3d-rpos__B_prime__oracle-f0rest__dg-slew1__s0",
+  "sfan__v3d-rpos__B_prime__oracle-f0rest__dg-slew1__s1",
+  "sfan__v3d-rpos__B_prime__oracle-f0rest__dg-slew1__s2"
+ ],
+ "runs": [
+  "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s0",
+  "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s1",
+  "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s2"
+ ],
+ "initializers": [
+  "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s0__dense5-sp-rest",
+  "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s1__dense5-sp-rest",
+  "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s2__dense5-sp-rest"
+ ],
+ "checksums": {
+  "0": {
+   "model_md5": "52c8b798a1af79abf9208f4cb13a0947",
+   "f0_sha256": "c06a5dc4763747f32042810f667162afcd3542353d8cc5d0f559fb921a20a737",
+   "eval_model_md5": "52c8b798a1af79abf9208f4cb13a0947",
+   "eval_f0_sha256": "c06a5dc4763747f32042810f667162afcd3542353d8cc5d0f559fb921a20a737"
+  },
+  "1": {
+   "model_md5": "faf990960bdf84c4b12fe9edca1d3789",
+   "f0_sha256": "497ab8b55193567a9d4611bc007490651cb10fbbd9d5a1dafb9a0bb5c59e7a04",
+   "eval_model_md5": "faf990960bdf84c4b12fe9edca1d3789",
+   "eval_f0_sha256": "497ab8b55193567a9d4611bc007490651cb10fbbd9d5a1dafb9a0bb5c59e7a04"
+  },
+  "2": {
+   "model_md5": "38bd5fead5587776bca0643ec3db07ea",
+   "f0_sha256": "b39d4440bdc7cab333ef1d8a0d439d6ef1329ea2f5f2fe00755516477fc32cc5",
+   "eval_model_md5": "38bd5fead5587776bca0643ec3db07ea",
+   "eval_f0_sha256": "b39d4440bdc7cab333ef1d8a0d439d6ef1329ea2f5f2fe00755516477fc32cc5"
+  }
+ },
+ "manifest": {
+  "f0_sha256": {
+   "1": "497ab8b55193567a9d4611bc007490651cb10fbbd9d5a1dafb9a0bb5c59e7a04",
+   "2": "b39d4440bdc7cab333ef1d8a0d439d6ef1329ea2f5f2fe00755516477fc32cc5"
+  },
+  "model_md5": {
+   "0": "52c8b798a1af79abf9208f4cb13a0947",
+   "1": "faf990960bdf84c4b12fe9edca1d3789",
+   "2": "38bd5fead5587776bca0643ec3db07ea"
+  }
+ }
+}

@@ -1,0 +1,8 @@
+# Step-1 anchor (b): EWMA-OLS (Kirchgässner style), closed-form ridge (thermal.models.baselines).
+model: ewma_ols
+variant: f63                    # f63: 7 inputs x (raw + EWMA + EWMS at 4 spans); f108: 12 TPEL channels
+spans: [840, 1320, 3360, 6360]  # samples; alpha = 2 / (span + 1), pandas ewm(adjust=True), restarted per profile
+target: absolute
+alphas_logspace: [-9, 1, 21]
+selection_profiles: [58]
+selection_metric: linf_robust_after_burn_in

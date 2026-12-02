@@ -1,0 +1,62 @@
+{
+ "status": "finished",
+ "started": "",
+ "finished": "",
+ "variant": "e6rs",
+ "profiles": [
+  16,
+  20,
+  48,
+  53,
+  60,
+  58,
+  71
+ ],
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "override": false,
+ "files": {
+  "0": {
+   "A": {
+    "file": "reports/export/step19_dither/sfan_v3d_s0_e6rs_graph_a.onnx",
+    "md5": "24f7e158b3da498208243ff5254c350f"
+   },
+   "B": {
+    "file": "reports/export/step19_dither/sfan_v3d_s0_e6rs_graph_b.onnx",
+    "md5": "a68ca277ca8bfc15b8098a0efcfe1177"
+   }
+  },
+  "1": {
+   "A": {
+    "file": "reports/export/step19_dither/sfan_v3d_s1_e6rs_graph_a.onnx",
+    "md5": "08573359bb93abdcb53ed78b570915f8"
+   },
+   "B": {
+    "file": "reports/export/step19_dither/sfan_v3d_s1_e6rs_graph_b.onnx",
+    "md5": "19ecefc1ebd941ef89e1da4760f198f3"
+   }
+  },
+  "2": {
+   "A": {
+    "file": "reports/export/step19_dither/sfan_v3d_s2_e6rs_graph_a.onnx",
+    "md5": "08d8bfe5d9442552f6a9a7ff34a15fcd"
+   },
+   "B": {
+    "file": "reports/export/step19_dither/sfan_v3d_s2_e6rs_graph_b.onnx",
+    "md5": "68449bbcfa3e4973b6c0b5220f6ddfc7"
+   }
+  }
+ },
+ "result": "reports/step19_int8_dither.json",
+ "argv": [
+  "scripts/19b_int8_dither_build.py",
+  "--stages",
+  "gate",
+  "--variant",
+  "e6rs",
+  "--gate-read"
+ ]
+}

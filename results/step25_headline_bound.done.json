@@ -1,0 +1,17 @@
+{
+ "plan": "71.31",
+ "stage": "read",
+ "outcome": "finished",
+ "time": "",
+ "wall_s": 5.6,
+ "marker": "reports/step25_headline_bound.read.json",
+ "marker_time": "",
+ "error": null,
+ "record": "reports/step25_headline_bound.json",
+ "record_sha256": "e6abe027457d4a0f9cbc49cfb51dfeded9d705825ef3e536f60e9ffe22003570",
+ "record_bytes": 2473101,
+ "failed_file": null,
+ "failed_file_sha256": null,
+ "failed_file_bytes": null,
+ "read_once": "This read is made once: it scores the test sessions of the three folds, so the marker is written before the first head's predictions are opened and the read is never repeated or resumed."
+}

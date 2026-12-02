@@ -1,0 +1,1677 @@
+{
+ "created": "",
+ "plan": "71.35 item 7",
+ "limits": {
+  "d_linf": 0.2,
+  "max_abs_diff": 0.3,
+  "trend": 0.1
+ },
+ "promotion_rule": {
+  "max_abs_diff": 0.15,
+  "trend": 0.05,
+  "d_linf": 0.1
+ },
+ "quoted": [
+  {
+   "id": "equiv_cell_fp64",
+   "what": "Table equiv: exported cell against the training cell, float64, 512 real rows (max over seeds)",
+   "paper": "<= 7.5e-16",
+   "source": "reports/export/step7b_results.json s{0,1,2}.export.cell_vs_stepnet_fp64",
+   "submitted": 7.4593109467002705e-16,
+   "new": 1.1657341758564144e-15
+  },
+  {
+   "id": "equiv_ort_vs_torch",
+   "what": "Table equiv: ONNX Runtime float32 cell against the PyTorch cell (max over seeds)",
+   "paper": "<= 6.3e-7",
+   "source": "reports/export/step7b_results.json s{0,1,2}.export.ort_vs_torch_max_abs",
+   "submitted": 6.258487701416016e-07,
+   "new": 5.960464477539062e-07
+  },
+  {
+   "id": "equiv_replay",
+   "what": "Table equiv, Table deploy, text: float32 cell with the double-precision state update against the trained model, 7 sessions x 2 starts x 3 seeds [K]",
+   "paper": "<= 6.1e-6",
+   "source": "reports/export/step7b_results.json s{0,1,2}.equiv.rows[].ort_m55f64_vs_torch_f64",
+   "submitted": 6.147843691906019e-06,
+   "new": 6.606586492097222e-06
+  },
+  {
+   "id": "equiv_front_end",
+   "what": "Table equiv: front end against the training pipeline (phi, float64)",
+   "paper": "3e-8",
+   "source": "reports/export/step7b_results.json s{0,1,2}.equiv.front_end[dtype float64].phi_max_abs",
+   "submitted": 2.9802322387695312e-08,
+   "new": 2.9802322387695312e-08
+  },
+  {
+   "id": "deadband_state",
+   "what": "Text: float32 state update deadband per state over 24 h [K]",
+   "paper": "0.044",
+   "source": "reports/export/step7b_results.json s{0,1,2}.equiv.deadband_demo[].end_abs_db",
+   "submitted": 0.044004095832065104,
+   "new": 0.04324070611973241
+  },
+  {
+   "id": "deadband_rotor",
+   "what": "Text: the same deadband on the rotor over 24 h [K]",
+   "paper": "0.02",
+   "source": "reports/export/step7b_results.json s{0,1,2}.equiv.deadband_demo[].end_abs_dy_pm",
+   "submitted": 0.019608833985699903,
+   "new": 0.019576860342596092
+  },
+  {
+   "id": "ptq_full_diff",
+   "what": "Text: post-training int8 on every tensor, largest deviation, seeds 0-2 [K]",
+   "paper": "0.88-1.12",
+   "source": "reports/export/step7b_results.json s{0,1,2}.gate.summary.int8_full_int8_minmax.worst_max_abs_diff",
+   "submitted": {
+    "min": 0.874506969244365,
+    "max": 1.1228207357538693,
+    "per_seed": {
+     "0": 0.874506969244365,
+     "1": 1.1228207357538693,
+     "2": 0.9029596712467622
+    }
+   },
+   "new": {
+    "min": 0.994266021821808,
+    "max": 1.2243027550928431,
+    "per_seed": {
+     "0": 1.2243027550928431,
+     "1": 1.0082862238135526,
+     "2": 0.994266021821808
+    }
+   }
+  },
+  {
+   "id": "ptq_head_float_diff",
+   "what": "Text: int8 with the correction head in float32, largest deviation, seeds 0-2 [K]",
+   "paper": "0.299-0.526 (and 0.30-0.53)",
+   "source": "reports/export/step7b_results.json s{0,1,2}.gate.summary.int8_head_float_minmax.worst_max_abs_diff",
+   "submitted": {
+    "min": 0.29871006108120923,
+    "max": 0.5258956536983135,
+    "per_seed": {
+     "0": 0.29871006108120923,
+     "1": 0.3682592881588036,
+     "2": 0.5258956536983135
+    }
+   },
+   "new": {
+    "min": 0.38493739393655346,
+    "max": 0.43277261248637444,
+    "per_seed": {
+     "0": 0.43277261248637444,
+     "1": 0.4234639925392969,
+     "2": 0.38493739393655346
+    }
+   }
+  },
+  {
+   "id": "ptq_head_float_trend",
+   "what": "Text: the same build, drift (trend), seeds 0-2 [K]",
+   "paper": "0.15-0.40",
+   "source": "reports/export/step7b_results.json s{0,1,2}.gate.summary.int8_head_float_minmax.worst_trend_k",
+   "submitted": {
+    "min": 0.1510663545529025,
+    "max": 0.3966154647339577,
+    "per_seed": {
+     "0": 0.2592104980607517,
+     "1": 0.1510663545529025,
+     "2": 0.3966154647339577
+    }
+   },
+   "new": {
+    "min": 0.11579871193776285,
+    "max": 0.22958804495201537,
+    "per_seed": {
+     "0": 0.11579871193776285,
+     "1": 0.11740573930847469,
+     "2": 0.22958804495201537
+    }
+   }
+  },
+  {
+   "id": "ptq_head_float_pass",
+   "what": "Text, Table deploy: the same build, gate pass per seed",
+   "paper": "failed on every seed",
+   "source": "reports/export/step7b_results.json s{0,1,2}.gate.summary.int8_head_float_minmax.pass",
+   "submitted": {
+    "0": false,
+    "1": false,
+    "2": false
+   },
+   "new": {
+    "0": false,
+    "1": false,
+    "2": false
+   }
+  },
+  {
+   "id": "ptq_head_float_worst_seed",
+   "what": "Table deploy: the same build, worst seed: worst-case change / largest deviation / trend [K]",
+   "paper": "seed 2: 0.195 / 0.526 / 0.397",
+   "source": "reports/export/step7b_results.json s<seed of the largest deviation>.gate.summary.int8_head_float_minmax",
+   "submitted": {
+    "seed": 2,
+    "worst_d_linf": 0.1953130497845308,
+    "worst_max_abs_diff": 0.5258956536983135,
+    "worst_trend_k": 0.3966154647339577
+   },
+   "new": {
+    "seed": 0,
+    "worst_d_linf": 0.14460526220308623,
+    "worst_max_abs_diff": 0.43277261248637444,
+    "worst_trend_k": 0.11579871193776285
+   }
+  },
+  {
+   "id": "qat_best",
+   "what": "Text: quantization-aware training, best candidate (head_float, learnable scales) against the original float model: worst-case change / largest deviation / trend [K]",
+   "paper": "0.056 / 0.288 / 0.235",
+   "source": "reports/export/qat/step7c_results.json tags.head_float_learn.gate.summary.vs_orig",
+   "submitted": {
+    "worst_d_linf": 0.05550006735259316,
+    "worst_max_abs_diff": 0.28840388502504055,
+    "worst_trend": 0.23453328710391846
+   },
+   "new": {
+    "worst_d_linf": 0.07353634074696558,
+    "worst_max_abs_diff": 0.4535111501392777,
+    "worst_trend": 0.09569057013244048
+   }
+  },
+  {
+   "id": "qat_best_trend_sessions",
+   "what": "Text: the same build, sessions failing the trend criterion",
+   "paper": "one session",
+   "source": "reports/export/qat/step7c_results.json tags.head_float_learn.gate.rows[].vs_orig.trend_k",
+   "submitted": {
+    "sessions": [
+     16
+    ],
+    "replays": [
+     "16/oracle",
+     "16/cold"
+    ]
+   },
+   "new": {
+    "sessions": [],
+    "replays": []
+   }
+  },
+  {
+   "id": "qat_tags_diff",
+   "what": "(which candidate is best) largest deviation against the original, every QAT tag [K]",
+   "paper": "head_float_learn the lowest",
+   "source": "reports/export/qat/step7c_results.json tags.<tag>.gate.summary.vs_orig.worst_max_abs_diff",
+   "submitted": {
+    "full_int8_frozen": 0.8902824998844068,
+    "full_int8_learn": 1.0613567657794647,
+    "full_int8_ptq": 0.874506969244365,
+    "head_float_frozen": 0.39440532195382616,
+    "head_float_learn": 0.28840388502504055,
+    "head_float_ptq": 0.29871006108120923
+   },
+   "new": {
+    "full_int8_frozen": 1.1306395873361623,
+    "full_int8_learn": 1.1111841155502518,
+    "full_int8_ptq": 1.2243027550928431,
+    "head_float_frozen": 0.42990363933404296,
+    "head_float_learn": 0.4535111501392777,
+    "head_float_ptq": 0.43277261248637444
+   }
+  },
+  {
+   "id": "dc_gain",
+   "what": "Text: steady-state gain of the Foster readout per unit of a loss channel, seed 0 [K]",
+   "paper": "17-31",
+   "source": "reports/step19_int8_dither_build_dev.json e6rs.seeds.0.dev.lo_rounding_error.dc_gain_pm_k_per_unit_P (absolute values)",
+   "submitted": {
+    "min": 17.388688802719116,
+    "max": 31.278676569461823,
+    "per_channel": [
+     22.861671820282936,
+     20.329172521829605,
+     31.278676569461823,
+     17.541327267885208,
+     17.388688802719116
+    ]
+   },
+   "new": {
+    "min": 16.13244527578354,
+    "max": 31.720507085323334,
+    "per_channel": [
+     21.739680111408234,
+     19.304612278938293,
+     31.720507085323334,
+     16.525957569479942,
+     16.13244527578354
+    ]
+   }
+  },
+  {
+   "id": "dc_step",
+   "what": "Text: one int8 step (1/255) of a loss channel on the steady-state rotor temperature [K]",
+   "paper": "0.07-0.12",
+   "source": "the same gains / 255",
+   "submitted": {
+    "min": 0.06819093648125144,
+    "max": 0.12266147674298754
+   },
+   "new": {
+    "min": 0.0632644912775825,
+    "max": 0.12439414543264052
+   }
+  },
+  {
+   "id": "sqnr_rho",
+   "what": "Text: signal-to-quantization noise of the correction head (rho, int8 on every tensor, seed 0) [dB]",
+   "paper": "25",
+   "source": "reports/export/step7b_results.json s0.quant.variants.int8_full_int8_minmax.sqnr_db.rho",
+   "submitted": 24.996173921551552,
+   "new": 23.988449549792037
+  },
+  {
+   "id": "dither_diff",
+   "what": "Text, Table deploy: dithered int8 build, largest deviation (max over seeds) [K]",
+   "paper": "0.039",
+   "source": "reports/step19_int8_dither.json summary.{0,1,2}.worst_max_abs_diff",
+   "submitted": 0.03857226140991088,
+   "new": 0.03420475193510697
+  },
+  {
+   "id": "dither_trend",
+   "what": "Text, Table deploy: dithered int8 build, drift (max over seeds) [K]",
+   "paper": "<= 0.022",
+   "source": "reports/step19_int8_dither.json summary.{0,1,2}.worst_abs_trend_k",
+   "submitted": 0.021857145463040448,
+   "new": 0.02023077481491692
+  },
+  {
+   "id": "dither_dlinf",
+   "what": "Text, Table deploy: dithered int8 build, change of the worst case (max over seeds) [K]",
+   "paper": "<= 0.022",
+   "source": "reports/step19_int8_dither.json summary.{0,1,2}.worst_d_linf",
+   "submitted": 0.022014198868291146,
+   "new": 0.016593785346742607
+  },
+  {
+   "id": "dither_replays",
+   "what": "Text: dithered int8 build, replays passing",
+   "paper": "every replay (42 of 42)",
+   "source": "reports/step19_int8_dither.json summary.{0,1,2}.n_pass / n",
+   "submitted": {
+    "n_pass": 42,
+    "n": 42
+   },
+   "new": {
+    "n_pass": 42,
+    "n": 42
+   }
+  },
+  {
+   "id": "dev_full_int8",
+   "what": "Text: the variant with the correction head quantized as well, development sessions, ideal dither, seed 0, largest deviation [K]",
+   "paper": "0.21",
+   "source": "reports/step19_int8_dither_dev.json seeds.0.arms.full_int8.E6.summary.worst_max_abs_diff",
+   "submitted": 0.20906582316739275,
+   "new": 0.17726171318947337
+  },
+  {
+   "id": "a16w8_diff",
+   "what": "Text: 16-bit activations and 8-bit weights, worst deviation over seeds 0-2 [K]",
+   "paper": "0.281",
+   "source": "reports/export/step7b_results.json s0.gate.summary.a16_full_minmax and reports/export/step17/gate.json summary.a16w8.{1,2}: worst_max_abs_diff",
+   "submitted": 0.2812095705769053,
+   "new": 0.2713192530942905
+  },
+  {
+   "id": "a16w8_trend",
+   "what": "Text: the same build, worst trend over seeds 0-2 [K]",
+   "paper": "0.118",
+   "source": "the same files: worst_trend_k",
+   "submitted": 0.11841797357946204,
+   "new": 0.1385617531833075
+  },
+  {
+   "id": "a16w8_trend_fail_seeds",
+   "what": "Text: the same build, seeds failing the trend criterion",
+   "paper": "two of three",
+   "source": "the same files: pass_trend",
+   "submitted": [
+    0,
+    2
+   ],
+   "new": [
+    1
+   ]
+  },
+  {
+   "id": "qat16_vs_orig",
+   "what": "Text: quantization-aware fine-tune at the 16-bit activation points, largest deviation against the original float model [K]",
+   "paper": "0.350",
+   "source": "reports/export/step17/qat_a16w8/gate.json summary.vs_orig.worst_max_abs_diff",
+   "submitted": 0.35004440751610844,
+   "new": 0.23065051994176144
+  },
+  {
+   "id": "qat16_own",
+   "what": "Text: the same build against its own float model [K]",
+   "paper": "0.215",
+   "source": "reports/export/step17/qat_a16w8/gate.json summary.own.worst_max_abs_diff",
+   "submitted": 0.2150781937613857,
+   "new": 0.19743865912235492
+  },
+  {
+   "id": "qat16_fail_sessions",
+   "what": "Text: the same build, replays failing the deviation criterion (against the original)",
+   "paper": "one session",
+   "source": "reports/export/step17/qat_a16w8/gate.json rows[].max_abs_diff",
+   "submitted": [
+    "53/oracle"
+   ],
+   "new": []
+  },
+  {
+   "id": "a16w16_dlinf",
+   "what": "Text, Table deploy: 16-bit weights and activations, change of the worst case (max over seeds) [K]",
+   "paper": "<= 0.001",
+   "source": "reports/export/step17/gate.json summary.a16w16.{0,1,2}.worst_d_linf",
+   "submitted": 0.0009892703177314388,
+   "new": 0.0013462051845891665
+  },
+  {
+   "id": "a16w16_diff",
+   "what": "Text, Table deploy: the same build, largest deviation (max over seeds) [K]",
+   "paper": "0.245",
+   "source": "reports/export/step17/gate.json summary.a16w16.{0,1,2}.worst_max_abs_diff",
+   "submitted": 0.24464865834553962,
+   "new": 0.09348649395982278
+  },
+  {
+   "id": "a16w16_trend",
+   "what": "Text, Table deploy: the same build, trend (max over seeds) [K]",
+   "paper": "<= 0.003",
+   "source": "reports/export/step17/gate.json summary.a16w16.{0,1,2}.worst_trend_k",
+   "submitted": 0.0025567469753478922,
+   "new": 0.0011700058096457985
+  },
+  {
+   "id": "a16w16_pass",
+   "what": "Text, Table deploy: the same build, gate pass per seed",
+   "paper": "passed on every session of every seed",
+   "source": "reports/export/step17/gate.json summary.a16w16.{0,1,2}.pass",
+   "submitted": {
+    "0": true,
+    "1": true,
+    "2": true
+   },
+   "new": {
+    "0": true,
+    "1": true,
+    "2": true
+   }
+  },
+  {
+   "id": "a16w16_kb",
+   "what": "Text: the same build, file size of seed 0 [kB]",
+   "paper": "17.0",
+   "source": "reports/export/step17/build.json builds.a16w16.0.bytes / 1000",
+   "submitted": 17.031,
+   "new": 17.023
+  },
+  {
+   "id": "a16w16_seeds12",
+   "what": "Text: the 16-bit weight-and-activation build in seeds 1 and 2, largest deviation [K]",
+   "paper": "<= 0.007",
+   "source": "reports/export/step17/gate.json summary.a16w16.{1,2}.worst_max_abs_diff (the record's Quark rows are not redone)",
+   "submitted": 0.007025883052406812,
+   "new": 0.0035122587347515832
+  },
+  {
+   "id": "a16w16_worst_replay_s0",
+   "what": "Text: seed 0, the replay of that largest deviation",
+   "paper": "the +32-K warm start (53, lsq start)",
+   "source": "reports/export/step17/gate.json summary.a16w16.0.worst_profile",
+   "submitted": "53/oracle",
+   "new": "53/oracle"
+  }
+ ],
+ "verdicts": [
+  {
+   "build": "7b PTQ int8_full_int8_minmax",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.2307391566578758,
+    "worst_max_abs_diff": 0.874506969244365,
+    "worst_trend": 0.20580953857125645,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.2631722866334627,
+    "worst_max_abs_diff": 1.2243027550928431,
+    "worst_trend": 0.21735226117056533,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7b PTQ int8_full_int8_p99999",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.22333000993506857,
+    "worst_max_abs_diff": 0.8915832166157003,
+    "worst_trend": 0.2555877278403664,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.2597698768009771,
+    "worst_max_abs_diff": 1.2349123142350678,
+    "worst_trend": 0.25159703438780506,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7b PTQ int8_full_int8_p9999",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.23594439117005095,
+    "worst_max_abs_diff": 0.8683226724152888,
+    "worst_trend": 0.3317333855912199,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.25756776528422876,
+    "worst_max_abs_diff": 0.9717116910054386,
+    "worst_trend": 0.23342608160372388,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7b PTQ int8_hybrid_minmax",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.2272731188913184,
+    "worst_max_abs_diff": 0.8940299952055568,
+    "worst_trend": 0.22348539646464508,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.26138800397367135,
+    "worst_max_abs_diff": 1.2331755680890026,
+    "worst_trend": 0.21308157405957223,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7b PTQ int8_hybrid_p99999",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.25817138092594405,
+    "worst_max_abs_diff": 0.9046012112099646,
+    "worst_trend": 0.27749708804146045,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.2560031439020527,
+    "worst_max_abs_diff": 1.2434160225344044,
+    "worst_trend": 0.24838395991625437,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7b PTQ int8_hybrid_p9999",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.20530526282512085,
+    "worst_max_abs_diff": 0.8844094937974205,
+    "worst_trend": 0.3605045457974423,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.24629787431911865,
+    "worst_max_abs_diff": 0.9794018176630956,
+    "worst_trend": 0.23450199998042137,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7b PTQ int8_head_float_minmax",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.050346467201254796,
+    "worst_max_abs_diff": 0.29871006108120923,
+    "worst_trend": 0.2592104980607517,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.14460526220308623,
+    "worst_max_abs_diff": 0.43277261248637444,
+    "worst_trend": 0.11579871193776285,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7b PTQ int8_head_float_p99999",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.05258998754645461,
+    "worst_max_abs_diff": 0.3250379061749129,
+    "worst_trend": 0.2679401495425453,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.16588840168626007,
+    "worst_max_abs_diff": 0.4504725555274547,
+    "worst_trend": 0.1427804801092828,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7b PTQ int8_head_float_p9999",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.049835702764983836,
+    "worst_max_abs_diff": 0.3751666304041521,
+    "worst_trend": 0.2951490367759824,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.1226375964856885,
+    "worst_max_abs_diff": 0.37668341833659724,
+    "worst_trend": 0.18621340607714867,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7b PTQ eq_int8_full_int8_minmax",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.6634862250170137,
+    "worst_max_abs_diff": 0.9433779923510848,
+    "worst_trend": 0.438223431575644,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.6336399443003415,
+    "worst_max_abs_diff": 1.1009097101814476,
+    "worst_trend": 0.4087085496911929,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7b PTQ eq_int8_hybrid_minmax",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.6595632393614785,
+    "worst_max_abs_diff": 0.9695795905355169,
+    "worst_trend": 0.4281836147355755,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.6197230424324651,
+    "worst_max_abs_diff": 1.1175252611582778,
+    "worst_trend": 0.41501650179031807,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7b PTQ eq_int8_head_float_minmax",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.2611219844013135,
+    "worst_max_abs_diff": 0.30963113758821237,
+    "worst_trend": 0.18958920333085047,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.2664917629782906,
+    "worst_max_abs_diff": 0.3908996050011879,
+    "worst_trend": 0.2554217969155298,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7b PTQ a16_full_minmax",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.08812241943078902,
+    "worst_max_abs_diff": 0.2531214600219016,
+    "worst_trend": 0.10732358699175579,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.17708372295641084,
+    "worst_max_abs_diff": 0.2713192530942905,
+    "worst_trend": 0.08627910996665557,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   }
+  },
+  {
+   "build": "7b PTQ eq_a16_full_minmax",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.5808454500594422,
+    "worst_max_abs_diff": 0.5901349110591099,
+    "worst_trend": 0.2754587910855002,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.6052599704692874,
+    "worst_max_abs_diff": 0.6732616906485873,
+    "worst_trend": 0.3220213357451322,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7b PTQ int8_full_int8_minmax",
+   "seed": "1",
+   "submitted": {
+    "worst_d_linf": 0.6623039164131086,
+    "worst_max_abs_diff": 1.1228207357538693,
+    "worst_trend": 0.6090243718468822,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.2922109150152252,
+    "worst_max_abs_diff": 1.0082862238135526,
+    "worst_trend": 0.2532261911915159,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7b PTQ int8_hybrid_minmax",
+   "seed": "1",
+   "submitted": {
+    "worst_d_linf": 0.6629333779208793,
+    "worst_max_abs_diff": 1.1116123997259777,
+    "worst_trend": 0.5911681975298648,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.3454895976920369,
+    "worst_max_abs_diff": 1.0051016432161362,
+    "worst_trend": 0.2701426097305024,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7b PTQ int8_head_float_minmax",
+   "seed": "1",
+   "submitted": {
+    "worst_d_linf": 0.13600530540648492,
+    "worst_max_abs_diff": 0.3682592881588036,
+    "worst_trend": 0.1510663545529025,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.1815715968345728,
+    "worst_max_abs_diff": 0.4234639925392969,
+    "worst_trend": 0.11740573930847469,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7b PTQ int8_full_int8_minmax",
+   "seed": "2",
+   "submitted": {
+    "worst_d_linf": 0.15636173513639307,
+    "worst_max_abs_diff": 0.9029596712467622,
+    "worst_trend": 0.3768422324866386,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.3989356876121306,
+    "worst_max_abs_diff": 0.994266021821808,
+    "worst_trend": 0.28932590075652964,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7b PTQ int8_hybrid_minmax",
+   "seed": "2",
+   "submitted": {
+    "worst_d_linf": 0.1618020203965358,
+    "worst_max_abs_diff": 0.9392479262075284,
+    "worst_trend": 0.3812556398543924,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.3737590355929683,
+    "worst_max_abs_diff": 0.9544815545443015,
+    "worst_trend": 0.2836292535432083,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7b PTQ int8_head_float_minmax",
+   "seed": "2",
+   "submitted": {
+    "worst_d_linf": 0.1953130497845308,
+    "worst_max_abs_diff": 0.5258956536983135,
+    "worst_trend": 0.3966154647339577,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.20492779564423813,
+    "worst_max_abs_diff": 0.38493739393655346,
+    "worst_trend": 0.22958804495201537,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7c QAT full_int8_frozen (vs_orig)",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.31558596712801545,
+    "worst_max_abs_diff": 0.8902824998844068,
+    "worst_trend": 0.33715350401818206,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.32351574647643133,
+    "worst_max_abs_diff": 1.1306395873361623,
+    "worst_trend": 0.1889375245199599,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7c QAT full_int8_frozen (own)",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.2765679371831311,
+    "worst_max_abs_diff": 0.8906648102444805,
+    "worst_trend": 0.31749682947952035,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.37208706428165783,
+    "worst_max_abs_diff": 1.1208655270665489,
+    "worst_trend": 0.21567293290525816,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7c QAT full_int8_frozen (float_vs_orig)",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.055566617704407406,
+    "worst_max_abs_diff": 0.14216283526010187,
+    "worst_trend": 0.019656674538661816,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.06884867909177217,
+    "worst_max_abs_diff": 0.17279687988380488,
+    "worst_trend": 0.08319597231172582,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   }
+  },
+  {
+   "build": "7c QAT full_int8_learn (vs_orig)",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.2606070006461323,
+    "worst_max_abs_diff": 1.0613567657794647,
+    "worst_trend": 0.24397487677558913,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.19057109776822756,
+    "worst_max_abs_diff": 1.1111841155502518,
+    "worst_trend": 0.7632116087571965,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7c QAT full_int8_learn (own)",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.18067489622848143,
+    "worst_max_abs_diff": 1.0733603620100354,
+    "worst_trend": 0.1583669709778664,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.22449895047932955,
+    "worst_max_abs_diff": 1.1441058772575197,
+    "worst_trend": 0.8554347947163337,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7c QAT full_int8_learn (float_vs_orig)",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.09015982924429267,
+    "worst_max_abs_diff": 0.22489113391836923,
+    "worst_trend": 0.10526325979865084,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.06773211973940008,
+    "worst_max_abs_diff": 0.18684685174079618,
+    "worst_trend": 0.10830771545928355,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7c QAT full_int8_ptq (vs_orig)",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.2307391566578758,
+    "worst_max_abs_diff": 0.874506969244365,
+    "worst_trend": 0.20580953857125645,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.2631722866334627,
+    "worst_max_abs_diff": 1.2243027550928431,
+    "worst_trend": 0.21735226117056533,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7c QAT full_int8_ptq (own)",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.2307391566578758,
+    "worst_max_abs_diff": 0.874506969244365,
+    "worst_trend": 0.20580953857125645,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.2631722866334627,
+    "worst_max_abs_diff": 1.2243027550928431,
+    "worst_trend": 0.21735226117056533,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7c QAT full_int8_ptq (float_vs_orig)",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.0,
+    "worst_max_abs_diff": 0.0,
+    "worst_trend": 0.0,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.0,
+    "worst_max_abs_diff": 0.0,
+    "worst_trend": 0.0,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   }
+  },
+  {
+   "build": "7c QAT head_float_frozen (vs_orig)",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.18754166014235807,
+    "worst_max_abs_diff": 0.39440532195382616,
+    "worst_trend": 0.19831098263586044,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.16656147162561297,
+    "worst_max_abs_diff": 0.42990363933404296,
+    "worst_trend": 0.14030410947975122,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7c QAT head_float_frozen (own)",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.18099750348410737,
+    "worst_max_abs_diff": 0.3937229040491701,
+    "worst_trend": 0.1687666078671963,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.2193510879512104,
+    "worst_max_abs_diff": 0.46386727550505213,
+    "worst_trend": 0.11043409353344336,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7c QAT head_float_frozen (float_vs_orig)",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.027520355017415454,
+    "worst_max_abs_diff": 0.09083003331031136,
+    "worst_trend": 0.030151873063630284,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.05278961632559742,
+    "worst_max_abs_diff": 0.12616845755194106,
+    "worst_trend": 0.04974044105676257,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   }
+  },
+  {
+   "build": "7c QAT head_float_learn (vs_orig)",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.05550006735259316,
+    "worst_max_abs_diff": 0.28840388502504055,
+    "worst_trend": 0.23453328710391846,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.07353634074696558,
+    "worst_max_abs_diff": 0.4535111501392777,
+    "worst_trend": 0.09569057013244048,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7c QAT head_float_learn (own)",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.05664220768028372,
+    "worst_max_abs_diff": 0.30311330500170186,
+    "worst_trend": 0.2058168678444503,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.14222796337087118,
+    "worst_max_abs_diff": 0.5816169139486362,
+    "worst_trend": 0.14983472402028275,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7c QAT head_float_learn (float_vs_orig)",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.032342452202158256,
+    "worst_max_abs_diff": 0.10303118435194847,
+    "worst_trend": 0.10582083264147228,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.13226704039493598,
+    "worst_max_abs_diff": 0.20966607022734252,
+    "worst_trend": 0.0721457095894685,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   }
+  },
+  {
+   "build": "7c QAT head_float_ptq (vs_orig)",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.050346467201254796,
+    "worst_max_abs_diff": 0.29871006108120923,
+    "worst_trend": 0.2592104980607517,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.14460526220308623,
+    "worst_max_abs_diff": 0.43277261248637444,
+    "worst_trend": 0.11579871193776285,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7c QAT head_float_ptq (own)",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.050346467201254796,
+    "worst_max_abs_diff": 0.29871006108120923,
+    "worst_trend": 0.2592104980607517,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.14460526220308623,
+    "worst_max_abs_diff": 0.43277261248637444,
+    "worst_trend": 0.11579871193776285,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "7c QAT head_float_ptq (float_vs_orig)",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.0,
+    "worst_max_abs_diff": 0.0,
+    "worst_trend": 0.0,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.0,
+    "worst_max_abs_diff": 0.0,
+    "worst_trend": 0.0,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   }
+  },
+  {
+   "build": "17 a16w8",
+   "seed": "1",
+   "submitted": {
+    "worst_d_linf": 0.12492862386482528,
+    "worst_max_abs_diff": 0.13879527308171902,
+    "worst_trend": 0.06030862817939945,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.128602948911535,
+    "worst_max_abs_diff": 0.19405669350413746,
+    "worst_trend": 0.1385617531833075,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   }
+  },
+  {
+   "build": "17 a16w8",
+   "seed": "2",
+   "submitted": {
+    "worst_d_linf": 0.16843899035231402,
+    "worst_max_abs_diff": 0.2812095705769053,
+    "worst_trend": 0.11841797357946204,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.07071078008242182,
+    "worst_max_abs_diff": 0.14001961704128263,
+    "worst_trend": 0.061014139285493006,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   }
+  },
+  {
+   "build": "17 a16w16",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.0005584496163173469,
+    "worst_max_abs_diff": 0.24464865834553962,
+    "worst_trend": 0.0025567469753478922,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.0005782919469119463,
+    "worst_max_abs_diff": 0.09348649395982278,
+    "worst_trend": 0.0009293100883653582,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   }
+  },
+  {
+   "build": "17 a16w16",
+   "seed": "1",
+   "submitted": {
+    "worst_d_linf": 0.0007599997726259744,
+    "worst_max_abs_diff": 0.007025883052406812,
+    "worst_trend": 0.0009047483826381985,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.0013462051845891665,
+    "worst_max_abs_diff": 0.0035122587347515832,
+    "worst_trend": 0.0011700058096457985,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   }
+  },
+  {
+   "build": "17 a16w16",
+   "seed": "2",
+   "submitted": {
+    "worst_d_linf": 0.0009892703177314388,
+    "worst_max_abs_diff": 0.0020164047082360526,
+    "worst_trend": 0.0006980826813126883,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.0004967230271972767,
+    "worst_max_abs_diff": 0.0026606872967533945,
+    "worst_trend": 0.0008903704641880669,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   }
+  },
+  {
+   "build": "17 quark-a8w8",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.43783739262507027,
+    "worst_max_abs_diff": 1.2734009939334925,
+    "worst_trend": 0.2658825172115795,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": null
+  },
+  {
+   "build": "17 quark-a8w8",
+   "seed": "1",
+   "submitted": {
+    "worst_d_linf": 0.4394432137862765,
+    "worst_max_abs_diff": 1.0596370872049832,
+    "worst_trend": 0.2516179681710327,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": null
+  },
+  {
+   "build": "17 quark-a8w8",
+   "seed": "2",
+   "submitted": {
+    "worst_d_linf": 0.402033089015589,
+    "worst_max_abs_diff": 1.606228181481356,
+    "worst_trend": 0.5539646617632449,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": null
+  },
+  {
+   "build": "17 quark-a16w16",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.0003677627238403147,
+    "worst_max_abs_diff": 0.24468356823491177,
+    "worst_trend": 0.0025423144797885157,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   },
+   "new": null
+  },
+  {
+   "build": "17 quark-a16w16",
+   "seed": "1",
+   "submitted": {
+    "worst_d_linf": 0.0014058525515423526,
+    "worst_max_abs_diff": 0.0069836426735889745,
+    "worst_trend": 0.0012470325402929381,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   },
+   "new": null
+  },
+  {
+   "build": "17 quark-a16w16",
+   "seed": "2",
+   "submitted": {
+    "worst_d_linf": 0.0007895230477856785,
+    "worst_max_abs_diff": 0.0031324382932638173,
+    "worst_trend": 0.0009360998627026272,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   },
+   "new": null
+  },
+  {
+   "build": "17 qat-a16w8 (vs_orig)",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.05826693985588349,
+    "worst_max_abs_diff": 0.35004440751610844,
+    "worst_trend": 0.05360064448410313,
+    "pass": false,
+    "pass_by_limits": false,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.066262279568015,
+    "worst_max_abs_diff": 0.23065051994176144,
+    "worst_trend": 0.060727860044957574,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   }
+  },
+  {
+   "build": "17 qat-a16w8 (own)",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.0669001118748156,
+    "worst_max_abs_diff": 0.2150781937613857,
+    "worst_trend": 0.046354202095250895,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.11750887325187875,
+    "worst_max_abs_diff": 0.19743865912235492,
+    "worst_trend": 0.0594296397236055,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   }
+  },
+  {
+   "build": "17 qat-a16w8 (float_vs_orig)",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.063865306221075,
+    "worst_max_abs_diff": 0.1451815699558452,
+    "worst_trend": 0.06232764149665997,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.1502331024878032,
+    "worst_max_abs_diff": 0.18045761410718342,
+    "worst_trend": 0.06117420005988608,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   }
+  },
+  {
+   "build": "19b dithered e6rs",
+   "seed": "0",
+   "submitted": {
+    "worst_d_linf": 0.009021039298602318,
+    "worst_max_abs_diff": 0.028776078922476245,
+    "worst_trend": 0.013825108532243046,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.0066551891176516165,
+    "worst_max_abs_diff": 0.028559575432169026,
+    "worst_trend": 0.016888518667535466,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   }
+  },
+  {
+   "build": "19b dithered e6rs",
+   "seed": "1",
+   "submitted": {
+    "worst_d_linf": 0.0066944065449590084,
+    "worst_max_abs_diff": 0.03857226140991088,
+    "worst_trend": 0.009730257009935614,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.01359319033696238,
+    "worst_max_abs_diff": 0.031975920270980396,
+    "worst_trend": 0.02023077481491692,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   }
+  },
+  {
+   "build": "19b dithered e6rs",
+   "seed": "2",
+   "submitted": {
+    "worst_d_linf": 0.022014198868291146,
+    "worst_max_abs_diff": 0.03426825169927383,
+    "worst_trend": 0.021857145463040448,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   },
+   "new": {
+    "worst_d_linf": 0.016593785346742607,
+    "worst_max_abs_diff": 0.03420475193510697,
+    "worst_trend": 0.014292165553563926,
+    "pass": true,
+    "pass_by_limits": true,
+    "agree": true
+   }
+  }
+ ],
+ "promotion_e6rs": {
+  "submitted": {
+   "rule": {
+    "max_abs_diff": 0.15,
+    "trend": 0.05,
+    "d_linf": 0.1
+   },
+   "met": true,
+   "failing": [],
+   "seeds": {
+    "0": {
+     "n": 14,
+     "n_met": 14,
+     "worst_max_abs_diff": 0.028224122825911024,
+     "worst_abs_trend_k": 0.017965530808014732,
+     "worst_d_linf": 0.013945533178230107
+    },
+    "1": {
+     "n": 14,
+     "n_met": 14,
+     "worst_max_abs_diff": 0.029022724701320612,
+     "worst_abs_trend_k": 0.015081543574447727,
+     "worst_d_linf": 0.016584654674616672
+    },
+    "2": {
+     "n": 14,
+     "n_met": 14,
+     "worst_max_abs_diff": 0.02878896021091748,
+     "worst_abs_trend_k": 0.010979953757248112,
+     "worst_d_linf": 0.014291475207038218
+    }
+   }
+  },
+  "new": {
+   "rule": {
+    "max_abs_diff": 0.15,
+    "trend": 0.05,
+    "d_linf": 0.1
+   },
+   "met": true,
+   "failing": [],
+   "build": "e6rs",
+   "computed": "",
+   "sources": [
+    {
+     "file": "models/export/step19/s0/realized/E6RS.json",
+     "sha256": "8e34bdfe8eca889284b9122eb347899b95f9ada389aafff6473983a43646a005"
+    },
+    {
+     "file": "models/export/step19/s1/realized/E6RS.json",
+     "sha256": "852c3ec478f021cfbea9239bd501cf64f26b5947bd83e4969fcd7d0fde4e3879"
+    },
+    {
+     "file": "models/export/step19/s2/realized/E6RS.json",
+     "sha256": "4e05cf0a92d08a4d5c304c709386302ec764e3ce3ef364da208bcbec30cf5325"
+    }
+   ],
+   "gate_read": "allowed",
+   "seeds": {
+    "0": {
+     "n": 14,
+     "n_met": 14,
+     "worst_max_abs_diff": 0.02545608279960021,
+     "worst_abs_trend_k": 0.0150379513598687,
+     "worst_d_linf": 0.014952776309570481
+    },
+    "1": {
+     "n": 14,
+     "n_met": 14,
+     "worst_max_abs_diff": 0.028405137648235268,
+     "worst_abs_trend_k": 0.013870000981070581,
+     "worst_d_linf": 0.017894907052465214
+    },
+    "2": {
+     "n": 14,
+     "n_met": 14,
+     "worst_max_abs_diff": 0.029947019285103238,
+     "worst_abs_trend_k": 0.020619519274002646,
+     "worst_d_linf": 0.016814553700385204
+    }
+   }
+  }
+ },
+ "not_in_a_result_file": [
+  "79 s: the state tokens of seed 0 outside the calibrated range after the +32-K warm start (text of reports/step7b_export.md section 5; no script writes it; not recomputed).",
+  "The Quark sentence (the independent engine reproduced both verdicts): the engine is not run (71.6 item 7); the sentence stays with the signed form.",
+  "On-target check of the deployment build (Table equiv, last row), board times, Flash, RAM, the accelerator mapping and Table boards: not redone (71.6 item 7)."
+ ],
+ "manifest": {
+  "commit": "25c6fe9",
+  "created": "",
+  "runs": {
+   "0": {
+    "run": "sfan__v3d-rpos__C__oracle__dg-slew1__s0",
+    "model_pt_sha256": "76a5694c7b3b38e53c96a2d7c088b1d7dce382a0cf813c80f57558600f804fc2",
+    "bytes": 13127
+   },
+   "1": {
+    "run": "sfan__v3d-rpos__C__oracle__dg-slew1__s1",
+    "model_pt_sha256": "0e7e1bd93033fb7397ad37bac61cbcc0fe811167e88705bd51c1c73a5bea79e5",
+    "bytes": 13127
+   },
+   "2": {
+    "run": "sfan__v3d-rpos__C__oracle__dg-slew1__s2",
+    "model_pt_sha256": "1725268e12d92d7c3e0df34dd5a96185d8338561c34021ef69cba074968c6a08",
+    "bytes": 13127
+   }
+  },
+  "versions": {
+   "python": "3.11.9",
+   "torch": "2.10.0+cu128",
+   "onnx": "1.20.1",
+   "onnxruntime": "1.24.4",
+   "numpy": "2.4.2",
+   "onnxsim": "0.8.1"
+  },
+  "data": {
+   "profiles.npz": {
+    "sha256": "2b02d9f85f23b3fa3a67f3b6022a5025e7efdf2cb6d63bb6691e3a25242bdb27",
+    "bytes": 63895750
+   },
+   "columns.json": {
+    "sha256": "faa95c19b507509c89d1cb2558df70234f569bba27d4283a756fca2fbd3b5f88",
+    "bytes": 1858
+   },
+   "splits.json": {
+    "sha256": "eb06823292cc1a46f6dfed40f398b20cd2ed9049a4406ef059fd82cc00f4aa45",
+    "bytes": 6466
+   },
+   "stats_C.json": {
+    "sha256": "8f04a64a0a3ecd970cdcdd10e6c855c7280d3f4c285468d976e52b2a07a5118a",
+    "bytes": 2378
+   },
+   "peaks.json": {
+    "sha256": "928c0dff7367736ba821610eca6104af4a183af1b0ab0109f7f8c62cdb54a22f",
+    "bytes": 33696
+   }
+  }
+ },
+ "data_unchanged": true,
+ "e6rs_gate": "s19b_e6rs_gate done",
+ "stages": {
+  "prepare": "done",
+  "s07_seed0_build": "done",
+  "s07_seed0_gate": "done",
+  "s07_seeds12_build": "done",
+  "s07_seeds12_gate": "done",
+  "s07_package": "done",
+  "s07c_frozen_train": "done",
+  "s07c_frozen_gate": "done",
+  "s07c_ptq_export": "done",
+  "s07c_ptq_gate": "done",
+  "s07c_learn_train": "done",
+  "s07c_learn_gate": "done",
+  "s07c_package": "done",
+  "s17_build": "done",
+  "s17_gate": "done",
+  "s17_render": "done",
+  "s07c_a16_train": "done",
+  "s17_append_build": "done",
+  "s17_append_gate": "done",
+  "s17_append_render": "done",
+  "s19_bench_head_float_e6": "done",
+  "s19_bench_full_int8_e6": "done",
+  "s19_bench_report": "done",
+  "s19b_e6r_build": "done",
+  "s19b_e6r_rows_dev": "done",
+  "s19b_e6rs_build": "done",
+  "s19b_e6rs_rows_dev": "done",
+  "s19b_report": "done",
+  "s19b_promotion": "done",
+  "s19b_e6rs_gate": "done",
+  "collect": "started"
+ },
+ "copied": "182 files (with this report and its JSON)"
+}

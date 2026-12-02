@@ -1,0 +1,46 @@
+# Step 11: initial state of a session start under the comparable (oracle) protocol -- version "SFAN-init".
+# Code: src/thermal/models/sfan_init.py (F0Config keys one to one), src/thermal/train/sfan_runner.py (step-11 hooks),
+# scripts/11_start_rule.py (select-a / train-f0 / select-b / evaluate / collect). Report: reports/step11_start_rule.md.
+# Information set of every rule: the four measured temperatures, phi, coolant and ambient AT t = 0 only.
+
+# --- f0 settings shared by every variant ----------------------------------------------------------
+base:
+  kind: dense              # dense: 48 sigmoid loss states | mix: s_kj = lambda_k P_j(0) + (1 - lambda_k) h_j
+  hidden: 5                # tanh hidden width (<= 500 parameters in total, asserted)
+  temps: all               # all | sw | none: measured temperatures seen by f0 AND used by the boundary fit
+  temp_scale_k: 20.0       # input (y0 - T_b(0)) / 20 K
+  use_p0: true             # P(0) = the frozen model's loss channels at phi(0) as extra inputs
+  max_params: 500
+  t0_min_s: 300.0          # random start times t0 >= 5 min along the continuous (lsq) run of each training profile
+  t0_tail_s: 30.0          # ... and <= profile end - 30 s (windows truncated at the profile end, masked)
+  samples_per_hour: 60.0   # one random t0 per minute of training data (fold C: 9,575 samples)
+  t0_zero_frac: 0.0        # share of session-start samples (t0 = 0, state term masked); 0 = off (step 15 R-B)
+  horizon_s: 1800.0        # restart window of the prediction term (30 min)
+  batch: 64
+  iterations: 1500         # the pilot loss (fold-C training data) plateaus after ~1,300 iterations
+  lr: 0.01                 # Adam, 50-step linear warm-up, cosine to min_lr
+  min_lr: 0.0001
+  warmup: 50
+  grad_clip: 1.0
+  w_state: 1.0             # L = w_state L_state + w_pred L_pred, both normalised (sfan_init module docstring)
+  w_pred: 1.0
+  seed: 0
+  threads: 4                # torch threads per f0 training (the M4 is saturated by one job: 4 parallel jobs run at ~1/4 speed each)
+  ts_s: 0.5
+
+# --- selection candidates (chosen on non-test data by `11_start_rule.py select-b`) ----------------
+# (prediction-only variants dense5-p / mix10-p dropped before any f0 selection evidence existed: compute budget)
+# dense5 = 24 -> 5 -> 53 (443 parameters); mix10 = 24 -> 10 -> 19 (459 parameters)
+variants:
+  dense5-s:  {kind: dense, hidden: 5, w_state: 1.0, w_pred: 0.0}    # state distillation only
+  dense5-sp: {kind: dense, hidden: 5, w_state: 1.0, w_pred: 1.0}    # 1:1 (the brief's default)
+  mix10-s:   {kind: mix, hidden: 10, w_state: 1.0, w_pred: 0.0}
+  mix10-sp:  {kind: mix, hidden: 10, w_state: 1.0, w_pred: 1.0}
+  # step 15 (the specification-B candidate 1, 'f0-notemp-rest'; used with the notemp ablation): dense5-sp plus session
+  # starts, one third of the samples at t0 = 0 (state term masked, 30-min prediction term active; sfan_init docstring)
+  dense5-sp-rest: {kind: dense, hidden: 5, w_state: 1.0, w_pred: 1.0, t0_zero_frac: 0.33}
+
+# --- product ablations (applied on top of the selected variant) -----------------------------------
+ablations:
+  sw: {temps: sw}          # stator-winding temperature only (the specification open question 2); fit to the winding row only
+  notemp: {temps: none}    # no temperature at all: operating point, coolant, ambient; b = T_b(0) (cold boundary)

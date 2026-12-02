@@ -1,0 +1,1189 @@
+{
+ "plan": "71.31",
+ "stage": "compare",
+ "time": "",
+ "compare_json": "reports/step25_headline_bound_compare.json",
+ "records": {
+  "submitted": {
+   "path": "reports/step5b_q.json",
+   "sha256": "200f5b4174a57099006208853a7ca0a2a84902ca9d144be5ccc4b8a571a3cb1b"
+  },
+  "submitted_transfer": {
+   "path": "reports/step9a_tables.json",
+   "sha256": "66ddc9631ad37bbbabce43c58caf67db93fa3484a374c6fd3d8671dbc1caae0b"
+  },
+  "new": {
+   "path": "reports/step25_headline_bound.json",
+   "sha256": "e6abe027457d4a0f9cbc49cfb51dfeded9d705825ef3e536f60e9ffe22003570"
+  }
+ },
+ "difference": "new minus submitted, from the stored values",
+ "submitted_check": "all reproduced",
+ "items": [
+  {
+   "id": "C.oracle.a0.10.c_conf",
+   "section": "fold C, known state",
+   "text": "offset c_conf, alpha 0.10",
+   "unit": "K",
+   "submitted": 3.804370880126953,
+   "new": 3.8536338806152344,
+   "diff": 0.04926300048828125
+  },
+  {
+   "id": "C.oracle.a0.10.n",
+   "section": "fold C, known state",
+   "text": "pooled out-of-fold scores n, alpha 0.10",
+   "unit": "count",
+   "submitted": 64,
+   "new": 64,
+   "diff": 0.0
+  },
+  {
+   "id": "C.oracle.a0.10.k",
+   "section": "fold C, known state",
+   "text": "order statistic k, alpha 0.10",
+   "unit": "count",
+   "submitted": 59,
+   "new": 59,
+   "diff": 0.0
+  },
+  {
+   "id": "C.oracle.a0.05.c_conf",
+   "section": "fold C, known state",
+   "text": "offset c_conf, alpha 0.05",
+   "unit": "K",
+   "submitted": 4.424186706542969,
+   "new": 4.548126220703125,
+   "diff": 0.12393951416015625
+  },
+  {
+   "id": "C.oracle.a0.05.n",
+   "section": "fold C, known state",
+   "text": "pooled out-of-fold scores n, alpha 0.05",
+   "unit": "count",
+   "submitted": 64,
+   "new": 64,
+   "diff": 0.0
+  },
+  {
+   "id": "C.oracle.a0.05.k",
+   "section": "fold C, known state",
+   "text": "order statistic k, alpha 0.05",
+   "unit": "count",
+   "submitted": 62,
+   "new": 62,
+   "diff": 0.0
+  },
+  {
+   "id": "C.oracle.no_valid_n",
+   "section": "fold C, known state",
+   "text": "sessions with no valid score (null in modes.max.scores)",
+   "unit": "count",
+   "submitted": 0,
+   "new": 0,
+   "diff": 0.0
+  },
+  {
+   "id": "C.oracle.no_valid_ids",
+   "section": "fold C, known state",
+   "text": "their ids",
+   "unit": "ids",
+   "submitted": [],
+   "new": [],
+   "diff": {
+    "only_submitted": [],
+    "only_new": []
+   }
+  },
+  {
+   "id": "C.oracle.coverage_mean",
+   "section": "fold C, known state",
+   "text": "alpha 0.10: coverage, mean over seeds",
+   "unit": "%",
+   "submitted": 1.0,
+   "new": 1.0,
+   "diff": 0.0
+  },
+  {
+   "id": "C.oracle.min_profile_coverage",
+   "section": "fold C, known state",
+   "text": "alpha 0.10: lowest session coverage",
+   "unit": "%",
+   "submitted": 1.0,
+   "new": 1.0,
+   "diff": 0.0
+  },
+  {
+   "id": "C.oracle.mean_margin_k",
+   "section": "fold C, known state",
+   "text": "alpha 0.10: mean margin, mean over seeds",
+   "unit": "K",
+   "submitted": 5.317537443606297,
+   "new": 5.376134754709536,
+   "diff": 0.05859731110323896
+  },
+  {
+   "id": "C.oracle.n_violated",
+   "section": "fold C, known state",
+   "text": "alpha 0.10: sessions violated",
+   "unit": "count",
+   "submitted": 0,
+   "new": 0,
+   "diff": 0.0
+  },
+  {
+   "id": "C.oracle.n_evaluations",
+   "section": "fold C, known state",
+   "text": "alpha 0.10: session evaluations",
+   "unit": "count",
+   "submitted": 15,
+   "new": 15,
+   "diff": 0.0
+  },
+  {
+   "id": "C.oracle.max_violation_values",
+   "section": "fold C, known state",
+   "text": "alpha 0.10: largest violation per seed",
+   "unit": "K list",
+   "submitted": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "new": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "diff": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "C.oracle.longest_violation_s",
+   "section": "fold C, known state",
+   "text": "alpha 0.10: longest violation",
+   "unit": "s",
+   "submitted": 0.0,
+   "new": 0.0,
+   "diff": 0.0
+  },
+  {
+   "id": "C.oracle.longest_violation_min",
+   "section": "fold C, known state",
+   "text": "alpha 0.10: longest violation",
+   "unit": "min",
+   "submitted": 0.0,
+   "new": 0.0,
+   "diff": 0.0
+  },
+  {
+   "id": "C.oracle.violated_pairs",
+   "section": "fold C, known state",
+   "text": "alpha 0.10: violated (seed, session) pairs of the calibrated bound",
+   "unit": "pairs",
+   "submitted": [],
+   "new": [],
+   "diff": {
+    "only_submitted": [],
+    "only_new": []
+   }
+  },
+  {
+   "id": "C.oracle.cv_plus_n_violated",
+   "section": "fold C, known state",
+   "text": "alpha 0.10: cross-validation-plus, sessions violated",
+   "unit": "count",
+   "submitted": 0,
+   "new": 0,
+   "diff": 0.0
+  },
+  {
+   "id": "C.oracle.cv_plus_n_profiles",
+   "section": "fold C, known state",
+   "text": "alpha 0.10: cross-validation-plus, sessions",
+   "unit": "count",
+   "submitted": 5,
+   "new": 5,
+   "diff": 0.0
+  },
+  {
+   "id": "C.oracle.cv_plus_episodes",
+   "section": "fold C, known state",
+   "text": "alpha 0.10: cross-validation-plus, violation episodes per session",
+   "unit": "episodes",
+   "submitted": [
+    {
+     "profile_id": 16,
+     "n_violation_episodes": 0.0
+    },
+    {
+     "profile_id": 20,
+     "n_violation_episodes": 0.0
+    },
+    {
+     "profile_id": 48,
+     "n_violation_episodes": 0.0
+    },
+    {
+     "profile_id": 53,
+     "n_violation_episodes": 0.0
+    },
+    {
+     "profile_id": 60,
+     "n_violation_episodes": 0.0
+    }
+   ],
+   "new": [
+    {
+     "profile_id": 16,
+     "n_violation_episodes": 0.0
+    },
+    {
+     "profile_id": 20,
+     "n_violation_episodes": 0.0
+    },
+    {
+     "profile_id": 48,
+     "n_violation_episodes": 0.0
+    },
+    {
+     "profile_id": 53,
+     "n_violation_episodes": 0.0
+    },
+    {
+     "profile_id": 60,
+     "n_violation_episodes": 0.0
+    }
+   ],
+   "diff": {
+    "16": 0.0,
+    "20": 0.0,
+    "48": 0.0,
+    "53": 0.0,
+    "60": 0.0
+   }
+  },
+  {
+   "id": "C.cold.a0.10.c_conf",
+   "section": "fold C, cold start, 20-min burn-in",
+   "text": "offset c_conf, alpha 0.10",
+   "unit": "K",
+   "submitted": 2.801513671875,
+   "new": 2.751739501953125,
+   "diff": -0.049774169921875
+  },
+  {
+   "id": "C.cold.a0.10.n",
+   "section": "fold C, cold start, 20-min burn-in",
+   "text": "pooled out-of-fold scores n, alpha 0.10",
+   "unit": "count",
+   "submitted": 62,
+   "new": 62,
+   "diff": 0.0
+  },
+  {
+   "id": "C.cold.a0.10.k",
+   "section": "fold C, cold start, 20-min burn-in",
+   "text": "order statistic k, alpha 0.10",
+   "unit": "count",
+   "submitted": 57,
+   "new": 57,
+   "diff": 0.0
+  },
+  {
+   "id": "C.cold.a0.05.c_conf",
+   "section": "fold C, cold start, 20-min burn-in",
+   "text": "offset c_conf, alpha 0.05",
+   "unit": "K",
+   "submitted": 3.5689926147460938,
+   "new": 3.4752960205078125,
+   "diff": -0.09369659423828125
+  },
+  {
+   "id": "C.cold.a0.05.n",
+   "section": "fold C, cold start, 20-min burn-in",
+   "text": "pooled out-of-fold scores n, alpha 0.05",
+   "unit": "count",
+   "submitted": 62,
+   "new": 62,
+   "diff": 0.0
+  },
+  {
+   "id": "C.cold.a0.05.k",
+   "section": "fold C, cold start, 20-min burn-in",
+   "text": "order statistic k, alpha 0.05",
+   "unit": "count",
+   "submitted": 60,
+   "new": 60,
+   "diff": 0.0
+  },
+  {
+   "id": "C.cold.no_valid_n",
+   "section": "fold C, cold start, 20-min burn-in",
+   "text": "sessions with no valid score (null in modes.max.scores)",
+   "unit": "count",
+   "submitted": 2,
+   "new": 2,
+   "diff": 0.0
+  },
+  {
+   "id": "C.cold.no_valid_ids",
+   "section": "fold C, cold start, 20-min burn-in",
+   "text": "their ids",
+   "unit": "ids",
+   "submitted": [
+    46,
+    47
+   ],
+   "new": [
+    46,
+    47
+   ],
+   "diff": {
+    "only_submitted": [],
+    "only_new": []
+   }
+  },
+  {
+   "id": "C.cold.coverage_mean",
+   "section": "fold C, cold start, 20-min burn-in",
+   "text": "alpha 0.10: coverage, mean over seeds",
+   "unit": "%",
+   "submitted": 0.9865486968449931,
+   "new": 0.9857585733882029,
+   "diff": -0.0007901234567901927
+  },
+  {
+   "id": "C.cold.min_profile_coverage",
+   "section": "fold C, cold start, 20-min burn-in",
+   "text": "alpha 0.10: lowest session coverage",
+   "unit": "%",
+   "submitted": 0.9423070517304554,
+   "new": 0.9343459578295193,
+   "diff": -0.007961093900936023
+  },
+  {
+   "id": "C.cold.mean_margin_k",
+   "section": "fold C, cold start, 20-min burn-in",
+   "text": "alpha 0.10: mean margin, mean over seeds",
+   "unit": "K",
+   "submitted": 4.276719324376194,
+   "new": 4.221966387436059,
+   "diff": -0.054752936940134944
+  },
+  {
+   "id": "C.cold.n_violated",
+   "section": "fold C, cold start, 20-min burn-in",
+   "text": "alpha 0.10: sessions violated",
+   "unit": "count",
+   "submitted": 3,
+   "new": 3,
+   "diff": 0.0
+  },
+  {
+   "id": "C.cold.n_evaluations",
+   "section": "fold C, cold start, 20-min burn-in",
+   "text": "alpha 0.10: session evaluations",
+   "unit": "count",
+   "submitted": 15,
+   "new": 15,
+   "diff": 0.0
+  },
+  {
+   "id": "C.cold.max_violation_values",
+   "section": "fold C, cold start, 20-min burn-in",
+   "text": "alpha 0.10: largest violation per seed",
+   "unit": "K list",
+   "submitted": [
+    4.441684722900391,
+    4.273445129394531,
+    4.540199279785156
+   ],
+   "new": [
+    4.468746185302734,
+    4.1599578857421875,
+    4.674510955810547
+   ],
+   "diff": [
+    0.02706146240234375,
+    -0.11348724365234375,
+    0.13431167602539062
+   ]
+  },
+  {
+   "id": "C.cold.longest_violation_s",
+   "section": "fold C, cold start, 20-min burn-in",
+   "text": "alpha 0.10: longest violation",
+   "unit": "s",
+   "submitted": 789.0,
+   "new": 821.0,
+   "diff": 32.0
+  },
+  {
+   "id": "C.cold.longest_violation_min",
+   "section": "fold C, cold start, 20-min burn-in",
+   "text": "alpha 0.10: longest violation",
+   "unit": "min",
+   "submitted": 13.15,
+   "new": 13.683333333333334,
+   "diff": 0.5333333333333332
+  },
+  {
+   "id": "C.cold.violated_pairs",
+   "section": "fold C, cold start, 20-min burn-in",
+   "text": "alpha 0.10: violated (seed, session) pairs of the calibrated bound",
+   "unit": "pairs",
+   "submitted": [
+    {
+     "seed": 0,
+     "profile_id": 53,
+     "n_violation_episodes": 11.0,
+     "max_violation_k": 4.441684722900391
+    },
+    {
+     "seed": 1,
+     "profile_id": 53,
+     "n_violation_episodes": 18.0,
+     "max_violation_k": 4.273445129394531
+    },
+    {
+     "seed": 2,
+     "profile_id": 53,
+     "n_violation_episodes": 30.0,
+     "max_violation_k": 4.540199279785156
+    }
+   ],
+   "new": [
+    {
+     "seed": 0,
+     "profile_id": 53,
+     "n_violation_episodes": 15.0,
+     "max_violation_k": 4.468746185302734
+    },
+    {
+     "seed": 1,
+     "profile_id": 53,
+     "n_violation_episodes": 17.0,
+     "max_violation_k": 4.1599578857421875
+    },
+    {
+     "seed": 2,
+     "profile_id": 53,
+     "n_violation_episodes": 26.0,
+     "max_violation_k": 4.674510955810547
+    }
+   ],
+   "diff": {
+    "only_submitted": [],
+    "only_new": []
+   }
+  },
+  {
+   "id": "C.cold.cv_plus_n_violated",
+   "section": "fold C, cold start, 20-min burn-in",
+   "text": "alpha 0.10: cross-validation-plus, sessions violated",
+   "unit": "count",
+   "submitted": 1,
+   "new": 1,
+   "diff": 0.0
+  },
+  {
+   "id": "C.cold.cv_plus_n_profiles",
+   "section": "fold C, cold start, 20-min burn-in",
+   "text": "alpha 0.10: cross-validation-plus, sessions",
+   "unit": "count",
+   "submitted": 5,
+   "new": 5,
+   "diff": 0.0
+  },
+  {
+   "id": "C.cold.cv_plus_episodes",
+   "section": "fold C, cold start, 20-min burn-in",
+   "text": "alpha 0.10: cross-validation-plus, violation episodes per session",
+   "unit": "episodes",
+   "submitted": [
+    {
+     "profile_id": 16,
+     "n_violation_episodes": 0.0
+    },
+    {
+     "profile_id": 20,
+     "n_violation_episodes": 0.0
+    },
+    {
+     "profile_id": 48,
+     "n_violation_episodes": 0.0
+    },
+    {
+     "profile_id": 53,
+     "n_violation_episodes": 29.0
+    },
+    {
+     "profile_id": 60,
+     "n_violation_episodes": 0.0
+    }
+   ],
+   "new": [
+    {
+     "profile_id": 16,
+     "n_violation_episodes": 0.0
+    },
+    {
+     "profile_id": 20,
+     "n_violation_episodes": 0.0
+    },
+    {
+     "profile_id": 48,
+     "n_violation_episodes": 0.0
+    },
+    {
+     "profile_id": 53,
+     "n_violation_episodes": 19.0
+    },
+    {
+     "profile_id": 60,
+     "n_violation_episodes": 0.0
+    }
+   ],
+   "diff": {
+    "16": 0.0,
+    "20": 0.0,
+    "48": 0.0,
+    "53": -10.0,
+    "60": 0.0
+   }
+  },
+  {
+   "id": "A_prime.oracle@0.10.n_violated",
+   "section": "fold A', known state, alpha 0.10 (the fold-C offset)",
+   "text": "sessions violated",
+   "unit": "count",
+   "submitted": 0,
+   "new": 0,
+   "diff": 0.0
+  },
+  {
+   "id": "A_prime.oracle@0.10.n_sessions",
+   "section": "fold A', known state, alpha 0.10 (the fold-C offset)",
+   "text": "session evaluations",
+   "unit": "count",
+   "submitted": 9,
+   "new": 9,
+   "diff": 0.0
+  },
+  {
+   "id": "A_prime.oracle@0.10.mean_margin_k",
+   "section": "fold A', known state, alpha 0.10 (the fold-C offset)",
+   "text": "mean margin",
+   "unit": "K",
+   "submitted": 5.471449823104105,
+   "new": 5.540071332994887,
+   "diff": 0.0686215098907823
+  },
+  {
+   "id": "A_prime.oracle@0.10.max_violation_k",
+   "section": "fold A', known state, alpha 0.10 (the fold-C offset)",
+   "text": "largest violation",
+   "unit": "K",
+   "submitted": 0.0,
+   "new": 0.0,
+   "diff": 0.0
+  },
+  {
+   "id": "A_prime.oracle@0.10.longest_violation_s",
+   "section": "fold A', known state, alpha 0.10 (the fold-C offset)",
+   "text": "longest violation",
+   "unit": "s",
+   "submitted": 0.0,
+   "new": 0.0,
+   "diff": 0.0
+  },
+  {
+   "id": "A_prime.oracle@0.10.longest_violation_min",
+   "section": "fold A', known state, alpha 0.10 (the fold-C offset)",
+   "text": "longest violation",
+   "unit": "min",
+   "submitted": 0.0,
+   "new": 0.0,
+   "diff": 0.0
+  },
+  {
+   "id": "A_prime.oracle@0.10.violated_sessions",
+   "section": "fold A', known state, alpha 0.10 (the fold-C offset)",
+   "text": "violated (seed, session) pairs",
+   "unit": "sessions",
+   "submitted": [],
+   "new": [],
+   "diff": {
+    "only_submitted": [],
+    "only_new": []
+   }
+  },
+  {
+   "id": "A_prime.oracle@0.05.n_violated",
+   "section": "fold A', known state, alpha 0.05 (the fold-C offset)",
+   "text": "sessions violated",
+   "unit": "count",
+   "submitted": 0,
+   "new": 0,
+   "diff": 0.0
+  },
+  {
+   "id": "A_prime.oracle@0.05.n_sessions",
+   "section": "fold A', known state, alpha 0.05 (the fold-C offset)",
+   "text": "session evaluations",
+   "unit": "count",
+   "submitted": 9,
+   "new": 9,
+   "diff": 0.0
+  },
+  {
+   "id": "A_prime.oracle@0.05.mean_margin_k",
+   "section": "fold A', known state, alpha 0.05 (the fold-C offset)",
+   "text": "mean margin",
+   "unit": "K",
+   "submitted": 6.09126564952012,
+   "new": 6.234563673082778,
+   "diff": 0.1432980235626573
+  },
+  {
+   "id": "A_prime.oracle@0.05.max_violation_k",
+   "section": "fold A', known state, alpha 0.05 (the fold-C offset)",
+   "text": "largest violation",
+   "unit": "K",
+   "submitted": 0.0,
+   "new": 0.0,
+   "diff": 0.0
+  },
+  {
+   "id": "A_prime.oracle@0.05.longest_violation_s",
+   "section": "fold A', known state, alpha 0.05 (the fold-C offset)",
+   "text": "longest violation",
+   "unit": "s",
+   "submitted": 0.0,
+   "new": 0.0,
+   "diff": 0.0
+  },
+  {
+   "id": "A_prime.oracle@0.05.longest_violation_min",
+   "section": "fold A', known state, alpha 0.05 (the fold-C offset)",
+   "text": "longest violation",
+   "unit": "min",
+   "submitted": 0.0,
+   "new": 0.0,
+   "diff": 0.0
+  },
+  {
+   "id": "A_prime.oracle@0.05.violated_sessions",
+   "section": "fold A', known state, alpha 0.05 (the fold-C offset)",
+   "text": "violated (seed, session) pairs",
+   "unit": "sessions",
+   "submitted": [],
+   "new": [],
+   "diff": {
+    "only_submitted": [],
+    "only_new": []
+   }
+  },
+  {
+   "id": "A_prime.cold@0.10.n_violated",
+   "section": "fold A', cold start, 20-min burn-in, alpha 0.10 (the fold-C offset)",
+   "text": "sessions violated",
+   "unit": "count",
+   "submitted": 0,
+   "new": 0,
+   "diff": 0.0
+  },
+  {
+   "id": "A_prime.cold@0.10.n_sessions",
+   "section": "fold A', cold start, 20-min burn-in, alpha 0.10 (the fold-C offset)",
+   "text": "session evaluations",
+   "unit": "count",
+   "submitted": 9,
+   "new": 9,
+   "diff": 0.0
+  },
+  {
+   "id": "A_prime.cold@0.10.mean_margin_k",
+   "section": "fold A', cold start, 20-min burn-in, alpha 0.10 (the fold-C offset)",
+   "text": "mean margin",
+   "unit": "K",
+   "submitted": 4.481793646271437,
+   "new": 4.443504957845158,
+   "diff": -0.038288688426279194
+  },
+  {
+   "id": "A_prime.cold@0.10.max_violation_k",
+   "section": "fold A', cold start, 20-min burn-in, alpha 0.10 (the fold-C offset)",
+   "text": "largest violation",
+   "unit": "K",
+   "submitted": 0.0,
+   "new": 0.0,
+   "diff": 0.0
+  },
+  {
+   "id": "A_prime.cold@0.10.longest_violation_s",
+   "section": "fold A', cold start, 20-min burn-in, alpha 0.10 (the fold-C offset)",
+   "text": "longest violation",
+   "unit": "s",
+   "submitted": 0.0,
+   "new": 0.0,
+   "diff": 0.0
+  },
+  {
+   "id": "A_prime.cold@0.10.longest_violation_min",
+   "section": "fold A', cold start, 20-min burn-in, alpha 0.10 (the fold-C offset)",
+   "text": "longest violation",
+   "unit": "min",
+   "submitted": 0.0,
+   "new": 0.0,
+   "diff": 0.0
+  },
+  {
+   "id": "A_prime.cold@0.10.violated_sessions",
+   "section": "fold A', cold start, 20-min burn-in, alpha 0.10 (the fold-C offset)",
+   "text": "violated (seed, session) pairs",
+   "unit": "sessions",
+   "submitted": [],
+   "new": [],
+   "diff": {
+    "only_submitted": [],
+    "only_new": []
+   }
+  },
+  {
+   "id": "A_prime.cold@0.05.n_violated",
+   "section": "fold A', cold start, 20-min burn-in, alpha 0.05 (the fold-C offset)",
+   "text": "sessions violated",
+   "unit": "count",
+   "submitted": 0,
+   "new": 0,
+   "diff": 0.0
+  },
+  {
+   "id": "A_prime.cold@0.05.n_sessions",
+   "section": "fold A', cold start, 20-min burn-in, alpha 0.05 (the fold-C offset)",
+   "text": "session evaluations",
+   "unit": "count",
+   "submitted": 9,
+   "new": 9,
+   "diff": 0.0
+  },
+  {
+   "id": "A_prime.cold@0.05.mean_margin_k",
+   "section": "fold A', cold start, 20-min burn-in, alpha 0.05 (the fold-C offset)",
+   "text": "mean margin",
+   "unit": "K",
+   "submitted": 5.249272589142531,
+   "new": 5.167061476399845,
+   "diff": -0.08221111274268544
+  },
+  {
+   "id": "A_prime.cold@0.05.max_violation_k",
+   "section": "fold A', cold start, 20-min burn-in, alpha 0.05 (the fold-C offset)",
+   "text": "largest violation",
+   "unit": "K",
+   "submitted": 0.0,
+   "new": 0.0,
+   "diff": 0.0
+  },
+  {
+   "id": "A_prime.cold@0.05.longest_violation_s",
+   "section": "fold A', cold start, 20-min burn-in, alpha 0.05 (the fold-C offset)",
+   "text": "longest violation",
+   "unit": "s",
+   "submitted": 0.0,
+   "new": 0.0,
+   "diff": 0.0
+  },
+  {
+   "id": "A_prime.cold@0.05.longest_violation_min",
+   "section": "fold A', cold start, 20-min burn-in, alpha 0.05 (the fold-C offset)",
+   "text": "longest violation",
+   "unit": "min",
+   "submitted": 0.0,
+   "new": 0.0,
+   "diff": 0.0
+  },
+  {
+   "id": "A_prime.cold@0.05.violated_sessions",
+   "section": "fold A', cold start, 20-min burn-in, alpha 0.05 (the fold-C offset)",
+   "text": "violated (seed, session) pairs",
+   "unit": "sessions",
+   "submitted": [],
+   "new": [],
+   "diff": {
+    "only_submitted": [],
+    "only_new": []
+   }
+  },
+  {
+   "id": "B_prime.oracle@0.10.n_violated",
+   "section": "fold B', known state, alpha 0.10 (the fold-C offset)",
+   "text": "sessions violated",
+   "unit": "count",
+   "submitted": 0,
+   "new": 0,
+   "diff": 0.0
+  },
+  {
+   "id": "B_prime.oracle@0.10.n_sessions",
+   "section": "fold B', known state, alpha 0.10 (the fold-C offset)",
+   "text": "session evaluations",
+   "unit": "count",
+   "submitted": 6,
+   "new": 6,
+   "diff": 0.0
+  },
+  {
+   "id": "B_prime.oracle@0.10.mean_margin_k",
+   "section": "fold B', known state, alpha 0.10 (the fold-C offset)",
+   "text": "mean margin",
+   "unit": "K",
+   "submitted": 5.142342501998649,
+   "new": 5.18889250863065,
+   "diff": 0.046550006632000596
+  },
+  {
+   "id": "B_prime.oracle@0.10.max_violation_k",
+   "section": "fold B', known state, alpha 0.10 (the fold-C offset)",
+   "text": "largest violation",
+   "unit": "K",
+   "submitted": 0.0,
+   "new": 0.0,
+   "diff": 0.0
+  },
+  {
+   "id": "B_prime.oracle@0.10.longest_violation_s",
+   "section": "fold B', known state, alpha 0.10 (the fold-C offset)",
+   "text": "longest violation",
+   "unit": "s",
+   "submitted": 0.0,
+   "new": 0.0,
+   "diff": 0.0
+  },
+  {
+   "id": "B_prime.oracle@0.10.longest_violation_min",
+   "section": "fold B', known state, alpha 0.10 (the fold-C offset)",
+   "text": "longest violation",
+   "unit": "min",
+   "submitted": 0.0,
+   "new": 0.0,
+   "diff": 0.0
+  },
+  {
+   "id": "B_prime.oracle@0.10.violated_sessions",
+   "section": "fold B', known state, alpha 0.10 (the fold-C offset)",
+   "text": "violated (seed, session) pairs",
+   "unit": "sessions",
+   "submitted": [],
+   "new": [],
+   "diff": {
+    "only_submitted": [],
+    "only_new": []
+   }
+  },
+  {
+   "id": "B_prime.oracle@0.05.n_violated",
+   "section": "fold B', known state, alpha 0.05 (the fold-C offset)",
+   "text": "sessions violated",
+   "unit": "count",
+   "submitted": 0,
+   "new": 0,
+   "diff": 0.0
+  },
+  {
+   "id": "B_prime.oracle@0.05.n_sessions",
+   "section": "fold B', known state, alpha 0.05 (the fold-C offset)",
+   "text": "session evaluations",
+   "unit": "count",
+   "submitted": 6,
+   "new": 6,
+   "diff": 0.0
+  },
+  {
+   "id": "B_prime.oracle@0.05.mean_margin_k",
+   "section": "fold B', known state, alpha 0.05 (the fold-C offset)",
+   "text": "mean margin",
+   "unit": "K",
+   "submitted": 5.762158328414665,
+   "new": 5.88338484871854,
+   "diff": 0.1212265203038756
+  },
+  {
+   "id": "B_prime.oracle@0.05.max_violation_k",
+   "section": "fold B', known state, alpha 0.05 (the fold-C offset)",
+   "text": "largest violation",
+   "unit": "K",
+   "submitted": 0.0,
+   "new": 0.0,
+   "diff": 0.0
+  },
+  {
+   "id": "B_prime.oracle@0.05.longest_violation_s",
+   "section": "fold B', known state, alpha 0.05 (the fold-C offset)",
+   "text": "longest violation",
+   "unit": "s",
+   "submitted": 0.0,
+   "new": 0.0,
+   "diff": 0.0
+  },
+  {
+   "id": "B_prime.oracle@0.05.longest_violation_min",
+   "section": "fold B', known state, alpha 0.05 (the fold-C offset)",
+   "text": "longest violation",
+   "unit": "min",
+   "submitted": 0.0,
+   "new": 0.0,
+   "diff": 0.0
+  },
+  {
+   "id": "B_prime.oracle@0.05.violated_sessions",
+   "section": "fold B', known state, alpha 0.05 (the fold-C offset)",
+   "text": "violated (seed, session) pairs",
+   "unit": "sessions",
+   "submitted": [],
+   "new": [],
+   "diff": {
+    "only_submitted": [],
+    "only_new": []
+   }
+  },
+  {
+   "id": "B_prime.cold@0.10.n_violated",
+   "section": "fold B', cold start, 20-min burn-in, alpha 0.10 (the fold-C offset)",
+   "text": "sessions violated",
+   "unit": "count",
+   "submitted": 3,
+   "new": 3,
+   "diff": 0.0
+  },
+  {
+   "id": "B_prime.cold@0.10.n_sessions",
+   "section": "fold B', cold start, 20-min burn-in, alpha 0.10 (the fold-C offset)",
+   "text": "session evaluations",
+   "unit": "count",
+   "submitted": 6,
+   "new": 6,
+   "diff": 0.0
+  },
+  {
+   "id": "B_prime.cold@0.10.mean_margin_k",
+   "section": "fold B', cold start, 20-min burn-in, alpha 0.10 (the fold-C offset)",
+   "text": "mean margin",
+   "unit": "K",
+   "submitted": 4.1323928319342915,
+   "new": 4.080463386116566,
+   "diff": -0.051929445817725295
+  },
+  {
+   "id": "B_prime.cold@0.10.max_violation_k",
+   "section": "fold B', cold start, 20-min burn-in, alpha 0.10 (the fold-C offset)",
+   "text": "largest violation",
+   "unit": "K",
+   "submitted": 0.8849563598632812,
+   "new": 0.9675674438476562,
+   "diff": 0.082611083984375
+  },
+  {
+   "id": "B_prime.cold@0.10.longest_violation_s",
+   "section": "fold B', cold start, 20-min burn-in, alpha 0.10 (the fold-C offset)",
+   "text": "longest violation",
+   "unit": "s",
+   "submitted": 59.5,
+   "new": 85.0,
+   "diff": 25.5
+  },
+  {
+   "id": "B_prime.cold@0.10.longest_violation_min",
+   "section": "fold B', cold start, 20-min burn-in, alpha 0.10 (the fold-C offset)",
+   "text": "longest violation",
+   "unit": "min",
+   "submitted": 0.9916666666666667,
+   "new": 1.4166666666666667,
+   "diff": 0.42500000000000004
+  },
+  {
+   "id": "B_prime.cold@0.10.violated_sessions",
+   "section": "fold B', cold start, 20-min burn-in, alpha 0.10 (the fold-C offset)",
+   "text": "violated (seed, session) pairs",
+   "unit": "sessions",
+   "submitted": [
+    [
+     0,
+     72
+    ],
+    [
+     1,
+     72
+    ],
+    [
+     2,
+     72
+    ]
+   ],
+   "new": [
+    [
+     0,
+     72
+    ],
+    [
+     1,
+     72
+    ],
+    [
+     2,
+     72
+    ]
+   ],
+   "diff": {
+    "only_submitted": [],
+    "only_new": []
+   }
+  },
+  {
+   "id": "B_prime.cold@0.05.n_violated",
+   "section": "fold B', cold start, 20-min burn-in, alpha 0.05 (the fold-C offset)",
+   "text": "sessions violated",
+   "unit": "count",
+   "submitted": 1,
+   "new": 2,
+   "diff": 1.0
+  },
+  {
+   "id": "B_prime.cold@0.05.n_sessions",
+   "section": "fold B', cold start, 20-min burn-in, alpha 0.05 (the fold-C offset)",
+   "text": "session evaluations",
+   "unit": "count",
+   "submitted": 6,
+   "new": 6,
+   "diff": 0.0
+  },
+  {
+   "id": "B_prime.cold@0.05.mean_margin_k",
+   "section": "fold B', cold start, 20-min burn-in, alpha 0.05 (the fold-C offset)",
+   "text": "mean margin",
+   "unit": "K",
+   "submitted": 4.899871774805385,
+   "new": 4.804019904671254,
+   "diff": -0.09585187013413154
+  },
+  {
+   "id": "B_prime.cold@0.05.max_violation_k",
+   "section": "fold B', cold start, 20-min burn-in, alpha 0.05 (the fold-C offset)",
+   "text": "largest violation",
+   "unit": "K",
+   "submitted": 0.1174774169921875,
+   "new": 0.24401092529296875,
+   "diff": 0.12653350830078125
+  },
+  {
+   "id": "B_prime.cold@0.05.longest_violation_s",
+   "section": "fold B', cold start, 20-min burn-in, alpha 0.05 (the fold-C offset)",
+   "text": "longest violation",
+   "unit": "s",
+   "submitted": 0.5,
+   "new": 0.5,
+   "diff": 0.0
+  },
+  {
+   "id": "B_prime.cold@0.05.longest_violation_min",
+   "section": "fold B', cold start, 20-min burn-in, alpha 0.05 (the fold-C offset)",
+   "text": "longest violation",
+   "unit": "min",
+   "submitted": 0.008333333333333333,
+   "new": 0.008333333333333333,
+   "diff": 0.0
+  },
+  {
+   "id": "B_prime.cold@0.05.violated_sessions",
+   "section": "fold B', cold start, 20-min burn-in, alpha 0.05 (the fold-C offset)",
+   "text": "violated (seed, session) pairs",
+   "unit": "sessions",
+   "submitted": [
+    [
+     0,
+     72
+    ]
+   ],
+   "new": [
+    [
+     0,
+     72
+    ],
+    [
+     2,
+     72
+    ]
+   ],
+   "diff": {
+    "only_submitted": [],
+    "only_new": [
+     [
+      2,
+      72
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sum.n_violated",
+   "section": "the paper's sums, known state, alpha 0.10, three folds",
+   "text": "sessions violated over the three folds (paper: 0)",
+   "unit": "count",
+   "submitted": 0,
+   "new": 0,
+   "diff": 0.0
+  },
+  {
+   "id": "sum.n_evaluations",
+   "section": "the paper's sums, known state, alpha 0.10, three folds",
+   "text": "session evaluations over the three folds (paper: 30)",
+   "unit": "count",
+   "submitted": 30,
+   "new": 30,
+   "diff": 0.0
+  },
+  {
+   "id": "sum.mean_margin_min",
+   "section": "the paper's sums, known state, alpha 0.10, three folds",
+   "text": "smallest of the three folds' mean margins (paper: 5.1)",
+   "unit": "K",
+   "submitted": 5.142342501998649,
+   "new": 5.18889250863065,
+   "diff": 0.046550006632000596
+  },
+  {
+   "id": "sum.mean_margin_max",
+   "section": "the paper's sums, known state, alpha 0.10, three folds",
+   "text": "largest of the three folds' mean margins (paper: 5.5)",
+   "unit": "K",
+   "submitted": 5.471449823104105,
+   "new": 5.540071332994887,
+   "diff": 0.0686215098907823
+  },
+  {
+   "id": "sum.mean_margin_range",
+   "section": "the paper's sums, known state, alpha 0.10, three folds",
+   "text": "the range printed with one decimal (paper: 5.1--5.5)",
+   "unit": "text",
+   "submitted": "5.1--5.5",
+   "new": "5.2--5.5",
+   "diff": null
+  }
+ ],
+ "pool": {
+  "A_prime": {
+   "60": null,
+   "62": 4,
+   "74": 0
+  },
+  "B_prime": {
+   "65": 1,
+   "72": 3
+  }
+ }
+}

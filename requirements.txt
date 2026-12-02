@@ -1,0 +1,17 @@
+# The environment of the article (Python 3.11.9, macOS arm64 for the CPU runs and Windows x86_64 with CUDA for the GPU
+# runs). These exact versions are what `launch.sh` / `launch.bat` install, and the bundled numbers were made with them.
+# Other versions may work (the floors are in pyproject.toml) but are not what the article used: golden-file tests then
+# compare within a tolerance instead of bit for bit, and a retrained model can differ in the last digits.
+numpy==2.4.2
+pandas==3.0.1
+scipy==1.17.1
+scikit-learn==1.8.0
+matplotlib==3.10.8
+PyYAML==6.0.3
+tqdm==4.67.3
+torch==2.10.0
+onnx==1.20.1
+onnxruntime==1.24.4
+onnxsim==0.8.1       # the article's ONNX export; wheels for CPython 3.11+ on macOS arm64, Linux and Windows x86_64
+pytest==9.0.3
+pyserial>=3.5        # only for a real serial port in scripts/23_board_replay.py (not part of the article's environment)

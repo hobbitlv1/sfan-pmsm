@@ -1,0 +1,54 @@
+# Step 17 / the specification ("LSTM (E1's sibling)", pre-registered): thermal.models.baselines.GRUBaseline
+# with arch lstm, trained by thermal.train.gru_runner (scripts/16_gru_baseline.py --config configs/model/lstm_ref.yaml).
+# The fixed recipe is the GRU's unchanged (configs/model/gru_ref.yaml); only the cell (one-layer LSTM)
+# and the budget-matched width (71) differ. Frozen by the specification: any change here is a new
+# amendment. The readings the specification leaves open are listed in the docstring of thermal.train.gru_runner.
+model: lstm
+variant: ref
+init: oracle                    # oracle: [h0; c0] = Linear([y(0) standardised (4), phi(0) (14)]) -> 142, trained jointly
+                                # cold:   h0 = c0 = 0
+hidden: 71
+layers: 1
+head: linear                    # 71 -> 4
+inputs:                         # features.PHI_NAMES, the phi of every SFAN run (14 channels, 2 Hz)
+  - i_d
+  - i_q
+  - u_d
+  - u_q
+  - motor_speed
+  - i_s2
+  - u_s2
+  - n2
+  - abs_n_u_s
+  - p_el
+  - psi_q
+  - psi_d
+  - coolant
+  - ambient
+input_scaling: physical         # features.physical_scaling_stats (the phi arrays of every SFAN run)
+targets: [pm, stator_winding, stator_tooth, stator_yoke]   # data.load.TARGET_COLUMNS order
+target_scaling: fold            # (y - mean) / std over the fold's training profiles (data/processed/stats_<fold>.json)
+n_params: 24996                 # 4 * 71 (14 + 71 + 2) + 4 (71 + 1); the oracle start map (19 * 142 = 2,698) is extra
+deglitch: {mode: slew, window: 5, max_step_k: 1.0}        # tag dg-slew1, as every SFAN run
+loss: mse-std4                  # plain MSE over the four standardised targets, equal weights (not V1)
+tbptt: 512                      # chunk length; the state (h, c) is carried (detached) across the chunks of a session
+batch_sessions: 8               # whole sessions per batch (data.packing.make_lanes: length-sorted, order shuffled)
+augmentation: none
+selection: val-mse4-std         # pooled MSE of the four standardised targets on the fold's validation sessions
+seeds: [0, 1, 2]
+folds: [C, A_prime, B_prime]
+train:
+  epochs: 800
+  optimizer: adam
+  lr: 0.001
+  weight_decay: 0.0
+  schedule: constant
+  warmup_epochs: 0
+  grad_clip: 1.0                # train.loop.TrainConfig default (gradient-norm clipping)
+  ema_decay: null
+  eval_every: 5
+  patience: 20                  # evaluations (= 100 epochs); train.loop.TrainConfig / early_stop.EarlyStopper default
+  min_epochs: 0                 # train.loop.TrainConfig default
+  restore_best: true
+  device: cpu
+  num_threads: 1

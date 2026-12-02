@@ -1,0 +1,11 @@
+{
+ "primary": "sfan__v3d-v1__B_prime__oracle__dg-slew1__s0",
+ "folders": [
+  "sfan__v3d-v1__B_prime__oracle__dg-slew1__s0",
+  "sfan__v3d-v1__B_prime__cold__dg-slew1__s0",
+  "sfan__v3d-v1__B_prime__oracle-pm__dg-slew1__s0"
+ ],
+ "wall_s": 6517.86604600001,
+ "train_time_s": 6513.4645202500105,
+ "epochs_run": 790
+}

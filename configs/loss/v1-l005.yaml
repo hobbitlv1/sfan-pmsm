@@ -1,0 +1,6 @@
+# Step-4b peak-term sensitivity: V1 with lambda2 = 0.05 (preset 0.1). Keys not listed = preset V1.
+version: v1-l005
+name: V1, lambda2 0.05
+status: step 4b arm (sensitivity, seed 0)
+peak:
+  lambda2: 0.05

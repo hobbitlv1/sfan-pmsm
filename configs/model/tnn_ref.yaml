@@ -1,0 +1,24 @@
+# Step-1 anchor (d): TNN port of the public thermal-nn notebook (MIT), profile-sequence mode with TBPTT.
+# thermal.models.tnn_ref. Notebook protocol: Adam 1e-3, 100 epochs, lr x0.5 at epoch 75, TBPTT 512,
+# one batch with all training profiles, no early stopping (final weights).
+model: tnn
+variant: ref
+init: oracle                    # oracle (measured temperatures at t = 0) | cold (coolant(0) on all nodes)
+hidden: 16
+tbptt: 512
+torchscript: true
+train:
+  epochs: 100
+  optimizer: adam
+  lr: 0.001
+  schedule: step
+  milestones: [75]
+  gamma: 0.5
+  grad_clip: null
+  ema_decay: null
+  eval_every: 5                 # validation is logged only (no early stopping)
+  patience: null
+  restore_best: false           # final weights, as in the notebook
+  score_metric: linf_robust_after_burn_in
+  device: cpu
+  num_threads: 4

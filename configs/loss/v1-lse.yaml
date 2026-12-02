@@ -1,0 +1,10 @@
+# Step-4b peak-term sensitivity: V1 with the LSE smooth max (log-mean-exp, beta annealed 0.5 -> 4 K^-1 geometrically
+# over the 50-epoch ramp, reaching 4 K^-1 when the ramp reaches 1) instead of the top-2 % mean. Keys not listed = preset V1.
+version: v1-lse
+name: V1, LSE smooth max (beta 0.5 -> 4 / K)
+status: step 4b arm (sensitivity, seed 0)
+peak:
+  mode: lse
+  beta_start_per_k: 0.5
+  beta_end_per_k: 4.0
+  beta_anneal: exp

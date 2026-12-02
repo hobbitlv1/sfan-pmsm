@@ -1,0 +1,4025 @@
+{
+ "plan": "71.19 (the comparison table and the start-rule table of the headline form), 71.5 (verdicts)",
+ "time": "",
+ "host": "windows-pc",
+ "command": "collect",
+ "inputs": {
+  "runs_root_c": "reports/runs",
+  "runs_root_ab": "reports/runs_minep800",
+  "ladder_json": "reports/step17_size_ladder.json",
+  "bprime_json": "reports/step25_headline_bprime.json",
+  "round2_json": "reports/step15_rpos_round2.json"
+ },
+ "variant": "v3d-rpos",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "epochs": 800,
+ "run_set_min_epochs": {
+  "C": 100,
+  "A_prime": 800,
+  "B_prime": 800
+ },
+ "test_sessions": {
+  "C": [
+   16,
+   20,
+   48,
+   53,
+   60
+  ],
+  "A_prime": [
+   60,
+   62,
+   74
+  ],
+  "B_prime": [
+   65,
+   72
+  ]
+ },
+ "f0_rest_sources": {
+  "C": "ok: reports/step17_size_ladder.json",
+  "A_prime": "ok: reports/step17_size_ladder.json",
+  "B_prime": "ok: reports/step25_headline_bprime.json"
+ },
+ "folders": {
+  "sfan__v3d-rpos__C__oracle__dg-slew1__s0": {
+   "config": {
+    "variant": "v3d-rpos",
+    "fold": "C",
+    "seed": 0,
+    "model_yaml": "configs/model/sfan_v3d_rpos.yaml",
+    "epochs": 800,
+    "min_epochs": 100,
+    "device": "cpu",
+    "loss": "configs/loss/v1.yaml",
+    "init_train": "oracle",
+    "K": 8,
+    "J": 6,
+    "loss_hidden": 16,
+    "dense_hidden": null,
+    "R_init_total_k": 16.0,
+    "n_tau0": 8,
+    "tau0_range_s": [
+     30.000000000000004,
+     2400.0000000000005
+    ]
+   },
+   "meta": {
+    "params": 1355,
+    "n_state": 73,
+    "best_epoch": 794,
+    "epochs_run": 800,
+    "train_time_s": 3601.2071994169964
+   }
+  },
+  "sfan__v3d-rpos__C__oracle__dg-slew1__s1": {
+   "config": {
+    "variant": "v3d-rpos",
+    "fold": "C",
+    "seed": 1,
+    "model_yaml": "configs/model/sfan_v3d_rpos.yaml",
+    "epochs": 800,
+    "min_epochs": 100,
+    "device": "cuda",
+    "loss": "configs/loss/v1.yaml",
+    "init_train": "oracle",
+    "K": 8,
+    "J": 6,
+    "loss_hidden": 16,
+    "dense_hidden": null,
+    "R_init_total_k": 16.0,
+    "n_tau0": 8,
+    "tau0_range_s": [
+     30.000000000000004,
+     2400.0000000000005
+    ]
+   },
+   "meta": {
+    "params": 1355,
+    "n_state": 73,
+    "best_epoch": 799,
+    "epochs_run": 800,
+    "train_time_s": 1921.4302702000132
+   }
+  },
+  "sfan__v3d-rpos__C__oracle__dg-slew1__s2": {
+   "config": {
+    "variant": "v3d-rpos",
+    "fold": "C",
+    "seed": 2,
+    "model_yaml": "configs/model/sfan_v3d_rpos.yaml",
+    "epochs": 800,
+    "min_epochs": 100,
+    "device": "cuda",
+    "loss": "configs/loss/v1.yaml",
+    "init_train": "oracle",
+    "K": 8,
+    "J": 6,
+    "loss_hidden": 16,
+    "dense_hidden": null,
+    "R_init_total_k": 16.0,
+    "n_tau0": 8,
+    "tau0_range_s": [
+     30.000000000000004,
+     2400.0000000000005
+    ]
+   },
+   "meta": {
+    "params": 1355,
+    "n_state": 73,
+    "best_epoch": 799,
+    "epochs_run": 800,
+    "train_time_s": 1926.0077982000075
+   }
+  },
+  "sfan__v3d-rpos__C__cold__dg-slew1__s0": {
+   "config": {
+    "variant": "v3d-rpos",
+    "fold": "C",
+    "seed": 0,
+    "model_yaml": "configs/model/sfan_v3d_rpos.yaml",
+    "epochs": 800,
+    "min_epochs": 100,
+    "device": "cpu",
+    "loss": "configs/loss/v1.yaml",
+    "init_train": "oracle",
+    "K": 8,
+    "J": 6,
+    "loss_hidden": 16,
+    "dense_hidden": null,
+    "R_init_total_k": 16.0,
+    "n_tau0": 8,
+    "tau0_range_s": [
+     30.000000000000004,
+     2400.0000000000005
+    ]
+   },
+   "meta": {
+    "params": 1355,
+    "n_state": 73,
+    "best_epoch": 794,
+    "epochs_run": 800,
+    "train_time_s": 3601.2071994169964
+   }
+  },
+  "sfan__v3d-rpos__C__cold__dg-slew1__s1": {
+   "config": {
+    "variant": "v3d-rpos",
+    "fold": "C",
+    "seed": 1,
+    "model_yaml": "configs/model/sfan_v3d_rpos.yaml",
+    "epochs": 800,
+    "min_epochs": 100,
+    "device": "cuda",
+    "loss": "configs/loss/v1.yaml",
+    "init_train": "oracle",
+    "K": 8,
+    "J": 6,
+    "loss_hidden": 16,
+    "dense_hidden": null,
+    "R_init_total_k": 16.0,
+    "n_tau0": 8,
+    "tau0_range_s": [
+     30.000000000000004,
+     2400.0000000000005
+    ]
+   },
+   "meta": {
+    "params": 1355,
+    "n_state": 73,
+    "best_epoch": 799,
+    "epochs_run": 800,
+    "train_time_s": 1921.4302702000132
+   }
+  },
+  "sfan__v3d-rpos__C__cold__dg-slew1__s2": {
+   "config": {
+    "variant": "v3d-rpos",
+    "fold": "C",
+    "seed": 2,
+    "model_yaml": "configs/model/sfan_v3d_rpos.yaml",
+    "epochs": 800,
+    "min_epochs": 100,
+    "device": "cuda",
+    "loss": "configs/loss/v1.yaml",
+    "init_train": "oracle",
+    "K": 8,
+    "J": 6,
+    "loss_hidden": 16,
+    "dense_hidden": null,
+    "R_init_total_k": 16.0,
+    "n_tau0": 8,
+    "tau0_range_s": [
+     30.000000000000004,
+     2400.0000000000005
+    ]
+   },
+   "meta": {
+    "params": 1355,
+    "n_state": 73,
+    "best_epoch": 799,
+    "epochs_run": 800,
+    "train_time_s": 1926.0077982000075
+   }
+  },
+  "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s0": {
+   "config": {
+    "variant": "v3d-rpos",
+    "fold": "A_prime",
+    "seed": 0,
+    "model_yaml": "configs/model/sfan_v3d_rpos.yaml",
+    "epochs": 800,
+    "min_epochs": 800,
+    "device": "cuda",
+    "loss": "configs/loss/v1.yaml",
+    "init_train": "oracle",
+    "K": 8,
+    "J": 6,
+    "loss_hidden": 16,
+    "dense_hidden": null,
+    "R_init_total_k": 16.0,
+    "n_tau0": 8,
+    "tau0_range_s": [
+     30.000000000000004,
+     2400.0000000000005
+    ]
+   },
+   "meta": {
+    "params": 1355,
+    "n_state": 73,
+    "best_epoch": 789,
+    "epochs_run": 800,
+    "train_time_s": 1308.7219968999998
+   }
+  },
+  "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s1": {
+   "config": {
+    "variant": "v3d-rpos",
+    "fold": "A_prime",
+    "seed": 1,
+    "model_yaml": "configs/model/sfan_v3d_rpos.yaml",
+    "epochs": 800,
+    "min_epochs": 800,
+    "device": "cuda",
+    "loss": "configs/loss/v1.yaml",
+    "init_train": "oracle",
+    "K": 8,
+    "J": 6,
+    "loss_hidden": 16,
+    "dense_hidden": null,
+    "R_init_total_k": 16.0,
+    "n_tau0": 8,
+    "tau0_range_s": [
+     30.000000000000004,
+     2400.0000000000005
+    ]
+   },
+   "meta": {
+    "params": 1355,
+    "n_state": 73,
+    "best_epoch": 799,
+    "epochs_run": 800,
+    "train_time_s": 1308.8297450999999
+   }
+  },
+  "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s2": {
+   "config": {
+    "variant": "v3d-rpos",
+    "fold": "A_prime",
+    "seed": 2,
+    "model_yaml": "configs/model/sfan_v3d_rpos.yaml",
+    "epochs": 800,
+    "min_epochs": 800,
+    "device": "cuda",
+    "loss": "configs/loss/v1.yaml",
+    "init_train": "oracle",
+    "K": 8,
+    "J": 6,
+    "loss_hidden": 16,
+    "dense_hidden": null,
+    "R_init_total_k": 16.0,
+    "n_tau0": 8,
+    "tau0_range_s": [
+     30.000000000000004,
+     2400.0000000000005
+    ]
+   },
+   "meta": {
+    "params": 1355,
+    "n_state": 73,
+    "best_epoch": 799,
+    "epochs_run": 800,
+    "train_time_s": 1295.2020159000003
+   }
+  },
+  "sfan__v3d-rpos__A_prime__cold__dg-slew1__s0": {
+   "config": {
+    "variant": "v3d-rpos",
+    "fold": "A_prime",
+    "seed": 0,
+    "model_yaml": "configs/model/sfan_v3d_rpos.yaml",
+    "epochs": 800,
+    "min_epochs": 800,
+    "device": "cuda",
+    "loss": "configs/loss/v1.yaml",
+    "init_train": "oracle",
+    "K": 8,
+    "J": 6,
+    "loss_hidden": 16,
+    "dense_hidden": null,
+    "R_init_total_k": 16.0,
+    "n_tau0": 8,
+    "tau0_range_s": [
+     30.000000000000004,
+     2400.0000000000005
+    ]
+   },
+   "meta": {
+    "params": 1355,
+    "n_state": 73,
+    "best_epoch": 789,
+    "epochs_run": 800,
+    "train_time_s": 1308.7219968999998
+   }
+  },
+  "sfan__v3d-rpos__A_prime__cold__dg-slew1__s1": {
+   "config": {
+    "variant": "v3d-rpos",
+    "fold": "A_prime",
+    "seed": 1,
+    "model_yaml": "configs/model/sfan_v3d_rpos.yaml",
+    "epochs": 800,
+    "min_epochs": 800,
+    "device": "cuda",
+    "loss": "configs/loss/v1.yaml",
+    "init_train": "oracle",
+    "K": 8,
+    "J": 6,
+    "loss_hidden": 16,
+    "dense_hidden": null,
+    "R_init_total_k": 16.0,
+    "n_tau0": 8,
+    "tau0_range_s": [
+     30.000000000000004,
+     2400.0000000000005
+    ]
+   },
+   "meta": {
+    "params": 1355,
+    "n_state": 73,
+    "best_epoch": 799,
+    "epochs_run": 800,
+    "train_time_s": 1308.8297450999999
+   }
+  },
+  "sfan__v3d-rpos__A_prime__cold__dg-slew1__s2": {
+   "config": {
+    "variant": "v3d-rpos",
+    "fold": "A_prime",
+    "seed": 2,
+    "model_yaml": "configs/model/sfan_v3d_rpos.yaml",
+    "epochs": 800,
+    "min_epochs": 800,
+    "device": "cuda",
+    "loss": "configs/loss/v1.yaml",
+    "init_train": "oracle",
+    "K": 8,
+    "J": 6,
+    "loss_hidden": 16,
+    "dense_hidden": null,
+    "R_init_total_k": 16.0,
+    "n_tau0": 8,
+    "tau0_range_s": [
+     30.000000000000004,
+     2400.0000000000005
+    ]
+   },
+   "meta": {
+    "params": 1355,
+    "n_state": 73,
+    "best_epoch": 799,
+    "epochs_run": 800,
+    "train_time_s": 1295.2020159000003
+   }
+  },
+  "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s0": {
+   "config": {
+    "variant": "v3d-rpos",
+    "fold": "B_prime",
+    "seed": 0,
+    "model_yaml": "configs/model/sfan_v3d_rpos.yaml",
+    "epochs": 800,
+    "min_epochs": 800,
+    "device": "cuda",
+    "loss": "configs/loss/v1.yaml",
+    "init_train": "oracle",
+    "K": 8,
+    "J": 6,
+    "loss_hidden": 16,
+    "dense_hidden": null,
+    "R_init_total_k": 16.0,
+    "n_tau0": 8,
+    "tau0_range_s": [
+     30.000000000000004,
+     2400.0000000000005
+    ]
+   },
+   "meta": {
+    "params": 1355,
+    "n_state": 73,
+    "best_epoch": 699,
+    "epochs_run": 800,
+    "train_time_s": 1376.5128392999995
+   }
+  },
+  "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s1": {
+   "config": {
+    "variant": "v3d-rpos",
+    "fold": "B_prime",
+    "seed": 1,
+    "model_yaml": "configs/model/sfan_v3d_rpos.yaml",
+    "epochs": 800,
+    "min_epochs": 800,
+    "device": "cuda",
+    "loss": "configs/loss/v1.yaml",
+    "init_train": "oracle",
+    "K": 8,
+    "J": 6,
+    "loss_hidden": 16,
+    "dense_hidden": null,
+    "R_init_total_k": 16.0,
+    "n_tau0": 8,
+    "tau0_range_s": [
+     30.000000000000004,
+     2400.0000000000005
+    ]
+   },
+   "meta": {
+    "params": 1355,
+    "n_state": 73,
+    "best_epoch": 784,
+    "epochs_run": 800,
+    "train_time_s": 1360.8507771999994
+   }
+  },
+  "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s2": {
+   "config": {
+    "variant": "v3d-rpos",
+    "fold": "B_prime",
+    "seed": 2,
+    "model_yaml": "configs/model/sfan_v3d_rpos.yaml",
+    "epochs": 800,
+    "min_epochs": 800,
+    "device": "cuda",
+    "loss": "configs/loss/v1.yaml",
+    "init_train": "oracle",
+    "K": 8,
+    "J": 6,
+    "loss_hidden": 16,
+    "dense_hidden": null,
+    "R_init_total_k": 16.0,
+    "n_tau0": 8,
+    "tau0_range_s": [
+     30.000000000000004,
+     2400.0000000000005
+    ]
+   },
+   "meta": {
+    "params": 1355,
+    "n_state": 73,
+    "best_epoch": 799,
+    "epochs_run": 800,
+    "train_time_s": 1333.2617100999996
+   }
+  },
+  "sfan__v3d-rpos__B_prime__cold__dg-slew1__s0": {
+   "config": {
+    "variant": "v3d-rpos",
+    "fold": "B_prime",
+    "seed": 0,
+    "model_yaml": "configs/model/sfan_v3d_rpos.yaml",
+    "epochs": 800,
+    "min_epochs": 800,
+    "device": "cuda",
+    "loss": "configs/loss/v1.yaml",
+    "init_train": "oracle",
+    "K": 8,
+    "J": 6,
+    "loss_hidden": 16,
+    "dense_hidden": null,
+    "R_init_total_k": 16.0,
+    "n_tau0": 8,
+    "tau0_range_s": [
+     30.000000000000004,
+     2400.0000000000005
+    ]
+   },
+   "meta": {
+    "params": 1355,
+    "n_state": 73,
+    "best_epoch": 699,
+    "epochs_run": 800,
+    "train_time_s": 1376.5128392999995
+   }
+  },
+  "sfan__v3d-rpos__B_prime__cold__dg-slew1__s1": {
+   "config": {
+    "variant": "v3d-rpos",
+    "fold": "B_prime",
+    "seed": 1,
+    "model_yaml": "configs/model/sfan_v3d_rpos.yaml",
+    "epochs": 800,
+    "min_epochs": 800,
+    "device": "cuda",
+    "loss": "configs/loss/v1.yaml",
+    "init_train": "oracle",
+    "K": 8,
+    "J": 6,
+    "loss_hidden": 16,
+    "dense_hidden": null,
+    "R_init_total_k": 16.0,
+    "n_tau0": 8,
+    "tau0_range_s": [
+     30.000000000000004,
+     2400.0000000000005
+    ]
+   },
+   "meta": {
+    "params": 1355,
+    "n_state": 73,
+    "best_epoch": 784,
+    "epochs_run": 800,
+    "train_time_s": 1360.8507771999994
+   }
+  },
+  "sfan__v3d-rpos__B_prime__cold__dg-slew1__s2": {
+   "config": {
+    "variant": "v3d-rpos",
+    "fold": "B_prime",
+    "seed": 2,
+    "model_yaml": "configs/model/sfan_v3d_rpos.yaml",
+    "epochs": 800,
+    "min_epochs": 800,
+    "device": "cuda",
+    "loss": "configs/loss/v1.yaml",
+    "init_train": "oracle",
+    "K": 8,
+    "J": 6,
+    "loss_hidden": 16,
+    "dense_hidden": null,
+    "R_init_total_k": 16.0,
+    "n_tau0": 8,
+    "tau0_range_s": [
+     30.000000000000004,
+     2400.0000000000005
+    ]
+   },
+   "meta": {
+    "params": 1355,
+    "n_state": 73,
+    "best_epoch": 799,
+    "epochs_run": 800,
+    "train_time_s": 1333.2617100999996
+   }
+  }
+ },
+ "folder_problems": {},
+ "published": [
+  {
+   "fold": "C",
+   "metric": "pm_mse",
+   "comparator": "GRU and TNN (dissertation, both 2.2)",
+   "P": 2.2,
+   "p": null
+  },
+  {
+   "fold": "C",
+   "metric": "pm_linf",
+   "comparator": "GRU (dissertation)",
+   "P": 4.1,
+   "p": null
+  },
+  {
+   "fold": "C",
+   "metric": "t4_mse",
+   "comparator": "GRU (dissertation)",
+   "P": 1.15,
+   "p": null
+  },
+  {
+   "fold": "C",
+   "metric": "t4_linf",
+   "comparator": "GRU (dissertation)",
+   "P": 5.46,
+   "p": null
+  },
+  {
+   "fold": "A_prime",
+   "metric": "pm_mse",
+   "comparator": "OLTEM (table value, text 3.63)",
+   "P": 3.77,
+   "p": null
+  },
+  {
+   "fold": "A_prime",
+   "metric": "pm_linf",
+   "comparator": "OLTEM (table value, text 5.83)",
+   "P": 5.7,
+   "p": null
+  },
+  {
+   "fold": "A_prime",
+   "metric": "t4_mse",
+   "comparator": "OLS, loss features",
+   "P": 2.68,
+   "p": null
+  },
+  {
+   "fold": "A_prime",
+   "metric": "t4_linf",
+   "comparator": "TNN small",
+   "P": 5.84,
+   "p": null
+  },
+  {
+   "fold": "B_prime",
+   "metric": "t4_mse",
+   "comparator": "pfNDM",
+   "P": 0.903,
+   "p": 0.13
+  },
+  {
+   "fold": "B_prime",
+   "metric": "t4_linf",
+   "comparator": "complexNDM",
+   "P": 5.63,
+   "p": 0.63
+  }
+ ],
+ "cells": [
+  {
+   "id": "sota.C.f0-rest.pm_mse",
+   "table": "tab:sota",
+   "fold": "C",
+   "start": "f0-rest",
+   "metric": "pm_mse",
+   "kind": "mean_sd",
+   "submitted": "0.50 +- 0.06",
+   "submitted_bold": true,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 0.4939722314681981,
+    "sd": 0.051585172120668335,
+    "per_seed": [
+     0.5085577609994295,
+     0.5485825499884628,
+     0.42477638341670193
+    ]
+   },
+   "printed": "0.49 +- 0.05",
+   "source": {
+    "file": "reports/step17_size_ladder.json",
+    "keys": [
+     "folds.C.rungs.default.per_seed[f0-rest].pooled_mse"
+    ],
+    "function": "scripts/17_size_ladder.py read -> thermal.eval.size_ladder.read (ensemble.headline_row, split test); seeds by 11_start_rule.ms (ddof 0)"
+   },
+   "bold": true
+  },
+  {
+   "id": "sota.C.lsq.pm_mse",
+   "table": "tab:sota",
+   "fold": "C",
+   "start": "lsq",
+   "metric": "pm_mse",
+   "kind": "mean_ci",
+   "submitted": "0.80 [0.66, 0.94]",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 0.811662388383206,
+    "lo": 0.6425484265513876,
+    "hi": 0.9807763502150245,
+    "per_seed": [
+     0.8722842499308788,
+     0.8246907312572622,
+     0.7380121839614773
+    ]
+   },
+   "printed": "0.81 [0.64, 0.98]",
+   "source": {
+    "root": "reports/runs",
+    "folders": [
+     "sfan__v3d-rpos__C__oracle__dg-slew1__s0",
+     "sfan__v3d-rpos__C__oracle__dg-slew1__s1",
+     "sfan__v3d-rpos__C__oracle__dg-slew1__s2"
+    ],
+    "rate": "2 Hz",
+    "target": "pm",
+    "key": "pooled_mse",
+    "function": "preds.npz -> ensemble.load_preds, 09_collect_results._rate, ensemble.error_stats, ensemble.pooled, ensemble.seed_ci: the body of 09_collect_results.stats_section"
+   },
+   "bold": false
+  },
+  {
+   "id": "sota.C.f0-rest.pm_linf",
+   "table": "tab:sota",
+   "fold": "C",
+   "start": "f0-rest",
+   "metric": "pm_linf",
+   "kind": "mean_sd",
+   "submitted": "3.30 +- 0.11",
+   "submitted_bold": true,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 3.253936767578125,
+    "sd": 0.23092241242839623,
+    "per_seed": [
+     3.3405303955078125,
+     3.48333740234375,
+     2.9379425048828125
+    ]
+   },
+   "printed": "3.25 +- 0.23",
+   "source": {
+    "file": "reports/step17_size_ladder.json",
+    "keys": [
+     "folds.C.rungs.default.per_seed[f0-rest].linf_max"
+    ],
+    "function": "scripts/17_size_ladder.py read -> thermal.eval.size_ladder.read (ensemble.headline_row, split test); seeds by 11_start_rule.ms (ddof 0)"
+   },
+   "bold": true
+  },
+  {
+   "id": "sota.C.lsq.pm_linf",
+   "table": "tab:sota",
+   "fold": "C",
+   "start": "lsq",
+   "metric": "pm_linf",
+   "kind": "mean_ci",
+   "submitted": "7.11 [4.12, 10.11]",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 7.021074930826823,
+    "lo": 3.1019169045536885,
+    "hi": 10.940232957099958,
+    "per_seed": [
+     8.231250762939453,
+     5.236724853515625,
+     7.595249176025391
+    ]
+   },
+   "printed": "7.02 [3.10, 10.94]",
+   "source": {
+    "root": "reports/runs",
+    "folders": [
+     "sfan__v3d-rpos__C__oracle__dg-slew1__s0",
+     "sfan__v3d-rpos__C__oracle__dg-slew1__s1",
+     "sfan__v3d-rpos__C__oracle__dg-slew1__s2"
+    ],
+    "rate": "2 Hz",
+    "target": "pm",
+    "key": "linf",
+    "function": "preds.npz -> ensemble.load_preds, 09_collect_results._rate, ensemble.error_stats, ensemble.pooled, ensemble.seed_ci: the body of 09_collect_results.stats_section"
+   },
+   "bold": false
+  },
+  {
+   "id": "sota.C.f0-rest.t4_mse",
+   "table": "tab:sota",
+   "fold": "C",
+   "start": "f0-rest",
+   "metric": "t4_mse",
+   "kind": "mean_sd",
+   "submitted": "0.58 +- 0.05",
+   "submitted_bold": true,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 0.5791156961442097,
+    "sd": 0.04660488213070423,
+    "per_seed": [
+     0.5208284973921367,
+     0.6349046404017167,
+     0.5816139506387755
+    ]
+   },
+   "printed": "0.58 +- 0.05",
+   "source": {
+    "file": "reports/step17_size_ladder.json",
+    "keys": [
+     "folds.C.rungs.default.per_seed[f0-rest].t4_pooled_mse"
+    ],
+    "function": "scripts/17_size_ladder.py read -> thermal.eval.size_ladder.read (ensemble.headline_row, split test); seeds by 11_start_rule.ms (ddof 0)"
+   },
+   "bold": true
+  },
+  {
+   "id": "sota.C.lsq.t4_mse",
+   "table": "tab:sota",
+   "fold": "C",
+   "start": "lsq",
+   "metric": "t4_mse",
+   "kind": "mean_ci",
+   "submitted": "0.69 [0.52, 0.86]",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 0.6870676214578239,
+    "lo": 0.5263388936692115,
+    "hi": 0.8477963492464362,
+    "per_seed": [
+     0.6300060683459764,
+     0.7573636437712792,
+     0.6738331522562162
+    ]
+   },
+   "printed": "0.69 [0.53, 0.85]",
+   "source": {
+    "root": "reports/runs",
+    "folders": [
+     "sfan__v3d-rpos__C__oracle__dg-slew1__s0",
+     "sfan__v3d-rpos__C__oracle__dg-slew1__s1",
+     "sfan__v3d-rpos__C__oracle__dg-slew1__s2"
+    ],
+    "rate": "2 Hz",
+    "target": "t4",
+    "key": "pooled_mse",
+    "function": "preds.npz -> ensemble.load_preds, 09_collect_results._rate, ensemble.error_stats, ensemble.pooled, ensemble.seed_ci: the body of 09_collect_results.stats_section"
+   },
+   "bold": false
+  },
+  {
+   "id": "sota.C.f0-rest.t4_linf",
+   "table": "tab:sota",
+   "fold": "C",
+   "start": "f0-rest",
+   "metric": "t4_linf",
+   "kind": "mean_sd",
+   "submitted": "5.02 +- 0.29",
+   "submitted_bold": true,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 5.050577799479167,
+    "sd": 0.4230569382478166,
+    "per_seed": [
+     4.732982635498047,
+     5.6484832763671875,
+     4.770267486572266
+    ]
+   },
+   "printed": "5.05 +- 0.42",
+   "source": {
+    "file": "reports/step17_size_ladder.json",
+    "keys": [
+     "folds.C.rungs.default.per_seed[f0-rest].t4_linf_max"
+    ],
+    "function": "scripts/17_size_ladder.py read -> thermal.eval.size_ladder.read (ensemble.headline_row, split test); seeds by 11_start_rule.ms (ddof 0)"
+   },
+   "bold": false
+  },
+  {
+   "id": "sota.C.lsq.t4_linf",
+   "table": "tab:sota",
+   "fold": "C",
+   "start": "lsq",
+   "metric": "t4_linf",
+   "kind": "mean_ci",
+   "submitted": "7.14 [4.26, 10.03]",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 7.469868977864583,
+    "lo": 5.405066897938058,
+    "hi": 9.534671057791108,
+    "per_seed": [
+     8.231250762939453,
+     6.583106994628906,
+     7.595249176025391
+    ]
+   },
+   "printed": "7.47 [5.41, 9.53]",
+   "source": {
+    "root": "reports/runs",
+    "folders": [
+     "sfan__v3d-rpos__C__oracle__dg-slew1__s0",
+     "sfan__v3d-rpos__C__oracle__dg-slew1__s1",
+     "sfan__v3d-rpos__C__oracle__dg-slew1__s2"
+    ],
+    "rate": "2 Hz",
+    "target": "t4",
+    "key": "linf",
+    "function": "preds.npz -> ensemble.load_preds, 09_collect_results._rate, ensemble.error_stats, ensemble.pooled, ensemble.seed_ci: the body of 09_collect_results.stats_section"
+   },
+   "bold": false
+  },
+  {
+   "id": "sota.A_prime.f0-rest.pm_mse",
+   "table": "tab:sota",
+   "fold": "A_prime",
+   "start": "f0-rest",
+   "metric": "pm_mse",
+   "kind": "mean_sd",
+   "submitted": "1.02 +- 0.07",
+   "submitted_bold": true,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 1.0684371519766607,
+    "sd": 0.04755916250260117,
+    "per_seed": [
+     1.0560394142861014,
+     1.017386278621295,
+     1.131885763022585
+    ]
+   },
+   "printed": "1.07 +- 0.05",
+   "source": {
+    "file": "reports/step17_size_ladder.json",
+    "keys": [
+     "folds.A_prime.rungs.default.per_seed[f0-rest].pooled_mse"
+    ],
+    "function": "scripts/17_size_ladder.py read -> thermal.eval.size_ladder.read (ensemble.headline_row, split test); seeds by 11_start_rule.ms (ddof 0)"
+   },
+   "bold": true
+  },
+  {
+   "id": "sota.A_prime.lsq.pm_mse",
+   "table": "tab:sota",
+   "fold": "A_prime",
+   "start": "lsq",
+   "metric": "pm_mse",
+   "kind": "mean_ci",
+   "submitted": "0.99 [0.79, 1.19]",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 1.03142234812294,
+    "lo": 0.8619397624671346,
+    "hi": 1.2009049337787456,
+    "per_seed": [
+     1.0215899300685287,
+     0.9686460975000737,
+     1.104031016800218
+    ]
+   },
+   "printed": "1.03 [0.86, 1.20]",
+   "source": {
+    "root": "reports/runs_minep800",
+    "folders": [
+     "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s0",
+     "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s1",
+     "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s2"
+    ],
+    "rate": "2 Hz",
+    "target": "pm",
+    "key": "pooled_mse",
+    "function": "preds.npz -> ensemble.load_preds, 09_collect_results._rate, ensemble.error_stats, ensemble.pooled, ensemble.seed_ci: the body of 09_collect_results.stats_section"
+   },
+   "bold": false
+  },
+  {
+   "id": "sota.A_prime.f0-rest.pm_linf",
+   "table": "tab:sota",
+   "fold": "A_prime",
+   "start": "f0-rest",
+   "metric": "pm_linf",
+   "kind": "mean_sd",
+   "submitted": "5.67 +- 0.19",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 5.520149230957031,
+    "sd": 0.15160691136608553,
+    "per_seed": [
+     5.345130920410156,
+     5.500404357910156,
+     5.714912414550781
+    ]
+   },
+   "printed": "5.52 +- 0.15",
+   "source": {
+    "file": "reports/step17_size_ladder.json",
+    "keys": [
+     "folds.A_prime.rungs.default.per_seed[f0-rest].linf_max"
+    ],
+    "function": "scripts/17_size_ladder.py read -> thermal.eval.size_ladder.read (ensemble.headline_row, split test); seeds by 11_start_rule.ms (ddof 0)"
+   },
+   "bold": true
+  },
+  {
+   "id": "sota.A_prime.lsq.pm_linf",
+   "table": "tab:sota",
+   "fold": "A_prime",
+   "start": "lsq",
+   "metric": "pm_linf",
+   "kind": "mean_ci",
+   "submitted": "5.65 [5.07, 6.23]",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 5.5064341227213545,
+    "lo": 5.0422081138163275,
+    "hi": 5.970660131626381,
+    "per_seed": [
+     5.3210296630859375,
+     5.5035247802734375,
+     5.6947479248046875
+    ]
+   },
+   "printed": "5.51 [5.04, 5.97]",
+   "source": {
+    "root": "reports/runs_minep800",
+    "folders": [
+     "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s0",
+     "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s1",
+     "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s2"
+    ],
+    "rate": "2 Hz",
+    "target": "pm",
+    "key": "linf",
+    "function": "preds.npz -> ensemble.load_preds, 09_collect_results._rate, ensemble.error_stats, ensemble.pooled, ensemble.seed_ci: the body of 09_collect_results.stats_section"
+   },
+   "bold": false
+  },
+  {
+   "id": "sota.A_prime.f0-rest.t4_mse",
+   "table": "tab:sota",
+   "fold": "A_prime",
+   "start": "f0-rest",
+   "metric": "t4_mse",
+   "kind": "mean_sd",
+   "submitted": "0.94 +- 0.04",
+   "submitted_bold": true,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 0.9504526355105757,
+    "sd": 0.03960121931910001,
+    "per_seed": [
+     0.8955125269911195,
+     0.9873340241200106,
+     0.9685113554205971
+    ]
+   },
+   "printed": "0.95 +- 0.04",
+   "source": {
+    "file": "reports/step17_size_ladder.json",
+    "keys": [
+     "folds.A_prime.rungs.default.per_seed[f0-rest].t4_pooled_mse"
+    ],
+    "function": "scripts/17_size_ladder.py read -> thermal.eval.size_ladder.read (ensemble.headline_row, split test); seeds by 11_start_rule.ms (ddof 0)"
+   },
+   "bold": true
+  },
+  {
+   "id": "sota.A_prime.lsq.t4_mse",
+   "table": "tab:sota",
+   "fold": "A_prime",
+   "start": "lsq",
+   "metric": "t4_mse",
+   "kind": "mean_ci",
+   "submitted": "0.95 [0.83, 1.07]",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 0.9563969390286281,
+    "lo": 0.8476850799268502,
+    "hi": 1.0651087981304062,
+    "per_seed": [
+     0.9058976476769425,
+     0.9800607340221948,
+     0.9832324353867472
+    ]
+   },
+   "printed": "0.96 [0.85, 1.07]",
+   "source": {
+    "root": "reports/runs_minep800",
+    "folders": [
+     "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s0",
+     "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s1",
+     "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s2"
+    ],
+    "rate": "2 Hz",
+    "target": "t4",
+    "key": "pooled_mse",
+    "function": "preds.npz -> ensemble.load_preds, 09_collect_results._rate, ensemble.error_stats, ensemble.pooled, ensemble.seed_ci: the body of 09_collect_results.stats_section"
+   },
+   "bold": false
+  },
+  {
+   "id": "sota.A_prime.f0-rest.t4_linf",
+   "table": "tab:sota",
+   "fold": "A_prime",
+   "start": "f0-rest",
+   "metric": "t4_linf",
+   "kind": "mean_sd",
+   "submitted": "5.67 +- 0.19",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 5.553109486897786,
+    "sd": 0.19492639963713712,
+    "per_seed": [
+     5.345130920410156,
+     5.500404357910156,
+     5.813793182373047
+    ]
+   },
+   "printed": "5.55 +- 0.19",
+   "source": {
+    "file": "reports/step17_size_ladder.json",
+    "keys": [
+     "folds.A_prime.rungs.default.per_seed[f0-rest].t4_linf_max"
+    ],
+    "function": "scripts/17_size_ladder.py read -> thermal.eval.size_ladder.read (ensemble.headline_row, split test); seeds by 11_start_rule.ms (ddof 0)"
+   },
+   "bold": true
+  },
+  {
+   "id": "sota.A_prime.lsq.t4_linf",
+   "table": "tab:sota",
+   "fold": "A_prime",
+   "start": "lsq",
+   "metric": "t4_linf",
+   "kind": "mean_ci",
+   "submitted": "5.65 [5.07, 6.23]",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 5.558035532633464,
+    "lo": 4.891181857536858,
+    "hi": 6.22488920773007,
+    "per_seed": [
+     5.3210296630859375,
+     5.5035247802734375,
+     5.849552154541016
+    ]
+   },
+   "printed": "5.56 [4.89, 6.22]",
+   "source": {
+    "root": "reports/runs_minep800",
+    "folders": [
+     "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s0",
+     "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s1",
+     "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s2"
+    ],
+    "rate": "2 Hz",
+    "target": "t4",
+    "key": "linf",
+    "function": "preds.npz -> ensemble.load_preds, 09_collect_results._rate, ensemble.error_stats, ensemble.pooled, ensemble.seed_ci: the body of 09_collect_results.stats_section"
+   },
+   "bold": false
+  },
+  {
+   "id": "sota.B_prime.f0-rest.t4_mse",
+   "table": "tab:sota",
+   "fold": "B_prime",
+   "start": "f0-rest",
+   "metric": "t4_mse",
+   "kind": "mean_sd",
+   "submitted": "0.810 +- 0.019",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 0.8076767598489711,
+    "sd": 0.013013436445693239,
+    "per_seed": [
+     0.7916728583225201,
+     0.8078091080721768,
+     0.8235483131522167
+    ]
+   },
+   "printed": "0.808 +- 0.013",
+   "source": {
+    "file": "reports/step25_headline_bprime.json",
+    "keys": [
+     "t4_mse_025hz"
+    ],
+    "function": "scripts/25_headline_bprime_read.py read (ensemble.headline_row, splits test and test@0.25Hz); seeds by 11_start_rule.ms (ddof 0)"
+   },
+   "bold": false
+  },
+  {
+   "id": "sota.B_prime.lsq.t4_mse",
+   "table": "tab:sota",
+   "fold": "B_prime",
+   "start": "lsq",
+   "metric": "t4_mse",
+   "kind": "mean_ci",
+   "submitted": "0.773 [0.733, 0.814]",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 0.7762255204096135,
+    "lo": 0.7579304880991203,
+    "hi": 0.7945205527201066,
+    "per_seed": [
+     0.7677215164959131,
+     0.7804482528957858,
+     0.7805067918371414
+    ]
+   },
+   "printed": "0.776 [0.758, 0.795]",
+   "source": {
+    "root": "reports/runs_minep800",
+    "folders": [
+     "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s0",
+     "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s1",
+     "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s2"
+    ],
+    "rate": "0.25 Hz block",
+    "target": "t4",
+    "key": "pooled_mse",
+    "function": "preds.npz -> ensemble.load_preds, 09_collect_results._rate, ensemble.error_stats, ensemble.pooled, ensemble.seed_ci: the body of 09_collect_results.stats_section"
+   },
+   "bold": false
+  },
+  {
+   "id": "sota.B_prime.f0-rest.t4_linf",
+   "table": "tab:sota",
+   "fold": "B_prime",
+   "start": "f0-rest",
+   "metric": "t4_linf",
+   "kind": "mean_sd",
+   "submitted": "4.69 +- 0.25",
+   "submitted_bold": true,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 4.80131721496582,
+    "sd": 0.20410187915982725,
+    "per_seed": [
+     4.6108245849609375,
+     4.708758354187012,
+     5.084368705749512
+    ]
+   },
+   "printed": "4.80 +- 0.20",
+   "source": {
+    "file": "reports/step25_headline_bprime.json",
+    "keys": [
+     "t4_linf_025hz"
+    ],
+    "function": "scripts/25_headline_bprime_read.py read (ensemble.headline_row, splits test and test@0.25Hz); seeds by 11_start_rule.ms (ddof 0)"
+   },
+   "bold": true
+  },
+  {
+   "id": "sota.B_prime.lsq.t4_linf",
+   "table": "tab:sota",
+   "fold": "B_prime",
+   "start": "lsq",
+   "metric": "t4_linf",
+   "kind": "mean_ci",
+   "submitted": "4.69 [3.92, 5.46]",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 4.800641059875488,
+    "lo": 4.181198381078272,
+    "hi": 5.420083738672704,
+    "per_seed": [
+     4.610445976257324,
+     4.708523750305176,
+     5.082953453063965
+    ]
+   },
+   "printed": "4.80 [4.18, 5.42]",
+   "source": {
+    "root": "reports/runs_minep800",
+    "folders": [
+     "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s0",
+     "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s1",
+     "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s2"
+    ],
+    "rate": "0.25 Hz block",
+    "target": "t4",
+    "key": "linf",
+    "function": "preds.npz -> ensemble.load_preds, 09_collect_results._rate, ensemble.error_stats, ensemble.pooled, ensemble.seed_ci: the body of 09_collect_results.stats_section"
+   },
+   "bold": false
+  },
+  {
+   "id": "sota.B_prime.f0-rest.window",
+   "table": "tab:sota",
+   "fold": "B_prime",
+   "start": "f0-rest",
+   "metric": "window",
+   "kind": "window",
+   "submitted": "0.798 +- 0.045 / 7.12 +- 0.26",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mse": {
+     "values": [
+      0.7137720025856299,
+      0.8933289570187403,
+      0.8812861063513349
+     ],
+     "mean": 0.8294623553185684,
+     "sd": 0.08195303878707264
+    },
+    "linf": {
+     "values": [
+      6.573215484619141,
+      6.440625190734863,
+      7.70035457611084
+     ],
+     "mean": 6.904731750488281,
+     "sd": 0.5651883503144759
+    }
+   },
+   "printed": "0.829 +- 0.082 / 6.90 +- 0.57",
+   "source": {
+    "file": "reports/step25_headline_bprime.json",
+    "keys": [
+     "win_f0rest_mse_4t",
+     "win_f0rest_linf_4t"
+    ],
+    "function": "scripts/25_headline_bprime_read.py read, window_seed (11_start_rule.window_session, 09_pfndm_protocol.pooled_metrics); seeds by 11_start_rule.ms (ddof 0)"
+   },
+   "bold": false
+  },
+  {
+   "id": "sota.B_prime.lsq.window",
+   "table": "tab:sota",
+   "fold": "B_prime",
+   "start": "lsq",
+   "metric": "window",
+   "kind": "window",
+   "submitted": "0.756 +- 0.018 / 4.69 +- 0.25",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mse": {
+     "values": [
+      0.7508024961503563,
+      0.7603945687609811,
+      0.7711809663008438
+     ],
+     "mean": 0.760792677070727,
+     "sd": 0.008324236865454734
+    },
+    "linf": {
+     "values": [
+      4.610445976257324,
+      4.708523750305176,
+      5.082953453063965
+     ],
+     "mean": 4.800641059875488,
+     "sd": 0.20360096259006094
+    }
+   },
+   "printed": "0.761 +- 0.008 / 4.80 +- 0.20",
+   "source": {
+    "file": "reports/step25_headline_bprime.json",
+    "keys": [
+     "win_free_mse_4t",
+     "win_free_linf_4t"
+    ],
+    "function": "scripts/25_headline_bprime_read.py read, window_seed (11_start_rule.window_session, 09_pfndm_protocol.pooled_metrics); seeds by 11_start_rule.ms (ddof 0)"
+   },
+   "bold": false
+  },
+  {
+   "id": "noteb.C.pm_mse",
+   "table": "tab:sota note b",
+   "fold": "C",
+   "start": "lsq",
+   "metric": "pm_mse",
+   "kind": "bootstrap",
+   "submitted": "0.46--1.07",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "lo": 0.4494242221574583,
+    "hi": 1.107090469554901,
+    "n_boot": 20000,
+    "n_sessions": 5
+   },
+   "printed": "0.45--1.11",
+   "source": {
+    "root": "reports/runs",
+    "folders": [
+     "sfan__v3d-rpos__C__oracle__dg-slew1__s0",
+     "sfan__v3d-rpos__C__oracle__dg-slew1__s1",
+     "sfan__v3d-rpos__C__oracle__dg-slew1__s2"
+    ],
+    "rate": "2 Hz",
+    "target": "pm",
+    "key": "pooled_mse",
+    "function": "preds.npz -> ensemble.load_preds, 09_collect_results._rate, ensemble.error_stats, ensemble.pooled, ensemble.seed_averaged, ensemble.session_bootstrap (20,000 draws, seed 0): the body of 09_collect_results.stats_section"
+   },
+   "bold": false
+  },
+  {
+   "id": "noteb.C.t4_mse",
+   "table": "tab:sota note b",
+   "fold": "C",
+   "start": "lsq",
+   "metric": "t4_mse",
+   "kind": "bootstrap",
+   "submitted": "0.58--0.79",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "lo": 0.5629665262120459,
+    "hi": 0.7979563289033245,
+    "n_boot": 20000,
+    "n_sessions": 5
+   },
+   "printed": "0.56--0.80",
+   "source": {
+    "root": "reports/runs",
+    "folders": [
+     "sfan__v3d-rpos__C__oracle__dg-slew1__s0",
+     "sfan__v3d-rpos__C__oracle__dg-slew1__s1",
+     "sfan__v3d-rpos__C__oracle__dg-slew1__s2"
+    ],
+    "rate": "2 Hz",
+    "target": "t4",
+    "key": "pooled_mse",
+    "function": "preds.npz -> ensemble.load_preds, 09_collect_results._rate, ensemble.error_stats, ensemble.pooled, ensemble.seed_averaged, ensemble.session_bootstrap (20,000 draws, seed 0): the body of 09_collect_results.stats_section"
+   },
+   "bold": false
+  },
+  {
+   "id": "noteb.A_prime.pm_mse",
+   "table": "tab:sota note b",
+   "fold": "A_prime",
+   "start": "lsq",
+   "metric": "pm_mse",
+   "kind": "bootstrap",
+   "submitted": "0.42--1.82",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "lo": 0.47080951021531303,
+    "hi": 1.8583263468714408,
+    "n_boot": 20000,
+    "n_sessions": 3
+   },
+   "printed": "0.47--1.86",
+   "source": {
+    "root": "reports/runs_minep800",
+    "folders": [
+     "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s0",
+     "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s1",
+     "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s2"
+    ],
+    "rate": "2 Hz",
+    "target": "pm",
+    "key": "pooled_mse",
+    "function": "preds.npz -> ensemble.load_preds, 09_collect_results._rate, ensemble.error_stats, ensemble.pooled, ensemble.seed_averaged, ensemble.session_bootstrap (20,000 draws, seed 0): the body of 09_collect_results.stats_section"
+   },
+   "bold": false
+  },
+  {
+   "id": "noteb.A_prime.t4_mse",
+   "table": "tab:sota note b",
+   "fold": "A_prime",
+   "start": "lsq",
+   "metric": "t4_mse",
+   "kind": "bootstrap",
+   "submitted": "0.64--1.35",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "lo": 0.6506570734050198,
+    "hi": 1.3449889324255162,
+    "n_boot": 20000,
+    "n_sessions": 3
+   },
+   "printed": "0.65--1.34",
+   "source": {
+    "root": "reports/runs_minep800",
+    "folders": [
+     "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s0",
+     "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s1",
+     "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s2"
+    ],
+    "rate": "2 Hz",
+    "target": "t4",
+    "key": "pooled_mse",
+    "function": "preds.npz -> ensemble.load_preds, 09_collect_results._rate, ensemble.error_stats, ensemble.pooled, ensemble.seed_averaged, ensemble.session_bootstrap (20,000 draws, seed 0): the body of 09_collect_results.stats_section"
+   },
+   "bold": false
+  },
+  {
+   "id": "noteb.B_prime.t4_mse",
+   "table": "tab:sota note b",
+   "fold": "B_prime",
+   "start": "lsq",
+   "metric": "t4_mse",
+   "kind": "bootstrap",
+   "submitted": "0.713--0.931",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "lo": 0.7198865029581071,
+    "hi": 0.9238797131133261,
+    "n_boot": 20000,
+    "n_sessions": 2
+   },
+   "printed": "0.720--0.924",
+   "source": {
+    "root": "reports/runs_minep800",
+    "folders": [
+     "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s0",
+     "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s1",
+     "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s2"
+    ],
+    "rate": "0.25 Hz block",
+    "target": "t4",
+    "key": "pooled_mse",
+    "function": "preds.npz -> ensemble.load_preds, 09_collect_results._rate, ensemble.error_stats, ensemble.pooled, ensemble.seed_averaged, ensemble.session_bootstrap (20,000 draws, seed 0): the body of 09_collect_results.stats_section"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.f0-rest.pm_mse.C",
+   "table": "tab:rules",
+   "fold": "C",
+   "start": "f0-rest",
+   "metric": "pm_mse",
+   "kind": "mean_sd",
+   "submitted": "0.50 +- 0.06",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 0.4939722314681981,
+    "sd": 0.051585172120668335,
+    "per_seed": [
+     0.5085577609994295,
+     0.5485825499884628,
+     0.42477638341670193
+    ]
+   },
+   "printed": "0.49 +- 0.05",
+   "source": {
+    "file": "reports/step17_size_ladder.json",
+    "keys": [
+     "folds.C.rungs.default.per_seed[f0-rest].pooled_mse"
+    ],
+    "function": "scripts/17_size_ladder.py read -> thermal.eval.size_ladder.read (ensemble.headline_row, split test); seeds by 11_start_rule.ms (ddof 0)"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.f0-rest.pm_mse.A_prime",
+   "table": "tab:rules",
+   "fold": "A_prime",
+   "start": "f0-rest",
+   "metric": "pm_mse",
+   "kind": "mean_sd",
+   "submitted": "1.02 +- 0.07",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 1.0684371519766607,
+    "sd": 0.04755916250260117,
+    "per_seed": [
+     1.0560394142861014,
+     1.017386278621295,
+     1.131885763022585
+    ]
+   },
+   "printed": "1.07 +- 0.05",
+   "source": {
+    "file": "reports/step17_size_ladder.json",
+    "keys": [
+     "folds.A_prime.rungs.default.per_seed[f0-rest].pooled_mse"
+    ],
+    "function": "scripts/17_size_ladder.py read -> thermal.eval.size_ladder.read (ensemble.headline_row, split test); seeds by 11_start_rule.ms (ddof 0)"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.f0-rest.pm_mse.B_prime",
+   "table": "tab:rules",
+   "fold": "B_prime",
+   "start": "f0-rest",
+   "metric": "pm_mse",
+   "kind": "mean_sd",
+   "submitted": "0.74 +- 0.08",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 0.7638994201492734,
+    "sd": 0.09246204486851427,
+    "per_seed": [
+     0.664621908009666,
+     0.7398372515340481,
+     0.887239100904106
+    ]
+   },
+   "printed": "0.76 +- 0.09",
+   "source": {
+    "file": "reports/step25_headline_bprime.json",
+    "keys": [
+     "pm_mse_2hz"
+    ],
+    "function": "scripts/25_headline_bprime_read.py read (ensemble.headline_row, splits test and test@0.25Hz); seeds by 11_start_rule.ms (ddof 0)"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.f0-rest.pm_linf.C",
+   "table": "tab:rules",
+   "fold": "C",
+   "start": "f0-rest",
+   "metric": "pm_linf",
+   "kind": "mean_sd",
+   "submitted": "3.30 +- 0.11",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 3.253936767578125,
+    "sd": 0.23092241242839623,
+    "per_seed": [
+     3.3405303955078125,
+     3.48333740234375,
+     2.9379425048828125
+    ]
+   },
+   "printed": "3.25 +- 0.23",
+   "source": {
+    "file": "reports/step17_size_ladder.json",
+    "keys": [
+     "folds.C.rungs.default.per_seed[f0-rest].linf_max"
+    ],
+    "function": "scripts/17_size_ladder.py read -> thermal.eval.size_ladder.read (ensemble.headline_row, split test); seeds by 11_start_rule.ms (ddof 0)"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.f0-rest.pm_linf.A_prime",
+   "table": "tab:rules",
+   "fold": "A_prime",
+   "start": "f0-rest",
+   "metric": "pm_linf",
+   "kind": "mean_sd",
+   "submitted": "5.67 +- 0.19",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 5.520149230957031,
+    "sd": 0.15160691136608553,
+    "per_seed": [
+     5.345130920410156,
+     5.500404357910156,
+     5.714912414550781
+    ]
+   },
+   "printed": "5.52 +- 0.15",
+   "source": {
+    "file": "reports/step17_size_ladder.json",
+    "keys": [
+     "folds.A_prime.rungs.default.per_seed[f0-rest].linf_max"
+    ],
+    "function": "scripts/17_size_ladder.py read -> thermal.eval.size_ladder.read (ensemble.headline_row, split test); seeds by 11_start_rule.ms (ddof 0)"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.f0-rest.pm_linf.B_prime",
+   "table": "tab:rules",
+   "fold": "B_prime",
+   "start": "f0-rest",
+   "metric": "pm_linf",
+   "kind": "mean_sd",
+   "submitted": "4.28 +- 0.17",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 4.395023345947266,
+    "sd": 0.08777354331909228,
+    "per_seed": [
+     4.469715118408203,
+     4.443538665771484,
+     4.271816253662109
+    ]
+   },
+   "printed": "4.40 +- 0.09",
+   "source": {
+    "file": "reports/step25_headline_bprime.json",
+    "keys": [
+     "pm_linf_2hz"
+    ],
+    "function": "scripts/25_headline_bprime_read.py read (ensemble.headline_row, splits test and test@0.25Hz); seeds by 11_start_rule.ms (ddof 0)"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.f0-rest.t4_mse.C",
+   "table": "tab:rules",
+   "fold": "C",
+   "start": "f0-rest",
+   "metric": "t4_mse",
+   "kind": "mean_sd",
+   "submitted": "0.58 +- 0.05",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 0.5791156961442097,
+    "sd": 0.04660488213070423,
+    "per_seed": [
+     0.5208284973921367,
+     0.6349046404017167,
+     0.5816139506387755
+    ]
+   },
+   "printed": "0.58 +- 0.05",
+   "source": {
+    "file": "reports/step17_size_ladder.json",
+    "keys": [
+     "folds.C.rungs.default.per_seed[f0-rest].t4_pooled_mse"
+    ],
+    "function": "scripts/17_size_ladder.py read -> thermal.eval.size_ladder.read (ensemble.headline_row, split test); seeds by 11_start_rule.ms (ddof 0)"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.f0-rest.t4_mse.A_prime",
+   "table": "tab:rules",
+   "fold": "A_prime",
+   "start": "f0-rest",
+   "metric": "t4_mse",
+   "kind": "mean_sd",
+   "submitted": "0.94 +- 0.04",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 0.9504526355105757,
+    "sd": 0.03960121931910001,
+    "per_seed": [
+     0.8955125269911195,
+     0.9873340241200106,
+     0.9685113554205971
+    ]
+   },
+   "printed": "0.95 +- 0.04",
+   "source": {
+    "file": "reports/step17_size_ladder.json",
+    "keys": [
+     "folds.A_prime.rungs.default.per_seed[f0-rest].t4_pooled_mse"
+    ],
+    "function": "scripts/17_size_ladder.py read -> thermal.eval.size_ladder.read (ensemble.headline_row, split test); seeds by 11_start_rule.ms (ddof 0)"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.f0-rest.t4_mse.B_prime",
+   "table": "tab:rules",
+   "fold": "B_prime",
+   "start": "f0-rest",
+   "metric": "t4_mse",
+   "kind": "mean_sd",
+   "submitted": "0.810 +- 0.019",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 0.8076767598489711,
+    "sd": 0.013013436445693239,
+    "per_seed": [
+     0.7916728583225201,
+     0.8078091080721768,
+     0.8235483131522167
+    ]
+   },
+   "printed": "0.808 +- 0.013",
+   "source": {
+    "file": "reports/step25_headline_bprime.json",
+    "keys": [
+     "t4_mse_025hz"
+    ],
+    "function": "scripts/25_headline_bprime_read.py read (ensemble.headline_row, splits test and test@0.25Hz); seeds by 11_start_rule.ms (ddof 0)"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.f0-rest.t4_linf.C",
+   "table": "tab:rules",
+   "fold": "C",
+   "start": "f0-rest",
+   "metric": "t4_linf",
+   "kind": "mean_sd",
+   "submitted": "5.02 +- 0.29",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 5.050577799479167,
+    "sd": 0.4230569382478166,
+    "per_seed": [
+     4.732982635498047,
+     5.6484832763671875,
+     4.770267486572266
+    ]
+   },
+   "printed": "5.05 +- 0.42",
+   "source": {
+    "file": "reports/step17_size_ladder.json",
+    "keys": [
+     "folds.C.rungs.default.per_seed[f0-rest].t4_linf_max"
+    ],
+    "function": "scripts/17_size_ladder.py read -> thermal.eval.size_ladder.read (ensemble.headline_row, split test); seeds by 11_start_rule.ms (ddof 0)"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.f0-rest.t4_linf.A_prime",
+   "table": "tab:rules",
+   "fold": "A_prime",
+   "start": "f0-rest",
+   "metric": "t4_linf",
+   "kind": "mean_sd",
+   "submitted": "5.67 +- 0.19",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 5.553109486897786,
+    "sd": 0.19492639963713712,
+    "per_seed": [
+     5.345130920410156,
+     5.500404357910156,
+     5.813793182373047
+    ]
+   },
+   "printed": "5.55 +- 0.19",
+   "source": {
+    "file": "reports/step17_size_ladder.json",
+    "keys": [
+     "folds.A_prime.rungs.default.per_seed[f0-rest].t4_linf_max"
+    ],
+    "function": "scripts/17_size_ladder.py read -> thermal.eval.size_ladder.read (ensemble.headline_row, split test); seeds by 11_start_rule.ms (ddof 0)"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.f0-rest.t4_linf.B_prime",
+   "table": "tab:rules",
+   "fold": "B_prime",
+   "start": "f0-rest",
+   "metric": "t4_linf",
+   "kind": "mean_sd",
+   "submitted": "4.69 +- 0.25",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 4.80131721496582,
+    "sd": 0.20410187915982725,
+    "per_seed": [
+     4.6108245849609375,
+     4.708758354187012,
+     5.084368705749512
+    ]
+   },
+   "printed": "4.80 +- 0.20",
+   "source": {
+    "file": "reports/step25_headline_bprime.json",
+    "keys": [
+     "t4_linf_025hz"
+    ],
+    "function": "scripts/25_headline_bprime_read.py read (ensemble.headline_row, splits test and test@0.25Hz); seeds by 11_start_rule.ms (ddof 0)"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.lsq.pm_mse.C",
+   "table": "tab:rules",
+   "fold": "C",
+   "start": "lsq",
+   "metric": "pm_mse",
+   "kind": "mean_sd",
+   "submitted": "0.80 +- 0.05",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 0.811662388383206,
+    "sd": 0.05558507121794369,
+    "per_seed": [
+     0.8722842499308788,
+     0.8246907312572622,
+     0.7380121839614773
+    ]
+   },
+   "printed": "0.81 +- 0.06",
+   "source": {
+    "root": "reports/runs",
+    "folders": [
+     "sfan__v3d-rpos__C__oracle__dg-slew1__s0",
+     "sfan__v3d-rpos__C__oracle__dg-slew1__s1",
+     "sfan__v3d-rpos__C__oracle__dg-slew1__s2"
+    ],
+    "split": "test",
+    "field": "pooled_mse",
+    "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.lsq.pm_mse.A_prime",
+   "table": "tab:rules",
+   "fold": "A_prime",
+   "start": "lsq",
+   "metric": "pm_mse",
+   "kind": "mean_sd",
+   "submitted": "0.99 +- 0.07",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 1.03142234812294,
+    "sd": 0.05570623200967847,
+    "per_seed": [
+     1.0215899300685287,
+     0.9686460975000737,
+     1.104031016800218
+    ]
+   },
+   "printed": "1.03 +- 0.06",
+   "source": {
+    "root": "reports/runs_minep800",
+    "folders": [
+     "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s0",
+     "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s1",
+     "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s2"
+    ],
+    "split": "test",
+    "field": "pooled_mse",
+    "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.lsq.pm_mse.B_prime",
+   "table": "tab:rules",
+   "fold": "B_prime",
+   "start": "lsq",
+   "metric": "pm_mse",
+   "kind": "mean_sd",
+   "submitted": "0.77 +- 0.06",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 0.7934247130586153,
+    "sd": 0.06958882560047956,
+    "per_seed": [
+     0.7190627110707497,
+     0.7747789600008533,
+     0.8864324681042431
+    ]
+   },
+   "printed": "0.79 +- 0.07",
+   "source": {
+    "root": "reports/runs_minep800",
+    "folders": [
+     "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s0",
+     "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s1",
+     "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s2"
+    ],
+    "split": "test",
+    "field": "pooled_mse",
+    "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.lsq.pm_linf.C",
+   "table": "tab:rules",
+   "fold": "C",
+   "start": "lsq",
+   "metric": "pm_linf",
+   "kind": "mean_sd",
+   "submitted": "7.11 +- 0.99",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 7.021074930826823,
+    "sd": 1.288164948920145,
+    "per_seed": [
+     8.231250762939453,
+     5.236724853515625,
+     7.595249176025391
+    ]
+   },
+   "printed": "7.02 +- 1.29",
+   "source": {
+    "root": "reports/runs",
+    "folders": [
+     "sfan__v3d-rpos__C__oracle__dg-slew1__s0",
+     "sfan__v3d-rpos__C__oracle__dg-slew1__s1",
+     "sfan__v3d-rpos__C__oracle__dg-slew1__s2"
+    ],
+    "split": "test",
+    "field": "linf_max",
+    "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.lsq.pm_linf.A_prime",
+   "table": "tab:rules",
+   "fold": "A_prime",
+   "start": "lsq",
+   "metric": "pm_linf",
+   "kind": "mean_sd",
+   "submitted": "5.65 +- 0.19",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 5.5064341227213545,
+    "sd": 0.15258371033770385,
+    "per_seed": [
+     5.3210296630859375,
+     5.5035247802734375,
+     5.6947479248046875
+    ]
+   },
+   "printed": "5.51 +- 0.15",
+   "source": {
+    "root": "reports/runs_minep800",
+    "folders": [
+     "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s0",
+     "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s1",
+     "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s2"
+    ],
+    "split": "test",
+    "field": "linf_max",
+    "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.lsq.pm_linf.B_prime",
+   "table": "tab:rules",
+   "fold": "B_prime",
+   "start": "lsq",
+   "metric": "pm_linf",
+   "kind": "mean_sd",
+   "submitted": "4.96 +- 0.22",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 4.960943857828776,
+    "sd": 0.1420111859847621,
+    "per_seed": [
+     4.760337829589844,
+     5.052959442138672,
+     5.0695343017578125
+    ]
+   },
+   "printed": "4.96 +- 0.14",
+   "source": {
+    "root": "reports/runs_minep800",
+    "folders": [
+     "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s0",
+     "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s1",
+     "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s2"
+    ],
+    "split": "test",
+    "field": "linf_max",
+    "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.lsq.t4_mse.C",
+   "table": "tab:rules",
+   "fold": "C",
+   "start": "lsq",
+   "metric": "t4_mse",
+   "kind": "mean_sd",
+   "submitted": "0.69 +- 0.06",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 0.6870676214578239,
+    "sd": 0.0528289780697372,
+    "per_seed": [
+     0.6300060683459762,
+     0.7573636437712792,
+     0.6738331522562163
+    ]
+   },
+   "printed": "0.69 +- 0.05",
+   "source": {
+    "root": "reports/runs",
+    "folders": [
+     "sfan__v3d-rpos__C__oracle__dg-slew1__s0",
+     "sfan__v3d-rpos__C__oracle__dg-slew1__s1",
+     "sfan__v3d-rpos__C__oracle__dg-slew1__s2"
+    ],
+    "split": "test",
+    "field": "t4_pooled_mse",
+    "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.lsq.t4_mse.A_prime",
+   "table": "tab:rules",
+   "fold": "A_prime",
+   "start": "lsq",
+   "metric": "t4_mse",
+   "kind": "mean_sd",
+   "submitted": "0.95 +- 0.04",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 0.9563969390286281,
+    "sd": 0.03573186013119855,
+    "per_seed": [
+     0.9058976476769425,
+     0.9800607340221948,
+     0.9832324353867472
+    ]
+   },
+   "printed": "0.96 +- 0.04",
+   "source": {
+    "root": "reports/runs_minep800",
+    "folders": [
+     "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s0",
+     "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s1",
+     "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s2"
+    ],
+    "split": "test",
+    "field": "t4_pooled_mse",
+    "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.lsq.t4_mse.B_prime",
+   "table": "tab:rules",
+   "fold": "B_prime",
+   "start": "lsq",
+   "metric": "t4_mse",
+   "kind": "mean_sd",
+   "submitted": "0.773 +- 0.013",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 0.7762255204096135,
+    "sd": 0.006013286324192791,
+    "per_seed": [
+     0.7677215164959131,
+     0.7804482528957857,
+     0.7805067918371414
+    ]
+   },
+   "printed": "0.776 +- 0.006",
+   "source": {
+    "root": "reports/runs_minep800",
+    "folders": [
+     "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s0",
+     "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s1",
+     "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s2"
+    ],
+    "split": "test@0.25Hz",
+    "field": "t4_pooled_mse",
+    "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.lsq.t4_linf.C",
+   "table": "tab:rules",
+   "fold": "C",
+   "start": "lsq",
+   "metric": "t4_linf",
+   "kind": "mean_sd",
+   "submitted": "7.14 +- 0.95",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 7.469868977864583,
+    "sd": 0.6786676240121055,
+    "per_seed": [
+     8.231250762939453,
+     6.583106994628906,
+     7.595249176025391
+    ]
+   },
+   "printed": "7.47 +- 0.68",
+   "source": {
+    "root": "reports/runs",
+    "folders": [
+     "sfan__v3d-rpos__C__oracle__dg-slew1__s0",
+     "sfan__v3d-rpos__C__oracle__dg-slew1__s1",
+     "sfan__v3d-rpos__C__oracle__dg-slew1__s2"
+    ],
+    "split": "test",
+    "field": "t4_linf_max",
+    "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.lsq.t4_linf.A_prime",
+   "table": "tab:rules",
+   "fold": "A_prime",
+   "start": "lsq",
+   "metric": "t4_linf",
+   "kind": "mean_sd",
+   "submitted": "5.65 +- 0.19",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 5.558035532633464,
+    "sd": 0.21918420348436432,
+    "per_seed": [
+     5.3210296630859375,
+     5.5035247802734375,
+     5.849552154541016
+    ]
+   },
+   "printed": "5.56 +- 0.22",
+   "source": {
+    "root": "reports/runs_minep800",
+    "folders": [
+     "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s0",
+     "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s1",
+     "sfan__v3d-rpos__A_prime__oracle__dg-slew1__s2"
+    ],
+    "split": "test",
+    "field": "t4_linf_max",
+    "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.lsq.t4_linf.B_prime",
+   "table": "tab:rules",
+   "fold": "B_prime",
+   "start": "lsq",
+   "metric": "t4_linf",
+   "kind": "mean_sd",
+   "submitted": "4.69 +- 0.25",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 4.800641059875488,
+    "sd": 0.20360096259006094,
+    "per_seed": [
+     4.610445976257324,
+     4.708523750305176,
+     5.082953453063965
+    ]
+   },
+   "printed": "4.80 +- 0.20",
+   "source": {
+    "root": "reports/runs_minep800",
+    "folders": [
+     "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s0",
+     "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s1",
+     "sfan__v3d-rpos__B_prime__oracle__dg-slew1__s2"
+    ],
+    "split": "test@0.25Hz",
+    "field": "t4_linf_max",
+    "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.cold.pm_mse.C",
+   "table": "tab:rules",
+   "fold": "C",
+   "start": "cold",
+   "metric": "pm_mse",
+   "kind": "mean_sd",
+   "submitted": "7.88 +- 0.19",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 7.877711836823564,
+    "sd": 0.20079723137302355,
+    "per_seed": [
+     7.660289013318941,
+     8.14461547042975,
+     7.828231026722
+    ]
+   },
+   "printed": "7.88 +- 0.20",
+   "source": {
+    "root": "reports/runs",
+    "folders": [
+     "sfan__v3d-rpos__C__cold__dg-slew1__s0",
+     "sfan__v3d-rpos__C__cold__dg-slew1__s1",
+     "sfan__v3d-rpos__C__cold__dg-slew1__s2"
+    ],
+    "split": "test",
+    "field": "pooled_mse",
+    "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.cold.pm_mse.A_prime",
+   "table": "tab:rules",
+   "fold": "A_prime",
+   "start": "cold",
+   "metric": "pm_mse",
+   "kind": "mean_sd",
+   "submitted": "1.52 +- 0.09",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 1.5989303887929924,
+    "sd": 0.07722442345223439,
+    "per_seed": [
+     1.568636604396045,
+     1.523208516630557,
+     1.7049460453523755
+    ]
+   },
+   "printed": "1.60 +- 0.08",
+   "source": {
+    "root": "reports/runs_minep800",
+    "folders": [
+     "sfan__v3d-rpos__A_prime__cold__dg-slew1__s0",
+     "sfan__v3d-rpos__A_prime__cold__dg-slew1__s1",
+     "sfan__v3d-rpos__A_prime__cold__dg-slew1__s2"
+    ],
+    "split": "test",
+    "field": "pooled_mse",
+    "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.cold.pm_mse.B_prime",
+   "table": "tab:rules",
+   "fold": "B_prime",
+   "start": "cold",
+   "metric": "pm_mse",
+   "kind": "mean_sd",
+   "submitted": "3.12 +- 0.13",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 3.166144781468489,
+    "sd": 0.14695250509889382,
+    "per_seed": [
+     3.0909759370343233,
+     3.0359353070382724,
+     3.371523100332872
+    ]
+   },
+   "printed": "3.17 +- 0.15",
+   "source": {
+    "root": "reports/runs_minep800",
+    "folders": [
+     "sfan__v3d-rpos__B_prime__cold__dg-slew1__s0",
+     "sfan__v3d-rpos__B_prime__cold__dg-slew1__s1",
+     "sfan__v3d-rpos__B_prime__cold__dg-slew1__s2"
+    ],
+    "split": "test",
+    "field": "pooled_mse",
+    "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.cold.pm_linf.C",
+   "table": "tab:rules",
+   "fold": "C",
+   "start": "cold",
+   "metric": "pm_linf",
+   "kind": "mean_sd",
+   "submitted": "30.56 +- 0.05",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 30.52875010172526,
+    "sd": 0.056451256428959276,
+    "per_seed": [
+     30.596527099609375,
+     30.531396865844727,
+     30.45832633972168
+    ]
+   },
+   "printed": "30.53 +- 0.06",
+   "source": {
+    "root": "reports/runs",
+    "folders": [
+     "sfan__v3d-rpos__C__cold__dg-slew1__s0",
+     "sfan__v3d-rpos__C__cold__dg-slew1__s1",
+     "sfan__v3d-rpos__C__cold__dg-slew1__s2"
+    ],
+    "split": "test",
+    "field": "linf_max",
+    "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.cold.pm_linf.A_prime",
+   "table": "tab:rules",
+   "fold": "A_prime",
+   "start": "cold",
+   "metric": "pm_linf",
+   "kind": "mean_sd",
+   "submitted": "9.61 +- 0.32",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 9.672794342041016,
+    "sd": 0.4105927203826292,
+    "per_seed": [
+     9.093673706054688,
+     9.92569351196289,
+     9.999015808105469
+    ]
+   },
+   "printed": "9.67 +- 0.41",
+   "source": {
+    "root": "reports/runs_minep800",
+    "folders": [
+     "sfan__v3d-rpos__A_prime__cold__dg-slew1__s0",
+     "sfan__v3d-rpos__A_prime__cold__dg-slew1__s1",
+     "sfan__v3d-rpos__A_prime__cold__dg-slew1__s2"
+    ],
+    "split": "test",
+    "field": "linf_max",
+    "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.cold.pm_linf.B_prime",
+   "table": "tab:rules",
+   "fold": "B_prime",
+   "start": "cold",
+   "metric": "pm_linf",
+   "kind": "mean_sd",
+   "submitted": "12.08 +- 0.24",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 12.152458190917969,
+    "sd": 0.1706373857985961,
+    "per_seed": [
+     12.393360137939453,
+     12.044269561767578,
+     12.019744873046875
+    ]
+   },
+   "printed": "12.15 +- 0.17",
+   "source": {
+    "root": "reports/runs_minep800",
+    "folders": [
+     "sfan__v3d-rpos__B_prime__cold__dg-slew1__s0",
+     "sfan__v3d-rpos__B_prime__cold__dg-slew1__s1",
+     "sfan__v3d-rpos__B_prime__cold__dg-slew1__s2"
+    ],
+    "split": "test",
+    "field": "linf_max",
+    "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.cold.t4_mse.C",
+   "table": "tab:rules",
+   "fold": "C",
+   "start": "cold",
+   "metric": "t4_mse",
+   "kind": "mean_sd",
+   "submitted": "2.64 +- 0.07",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 2.6370846951954294,
+    "sd": 0.07838162902148578,
+    "per_seed": [
+     2.5396061594299715,
+     2.7315292248196634,
+     2.640118701336654
+    ]
+   },
+   "printed": "2.64 +- 0.08",
+   "source": {
+    "root": "reports/runs",
+    "folders": [
+     "sfan__v3d-rpos__C__cold__dg-slew1__s0",
+     "sfan__v3d-rpos__C__cold__dg-slew1__s1",
+     "sfan__v3d-rpos__C__cold__dg-slew1__s2"
+    ],
+    "split": "test",
+    "field": "t4_pooled_mse",
+    "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.cold.t4_mse.A_prime",
+   "table": "tab:rules",
+   "fold": "A_prime",
+   "start": "cold",
+   "metric": "t4_mse",
+   "kind": "mean_sd",
+   "submitted": "1.20 +- 0.03",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 1.2214107245892756,
+    "sd": 0.01915858286683502,
+    "per_seed": [
+     1.2057664475220529,
+     1.210075112929269,
+     1.2483906133165044
+    ]
+   },
+   "printed": "1.22 +- 0.02",
+   "source": {
+    "root": "reports/runs_minep800",
+    "folders": [
+     "sfan__v3d-rpos__A_prime__cold__dg-slew1__s0",
+     "sfan__v3d-rpos__A_prime__cold__dg-slew1__s1",
+     "sfan__v3d-rpos__A_prime__cold__dg-slew1__s2"
+    ],
+    "split": "test",
+    "field": "t4_pooled_mse",
+    "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.cold.t4_mse.B_prime",
+   "table": "tab:rules",
+   "fold": "B_prime",
+   "start": "cold",
+   "metric": "t4_mse",
+   "kind": "mean_sd",
+   "submitted": "1.46 +- 0.02",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 1.4718088782567846,
+    "sd": 0.01293344646889842,
+    "per_seed": [
+     1.464232497174879,
+     1.4611797218288216,
+     1.4900144157666528
+    ]
+   },
+   "printed": "1.47 +- 0.01",
+   "source": {
+    "root": "reports/runs_minep800",
+    "folders": [
+     "sfan__v3d-rpos__B_prime__cold__dg-slew1__s0",
+     "sfan__v3d-rpos__B_prime__cold__dg-slew1__s1",
+     "sfan__v3d-rpos__B_prime__cold__dg-slew1__s2"
+    ],
+    "split": "test@0.25Hz",
+    "field": "t4_pooled_mse",
+    "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.cold.t4_linf.C",
+   "table": "tab:rules",
+   "fold": "C",
+   "start": "cold",
+   "metric": "t4_linf",
+   "kind": "mean_sd",
+   "submitted": "30.56 +- 0.05",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 30.52875010172526,
+    "sd": 0.056451256428959276,
+    "per_seed": [
+     30.596527099609375,
+     30.531396865844727,
+     30.45832633972168
+    ]
+   },
+   "printed": "30.53 +- 0.06",
+   "source": {
+    "root": "reports/runs",
+    "folders": [
+     "sfan__v3d-rpos__C__cold__dg-slew1__s0",
+     "sfan__v3d-rpos__C__cold__dg-slew1__s1",
+     "sfan__v3d-rpos__C__cold__dg-slew1__s2"
+    ],
+    "split": "test",
+    "field": "t4_linf_max",
+    "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.cold.t4_linf.A_prime",
+   "table": "tab:rules",
+   "fold": "A_prime",
+   "start": "cold",
+   "metric": "t4_linf",
+   "kind": "mean_sd",
+   "submitted": "12.13 +- 0.15",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 12.160682678222656,
+    "sd": 0.1514165509395,
+    "per_seed": [
+     12.227035522460938,
+     11.951187133789062,
+     12.303825378417969
+    ]
+   },
+   "printed": "12.16 +- 0.15",
+   "source": {
+    "root": "reports/runs_minep800",
+    "folders": [
+     "sfan__v3d-rpos__A_prime__cold__dg-slew1__s0",
+     "sfan__v3d-rpos__A_prime__cold__dg-slew1__s1",
+     "sfan__v3d-rpos__A_prime__cold__dg-slew1__s2"
+    ],
+    "split": "test",
+    "field": "t4_linf_max",
+    "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+   },
+   "bold": false
+  },
+  {
+   "id": "rules.cold.t4_linf.B_prime",
+   "table": "tab:rules",
+   "fold": "B_prime",
+   "start": "cold",
+   "metric": "t4_linf",
+   "kind": "mean_sd",
+   "submitted": "10.20 +- 0.24",
+   "submitted_bold": false,
+   "status": "ok",
+   "reason": null,
+   "values": {
+    "mean": 10.274009704589844,
+    "sd": 0.17283982826115932,
+    "per_seed": [
+     10.518030643463135,
+     10.164277076721191,
+     10.139721393585205
+    ]
+   },
+   "printed": "10.27 +- 0.17",
+   "source": {
+    "root": "reports/runs_minep800",
+    "folders": [
+     "sfan__v3d-rpos__B_prime__cold__dg-slew1__s0",
+     "sfan__v3d-rpos__B_prime__cold__dg-slew1__s1",
+     "sfan__v3d-rpos__B_prime__cold__dg-slew1__s2"
+    ],
+    "split": "test@0.25Hz",
+    "field": "t4_linf_max",
+    "function": "metrics.json -> ensemble.headline_row(splits, split) -> 11_start_rule.ms (ddof 0): the code of 11_start_rule.cmd_collect"
+   },
+   "bold": false
+  }
+ ],
+ "verdicts": [
+  {
+   "fold": "C",
+   "metric": "pm_mse",
+   "comparator": "GRU and TNN (dissertation, both 2.2)",
+   "published": 2.2,
+   "published_spread": null,
+   "m": 0.4939722314681981,
+   "label": "lower",
+   "margin": 1.7060277685318022,
+   "s": 0.051585172120668335,
+   "P": 2.2,
+   "p": null,
+   "inside_published_spread": null,
+   "bold": "f0-rest",
+   "expected": "lower",
+   "agrees": true
+  },
+  {
+   "fold": "C",
+   "metric": "pm_linf",
+   "comparator": "GRU (dissertation)",
+   "published": 4.1,
+   "published_spread": null,
+   "m": 3.253936767578125,
+   "label": "lower",
+   "margin": 0.8460632324218746,
+   "s": 0.23092241242839623,
+   "P": 4.1,
+   "p": null,
+   "inside_published_spread": null,
+   "bold": "f0-rest",
+   "expected": "lower",
+   "agrees": true
+  },
+  {
+   "fold": "C",
+   "metric": "t4_mse",
+   "comparator": "GRU (dissertation)",
+   "published": 1.15,
+   "published_spread": null,
+   "m": 0.5791156961442097,
+   "label": "lower",
+   "margin": 0.5708843038557903,
+   "s": 0.04660488213070423,
+   "P": 1.15,
+   "p": null,
+   "inside_published_spread": null,
+   "bold": "f0-rest",
+   "expected": "lower",
+   "agrees": true
+  },
+  {
+   "fold": "C",
+   "metric": "t4_linf",
+   "comparator": "GRU (dissertation)",
+   "published": 5.46,
+   "published_spread": null,
+   "m": 5.050577799479167,
+   "label": "tie",
+   "margin": 0.409422200520833,
+   "s": 0.4230569382478166,
+   "P": 5.46,
+   "p": null,
+   "inside_published_spread": null,
+   "bold": null,
+   "expected": "tie",
+   "agrees": true
+  },
+  {
+   "fold": "A_prime",
+   "metric": "pm_mse",
+   "comparator": "OLTEM (table value, text 3.63)",
+   "published": 3.77,
+   "published_spread": null,
+   "m": 1.0684371519766607,
+   "label": "lower",
+   "margin": 2.7015628480233396,
+   "s": 0.04755916250260117,
+   "P": 3.77,
+   "p": null,
+   "inside_published_spread": null,
+   "bold": "f0-rest",
+   "expected": "lower",
+   "agrees": true
+  },
+  {
+   "fold": "A_prime",
+   "metric": "pm_linf",
+   "comparator": "OLTEM (table value, text 5.83)",
+   "published": 5.7,
+   "published_spread": null,
+   "m": 5.520149230957031,
+   "label": "lower",
+   "margin": 0.17985076904296893,
+   "s": 0.15160691136608553,
+   "P": 5.7,
+   "p": null,
+   "inside_published_spread": null,
+   "bold": "f0-rest",
+   "expected": "lower",
+   "agrees": true
+  },
+  {
+   "fold": "A_prime",
+   "metric": "t4_mse",
+   "comparator": "OLS, loss features",
+   "published": 2.68,
+   "published_spread": null,
+   "m": 0.9504526355105757,
+   "label": "lower",
+   "margin": 1.7295473644894246,
+   "s": 0.03960121931910001,
+   "P": 2.68,
+   "p": null,
+   "inside_published_spread": null,
+   "bold": "f0-rest",
+   "expected": "lower",
+   "agrees": true
+  },
+  {
+   "fold": "A_prime",
+   "metric": "t4_linf",
+   "comparator": "TNN small",
+   "published": 5.84,
+   "published_spread": null,
+   "m": 5.553109486897786,
+   "label": "lower",
+   "margin": 0.2868905131022137,
+   "s": 0.19492639963713712,
+   "P": 5.84,
+   "p": null,
+   "inside_published_spread": null,
+   "bold": "f0-rest",
+   "expected": "lower",
+   "agrees": true
+  },
+  {
+   "fold": "B_prime",
+   "metric": "t4_mse",
+   "comparator": "pfNDM",
+   "published": 0.903,
+   "published_spread": 0.13,
+   "m": 0.8076767598489711,
+   "label": "point",
+   "margin": 0.09532324015102889,
+   "s": 0.013013436445693239,
+   "P": 0.903,
+   "p": 0.13,
+   "inside_published_spread": true,
+   "bold": null,
+   "expected": "point",
+   "agrees": true
+  },
+  {
+   "fold": "B_prime",
+   "metric": "t4_linf",
+   "comparator": "complexNDM",
+   "published": 5.63,
+   "published_spread": 0.63,
+   "m": 4.80131721496582,
+   "label": "lower",
+   "margin": 0.8286827850341796,
+   "s": 0.20410187915982725,
+   "P": 5.63,
+   "p": 0.63,
+   "inside_published_spread": false,
+   "bold": "f0-rest",
+   "expected": "lower",
+   "agrees": true
+  },
+  {
+   "fold": "B_prime",
+   "metric": "window",
+   "comparator": "pfNDM in its own window protocol, 0.903 / 6.59",
+   "published": null,
+   "published_spread": null,
+   "m": null,
+   "label": "none",
+   "margin": null,
+   "s": null,
+   "P": null,
+   "p": null,
+   "inside_published_spread": null,
+   "bold": null,
+   "expected": "none",
+   "agrees": true
+  }
+ ],
+ "verdict_words": {
+  "C": {
+   "got": "rotor MSE lower, rotor worst case lower, four-target MSE lower, four-target worst case tie",
+   "expected": "rotor MSE lower, rotor worst case lower, four-target MSE lower, four-target worst case tie",
+   "agrees": true,
+   "submitted": "lower on all four metrics."
+  },
+  "A_prime": {
+   "got": "rotor MSE lower, rotor worst case lower, four-target MSE lower, four-target worst case lower",
+   "expected": "rotor MSE lower, rotor worst case lower, four-target MSE lower, four-target worst case lower",
+   "agrees": true,
+   "submitted": "MSE lower (rotor and four-target), worst case tie (both)."
+  },
+  "B_prime": {
+   "got": "four-target MSE point, four-target worst case lower, window protocol none",
+   "expected": "four-target MSE point, four-target worst case lower, window protocol none",
+   "agrees": true,
+   "submitted": "MSE point, worst case lower, window protocol none."
+  }
+ },
+ "cross_check": {
+  "status": "MATCH",
+  "tolerance": 0.0005,
+  "n_compared": 88,
+  "max_abs_diff": 0.0,
+  "rows": [
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "C",
+    "start": "lsq",
+    "seed": 0,
+    "split": "test",
+    "field": "pooled_mse",
+    "value": 0.8722842499308788,
+    "got": 0.8722842499308788,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "C",
+    "start": "lsq",
+    "seed": 0,
+    "split": "test",
+    "field": "linf_max",
+    "value": 8.231250762939453,
+    "got": 8.231250762939453,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "C",
+    "start": "lsq",
+    "seed": 0,
+    "split": "test",
+    "field": "t4_pooled_mse",
+    "value": 0.6300060683459762,
+    "got": 0.6300060683459762,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "C",
+    "start": "lsq",
+    "seed": 0,
+    "split": "test",
+    "field": "t4_linf_max",
+    "value": 8.231250762939453,
+    "got": 8.231250762939453,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "C",
+    "start": "lsq",
+    "seed": 1,
+    "split": "test",
+    "field": "pooled_mse",
+    "value": 0.8246907312572622,
+    "got": 0.8246907312572622,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "C",
+    "start": "lsq",
+    "seed": 1,
+    "split": "test",
+    "field": "linf_max",
+    "value": 5.236724853515625,
+    "got": 5.236724853515625,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "C",
+    "start": "lsq",
+    "seed": 1,
+    "split": "test",
+    "field": "t4_pooled_mse",
+    "value": 0.7573636437712792,
+    "got": 0.7573636437712792,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "C",
+    "start": "lsq",
+    "seed": 1,
+    "split": "test",
+    "field": "t4_linf_max",
+    "value": 6.583106994628906,
+    "got": 6.583106994628906,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "C",
+    "start": "lsq",
+    "seed": 2,
+    "split": "test",
+    "field": "pooled_mse",
+    "value": 0.7380121839614773,
+    "got": 0.7380121839614773,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "C",
+    "start": "lsq",
+    "seed": 2,
+    "split": "test",
+    "field": "linf_max",
+    "value": 7.595249176025391,
+    "got": 7.595249176025391,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "C",
+    "start": "lsq",
+    "seed": 2,
+    "split": "test",
+    "field": "t4_pooled_mse",
+    "value": 0.6738331522562163,
+    "got": 0.6738331522562163,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "C",
+    "start": "lsq",
+    "seed": 2,
+    "split": "test",
+    "field": "t4_linf_max",
+    "value": 7.595249176025391,
+    "got": 7.595249176025391,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "C",
+    "start": "cold",
+    "seed": 0,
+    "split": "test",
+    "field": "pooled_mse",
+    "value": 7.660289013318941,
+    "got": 7.660289013318941,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "C",
+    "start": "cold",
+    "seed": 0,
+    "split": "test",
+    "field": "linf_max",
+    "value": 30.596527099609375,
+    "got": 30.596527099609375,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "C",
+    "start": "cold",
+    "seed": 0,
+    "split": "test",
+    "field": "t4_pooled_mse",
+    "value": 2.5396061594299715,
+    "got": 2.5396061594299715,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "C",
+    "start": "cold",
+    "seed": 0,
+    "split": "test",
+    "field": "t4_linf_max",
+    "value": 30.596527099609375,
+    "got": 30.596527099609375,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "C",
+    "start": "cold",
+    "seed": 1,
+    "split": "test",
+    "field": "pooled_mse",
+    "value": 8.14461547042975,
+    "got": 8.14461547042975,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "C",
+    "start": "cold",
+    "seed": 1,
+    "split": "test",
+    "field": "linf_max",
+    "value": 30.531396865844727,
+    "got": 30.531396865844727,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "C",
+    "start": "cold",
+    "seed": 1,
+    "split": "test",
+    "field": "t4_pooled_mse",
+    "value": 2.7315292248196634,
+    "got": 2.7315292248196634,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "C",
+    "start": "cold",
+    "seed": 1,
+    "split": "test",
+    "field": "t4_linf_max",
+    "value": 30.531396865844727,
+    "got": 30.531396865844727,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "C",
+    "start": "cold",
+    "seed": 2,
+    "split": "test",
+    "field": "pooled_mse",
+    "value": 7.828231026722,
+    "got": 7.828231026722,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "C",
+    "start": "cold",
+    "seed": 2,
+    "split": "test",
+    "field": "linf_max",
+    "value": 30.45832633972168,
+    "got": 30.45832633972168,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "C",
+    "start": "cold",
+    "seed": 2,
+    "split": "test",
+    "field": "t4_pooled_mse",
+    "value": 2.640118701336654,
+    "got": 2.640118701336654,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "C",
+    "start": "cold",
+    "seed": 2,
+    "split": "test",
+    "field": "t4_linf_max",
+    "value": 30.45832633972168,
+    "got": 30.45832633972168,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "A_prime",
+    "start": "lsq",
+    "seed": 0,
+    "split": "test",
+    "field": "pooled_mse",
+    "value": 1.0215899300685287,
+    "got": 1.0215899300685287,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "A_prime",
+    "start": "lsq",
+    "seed": 0,
+    "split": "test",
+    "field": "linf_max",
+    "value": 5.3210296630859375,
+    "got": 5.3210296630859375,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "A_prime",
+    "start": "lsq",
+    "seed": 0,
+    "split": "test",
+    "field": "t4_pooled_mse",
+    "value": 0.9058976476769425,
+    "got": 0.9058976476769425,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "A_prime",
+    "start": "lsq",
+    "seed": 0,
+    "split": "test",
+    "field": "t4_linf_max",
+    "value": 5.3210296630859375,
+    "got": 5.3210296630859375,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "A_prime",
+    "start": "lsq",
+    "seed": 1,
+    "split": "test",
+    "field": "pooled_mse",
+    "value": 0.9686460975000737,
+    "got": 0.9686460975000737,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "A_prime",
+    "start": "lsq",
+    "seed": 1,
+    "split": "test",
+    "field": "linf_max",
+    "value": 5.5035247802734375,
+    "got": 5.5035247802734375,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "A_prime",
+    "start": "lsq",
+    "seed": 1,
+    "split": "test",
+    "field": "t4_pooled_mse",
+    "value": 0.9800607340221948,
+    "got": 0.9800607340221948,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "A_prime",
+    "start": "lsq",
+    "seed": 1,
+    "split": "test",
+    "field": "t4_linf_max",
+    "value": 5.5035247802734375,
+    "got": 5.5035247802734375,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "A_prime",
+    "start": "lsq",
+    "seed": 2,
+    "split": "test",
+    "field": "pooled_mse",
+    "value": 1.104031016800218,
+    "got": 1.104031016800218,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "A_prime",
+    "start": "lsq",
+    "seed": 2,
+    "split": "test",
+    "field": "linf_max",
+    "value": 5.6947479248046875,
+    "got": 5.6947479248046875,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "A_prime",
+    "start": "lsq",
+    "seed": 2,
+    "split": "test",
+    "field": "t4_pooled_mse",
+    "value": 0.9832324353867472,
+    "got": 0.9832324353867472,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "A_prime",
+    "start": "lsq",
+    "seed": 2,
+    "split": "test",
+    "field": "t4_linf_max",
+    "value": 5.849552154541016,
+    "got": 5.849552154541016,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "A_prime",
+    "start": "cold",
+    "seed": 0,
+    "split": "test",
+    "field": "pooled_mse",
+    "value": 1.568636604396045,
+    "got": 1.568636604396045,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "A_prime",
+    "start": "cold",
+    "seed": 0,
+    "split": "test",
+    "field": "linf_max",
+    "value": 9.093673706054688,
+    "got": 9.093673706054688,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "A_prime",
+    "start": "cold",
+    "seed": 0,
+    "split": "test",
+    "field": "t4_pooled_mse",
+    "value": 1.2057664475220529,
+    "got": 1.2057664475220529,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "A_prime",
+    "start": "cold",
+    "seed": 0,
+    "split": "test",
+    "field": "t4_linf_max",
+    "value": 12.227035522460938,
+    "got": 12.227035522460938,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "A_prime",
+    "start": "cold",
+    "seed": 1,
+    "split": "test",
+    "field": "pooled_mse",
+    "value": 1.523208516630557,
+    "got": 1.523208516630557,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "A_prime",
+    "start": "cold",
+    "seed": 1,
+    "split": "test",
+    "field": "linf_max",
+    "value": 9.92569351196289,
+    "got": 9.92569351196289,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "A_prime",
+    "start": "cold",
+    "seed": 1,
+    "split": "test",
+    "field": "t4_pooled_mse",
+    "value": 1.210075112929269,
+    "got": 1.210075112929269,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "A_prime",
+    "start": "cold",
+    "seed": 1,
+    "split": "test",
+    "field": "t4_linf_max",
+    "value": 11.951187133789062,
+    "got": 11.951187133789062,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "A_prime",
+    "start": "cold",
+    "seed": 2,
+    "split": "test",
+    "field": "pooled_mse",
+    "value": 1.7049460453523755,
+    "got": 1.7049460453523755,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "A_prime",
+    "start": "cold",
+    "seed": 2,
+    "split": "test",
+    "field": "linf_max",
+    "value": 9.999015808105469,
+    "got": 9.999015808105469,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "A_prime",
+    "start": "cold",
+    "seed": 2,
+    "split": "test",
+    "field": "t4_pooled_mse",
+    "value": 1.2483906133165044,
+    "got": 1.2483906133165044,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "A_prime",
+    "start": "cold",
+    "seed": 2,
+    "split": "test",
+    "field": "t4_linf_max",
+    "value": 12.303825378417969,
+    "got": 12.303825378417969,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "B_prime",
+    "start": "lsq",
+    "seed": 1,
+    "split": "test",
+    "field": "pooled_mse",
+    "value": 0.7747789600008533,
+    "got": 0.7747789600008533,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "B_prime",
+    "start": "lsq",
+    "seed": 1,
+    "split": "test",
+    "field": "linf_max",
+    "value": 5.052959442138672,
+    "got": 5.052959442138672,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "B_prime",
+    "start": "lsq",
+    "seed": 1,
+    "split": "test",
+    "field": "t4_pooled_mse",
+    "value": 0.7885371241271082,
+    "got": 0.7885371241271082,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "B_prime",
+    "start": "lsq",
+    "seed": 1,
+    "split": "test",
+    "field": "t4_linf_max",
+    "value": 5.052959442138672,
+    "got": 5.052959442138672,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "B_prime",
+    "start": "lsq",
+    "seed": 2,
+    "split": "test",
+    "field": "pooled_mse",
+    "value": 0.8864324681042431,
+    "got": 0.8864324681042431,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "B_prime",
+    "start": "lsq",
+    "seed": 2,
+    "split": "test",
+    "field": "linf_max",
+    "value": 5.0695343017578125,
+    "got": 5.0695343017578125,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "B_prime",
+    "start": "lsq",
+    "seed": 2,
+    "split": "test",
+    "field": "t4_pooled_mse",
+    "value": 0.7884952259518545,
+    "got": 0.7884952259518545,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "B_prime",
+    "start": "lsq",
+    "seed": 2,
+    "split": "test",
+    "field": "t4_linf_max",
+    "value": 5.370063781738281,
+    "got": 5.370063781738281,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "B_prime",
+    "start": "cold",
+    "seed": 1,
+    "split": "test",
+    "field": "pooled_mse",
+    "value": 3.0359353070382724,
+    "got": 3.0359353070382724,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "B_prime",
+    "start": "cold",
+    "seed": 1,
+    "split": "test",
+    "field": "linf_max",
+    "value": 12.044269561767578,
+    "got": 12.044269561767578,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "B_prime",
+    "start": "cold",
+    "seed": 1,
+    "split": "test",
+    "field": "t4_pooled_mse",
+    "value": 1.4691323840645911,
+    "got": 1.4691323840645911,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "B_prime",
+    "start": "cold",
+    "seed": 1,
+    "split": "test",
+    "field": "t4_linf_max",
+    "value": 12.044269561767578,
+    "got": 12.044269561767578,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "B_prime",
+    "start": "cold",
+    "seed": 2,
+    "split": "test",
+    "field": "pooled_mse",
+    "value": 3.371523100332872,
+    "got": 3.371523100332872,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "B_prime",
+    "start": "cold",
+    "seed": 2,
+    "split": "test",
+    "field": "linf_max",
+    "value": 12.019744873046875,
+    "got": 12.019744873046875,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "B_prime",
+    "start": "cold",
+    "seed": 2,
+    "split": "test",
+    "field": "t4_pooled_mse",
+    "value": 1.4978631413258339,
+    "got": 1.4978631413258339,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step17_size_ladder.json",
+    "fold": "B_prime",
+    "start": "cold",
+    "seed": 2,
+    "split": "test",
+    "field": "t4_linf_max",
+    "value": 12.019744873046875,
+    "got": 12.019744873046875,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step15_rpos_round2.json",
+    "fold": "A_prime",
+    "start": "lsq",
+    "seed": 0,
+    "split": "test",
+    "field": "pooled_mse",
+    "value": 1.0215899300685287,
+    "got": 1.0215899300685287,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step15_rpos_round2.json",
+    "fold": "A_prime",
+    "start": "lsq",
+    "seed": 1,
+    "split": "test",
+    "field": "pooled_mse",
+    "value": 0.9686460975000737,
+    "got": 0.9686460975000737,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step15_rpos_round2.json",
+    "fold": "A_prime",
+    "start": "lsq",
+    "seed": 2,
+    "split": "test",
+    "field": "pooled_mse",
+    "value": 1.104031016800218,
+    "got": 1.104031016800218,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step15_rpos_round2.json",
+    "fold": "A_prime",
+    "start": "lsq",
+    "seed": 0,
+    "split": "test",
+    "field": "linf_max",
+    "value": 5.3210296630859375,
+    "got": 5.3210296630859375,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step15_rpos_round2.json",
+    "fold": "A_prime",
+    "start": "lsq",
+    "seed": 1,
+    "split": "test",
+    "field": "linf_max",
+    "value": 5.5035247802734375,
+    "got": 5.5035247802734375,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step15_rpos_round2.json",
+    "fold": "A_prime",
+    "start": "lsq",
+    "seed": 2,
+    "split": "test",
+    "field": "linf_max",
+    "value": 5.6947479248046875,
+    "got": 5.6947479248046875,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step15_rpos_round2.json",
+    "fold": "A_prime",
+    "start": "cold",
+    "seed": 0,
+    "split": "test",
+    "field": "pooled_mse",
+    "value": 1.568636604396045,
+    "got": 1.568636604396045,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step15_rpos_round2.json",
+    "fold": "A_prime",
+    "start": "cold",
+    "seed": 1,
+    "split": "test",
+    "field": "pooled_mse",
+    "value": 1.523208516630557,
+    "got": 1.523208516630557,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step15_rpos_round2.json",
+    "fold": "A_prime",
+    "start": "cold",
+    "seed": 2,
+    "split": "test",
+    "field": "pooled_mse",
+    "value": 1.7049460453523755,
+    "got": 1.7049460453523755,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step15_rpos_round2.json",
+    "fold": "A_prime",
+    "start": "cold",
+    "seed": 0,
+    "split": "test",
+    "field": "linf_max",
+    "value": 9.093673706054688,
+    "got": 9.093673706054688,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step15_rpos_round2.json",
+    "fold": "A_prime",
+    "start": "cold",
+    "seed": 1,
+    "split": "test",
+    "field": "linf_max",
+    "value": 9.92569351196289,
+    "got": 9.92569351196289,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step15_rpos_round2.json",
+    "fold": "A_prime",
+    "start": "cold",
+    "seed": 2,
+    "split": "test",
+    "field": "linf_max",
+    "value": 9.999015808105469,
+    "got": 9.999015808105469,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step15_rpos_round2.json",
+    "fold": "B_prime",
+    "start": "lsq",
+    "seed": 0,
+    "split": "test",
+    "field": "pooled_mse",
+    "value": 0.7190627110707497,
+    "got": 0.7190627110707497,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step15_rpos_round2.json",
+    "fold": "B_prime",
+    "start": "lsq",
+    "seed": 1,
+    "split": "test",
+    "field": "pooled_mse",
+    "value": 0.7747789600008533,
+    "got": 0.7747789600008533,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step15_rpos_round2.json",
+    "fold": "B_prime",
+    "start": "lsq",
+    "seed": 2,
+    "split": "test",
+    "field": "pooled_mse",
+    "value": 0.8864324681042431,
+    "got": 0.8864324681042431,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step15_rpos_round2.json",
+    "fold": "B_prime",
+    "start": "lsq",
+    "seed": 0,
+    "split": "test",
+    "field": "linf_max",
+    "value": 4.760337829589844,
+    "got": 4.760337829589844,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step15_rpos_round2.json",
+    "fold": "B_prime",
+    "start": "lsq",
+    "seed": 1,
+    "split": "test",
+    "field": "linf_max",
+    "value": 5.052959442138672,
+    "got": 5.052959442138672,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step15_rpos_round2.json",
+    "fold": "B_prime",
+    "start": "lsq",
+    "seed": 2,
+    "split": "test",
+    "field": "linf_max",
+    "value": 5.0695343017578125,
+    "got": 5.0695343017578125,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step15_rpos_round2.json",
+    "fold": "B_prime",
+    "start": "cold",
+    "seed": 0,
+    "split": "test",
+    "field": "pooled_mse",
+    "value": 3.0909759370343233,
+    "got": 3.0909759370343233,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step15_rpos_round2.json",
+    "fold": "B_prime",
+    "start": "cold",
+    "seed": 1,
+    "split": "test",
+    "field": "pooled_mse",
+    "value": 3.0359353070382724,
+    "got": 3.0359353070382724,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step15_rpos_round2.json",
+    "fold": "B_prime",
+    "start": "cold",
+    "seed": 2,
+    "split": "test",
+    "field": "pooled_mse",
+    "value": 3.371523100332872,
+    "got": 3.371523100332872,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step15_rpos_round2.json",
+    "fold": "B_prime",
+    "start": "cold",
+    "seed": 0,
+    "split": "test",
+    "field": "linf_max",
+    "value": 12.393360137939453,
+    "got": 12.393360137939453,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step15_rpos_round2.json",
+    "fold": "B_prime",
+    "start": "cold",
+    "seed": 1,
+    "split": "test",
+    "field": "linf_max",
+    "value": 12.044269561767578,
+    "got": 12.044269561767578,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   },
+   {
+    "record": "reports/step15_rpos_round2.json",
+    "fold": "B_prime",
+    "start": "cold",
+    "seed": 2,
+    "split": "test",
+    "field": "linf_max",
+    "value": 12.019744873046875,
+    "got": 12.019744873046875,
+    "abs_diff": 0.0,
+    "result": "MATCH"
+   }
+  ],
+  "notes": [
+   "ladder row sfan__v3d-rpos__B_prime__oracle__dg-slew1__s0 (seed 0, epochs_run 330): another run, not compared",
+   "ladder row sfan__v3d-rpos__B_prime__cold__dg-slew1__s0 (seed 0, epochs_run 330): another run, not compared"
+  ]
+ },
+ "missing": [],
+ "not_collected": "the two post hoc rows of tab:rules (all states steady, rotor-only fit) keep their submitted numbers with the label of the signed-residue form",
+ "exit_code": 0
+}

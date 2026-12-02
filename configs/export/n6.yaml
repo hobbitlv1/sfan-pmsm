@@ -1,0 +1,143 @@
+# STM32N6 export / quantization / deployment defaults (step 7a module: src/thermal/export/).
+# Every value here is a default of a function in thermal.export.*; the function names are given per block.
+status: step7a
+
+# thermal.export.to_onnx.export_step_model
+onnx:
+  exporter: torchscript            # torch.onnx.export(dynamo=False) -- the classic exporter (verified, §13)
+  opset_export: 13
+  opset_target: 21                 # onnx.version_converter; IR raised to 10; only ("", 21) imported
+  ir_version: 10
+  batch: 1                         # static shapes, batch 1 (per-step cell)
+  do_constant_folding: true
+  external_data: false
+  simplify: true                   # onnxsim; kept only if the graph structure is unchanged
+  # op types onnxsim may remove (strict default). SFANStepNet (step 2a) has 4 no-op batch-1 Reshapes around
+  # head_outputs that onnxsim removes -> the unsimplified graph is kept unless this is [Reshape].
+  simplify_allow_removed_ops: []
+  float_check: {n_samples: 16, seed: 0, range: [-1.0, 1.0], atol: 1.0e-5}
+
+# thermal.export.quantize.quantize_qdq_int8
+quantization:
+  format: QDQ
+  activation_type: QInt8
+  weight_type: QInt8
+  per_channel: true                # weights only; activations per tensor
+  reduce_range: false
+  calibrate: minmax                # minmax | percentile
+  percentile: 99.999               # used with calibrate: percentile (the specification names 99.99; ORT default 99.999)
+  extra_options:
+    WeightSymmetric: true
+    ActivationSymmetric: false
+    QuantizeBias: true
+    CalibMovingAverage: false
+    CalibTensorRangeSymmetric: false   # ORT's Percentile calibrator defaults to a symmetric |x| histogram
+  extra_op_types: [Tanh]           # ORT's default op list lacks Tanh -> it would stay a float SW epoch (§13)
+  preprocess: {enabled: true, retry_skip_optimization_on_structure_change: true}
+  # Node-name regexes (re.search) resolved on the preprocessed graph; each must match >= 1 node.
+  # Builds: full_int8 = everything int8 (probe P1: rho cos 0.99948 on the board);
+  #         hybrid    = attention + readout + rho/mu activations in float (probe P1h: all outputs cos 1.0 on the
+  #                     board; plan default A-int8-hybrid). The query projection /head/q_proj stays int8 as in P1h.
+  # Verified against SFANStepNet of step 2a: /head/* = TimeScaleAttention (q_proj, MatMuls, Softmax,
+  # readout Gemm); the rho/mu Slice/Tanh/Sigmoid are root-scope nodes of SFANStepNet.head_outputs. Re-check after
+  # any model change (scripts must print resolve_node_patterns()).
+  default_build: hybrid
+  exclude_node_patterns:
+    full_int8: []
+    hybrid:
+      - '^/head/(?!q_proj/)'
+      - '^/(Slice|Tanh|Sigmoid)(_\d+)?$'
+  # Residual Adds of two activations inside the NPU graph get one shared scale/zero-point
+  # (shared_scale_override; reported N6 int8 residual-Add bug, probe P4b). None in the SFAN cell.
+  shared_scale_adds: []
+
+# thermal.export.quantize.make_calibration_set
+calibration:
+  n_samples: 2048                  # per-step cell inputs drawn from the training profiles (fp32 replay states)
+  extremes: true                   # per-channel argmin / argmax rows of the pool
+  key_signal: pm                   # stratify on the rotor temperature (hot operating points set the peak error)
+  top_frac: 0.05                   # top 5 % of the key signal ...
+  top_share: 0.25                  # ... supply 25 % of the samples
+  full_scale_rows: true            # append exact +-1 phi rows (input scale = physical full scale) and 0/1 state rows
+  seed: 0
+
+# thermal.export.verify_stateful_ort
+verification:
+  reference_mode: ORT_DISABLE_ALL  # pure QDQ emulation = stedgeai validate host reference (§13)
+  info_mode: ORT_ENABLE_ALL        # fused QLinear kernels, information only (differ by up to 3 LSB, step 6a)
+  n_eval_samples: 64
+  gates:
+    fp32_replay_vs_torch_max_abs_k: 1.0e-3     # ONNX fp32 cell + numpy state loop vs PyTorch
+    int8_delta_linf_k: 0.2                      # per-profile delta L_inf
+    int8_vs_fp32_max_abs_k: 0.3                 # |y_int8 - y_fp32|_inf over full profiles
+    ort_vs_target_lsb: 1                        # stedgeai validate within 1 LSB of ORT_DISABLE_ALL
+
+# thermal.export.stedgeai
+stedgeai:
+  core_version: 4.1.0
+  target: stm32n6
+  board: STM32N6570-DK
+  io:
+    input_data_type: float32
+    output_data_type: float32
+    inputs_ch_position: chfirst
+  builds:
+    m55_fp32: {model: fp32, npu: false}        # float reference on the M55
+    m55_int8: {model: int8, npu: false}        # int8 on the M55 only: NPU correctness reference
+    npu_hybrid: {model: int8, npu: true, extra: '--optimize.export_hybrid True'}   # as passed by the DC
+  neural_art:
+    profile: default
+    profile_json: user_neuralart.json
+    memory_pool: ./mpools/stm32n6.mpool
+    # atonn options of the DC "Default Configuration" (captured, probe P1h); --native-float is mandatory on N6
+    default_options: '--native-float --cache-maintenance --Ocache-opt --enable-virtual-mem-pools --Os --Oauto-sched --enable-epoch-controller --optimization 3 --Omax-ca-pipe 4'
+  validate: {mode: target, desc: 'serial:921600', require_real_windows: true}
+  # Mismatch ladder: CLI only -- the DC silently drops --atonnOptions.* (run log) and keeps
+  # --enable-epoch-controller even when unticked. One custom profile per rung (stedgeai.neural_art_profiles).
+  mismatch_ladder:
+    - {name: base}
+    - {name: disable_hw_softmax, set: {--disable-hw-softmax: null}}
+    - {name: disable_hw_matmul, set: {--disable-hw-matmul: null}}
+    - {name: disable_dilation_split, set: {--disable-dilation-split: null}}
+    - {name: no_epoch_controller, remove: [--enable-epoch-controller]}
+    - {name: optimization_1, set: {--optimization: '1'}}
+    - {name: optimization_0, set: {--optimization: '0'}}
+  escape_hatch: w8a16 (4.1.0, Quark-based) only if the int8 gate fails after QAT
+
+# Step 7b: SFAN v3d export cell (thermal.models.sfan.SFANExportCell) -- src/thermal/export/sfan_export.py,
+# scripts/07_export_sfan.py, reports/step7b_export.md. The block above (quantization.exclude_node_patterns) still
+# describes the step-2a SFANStepNet attention graph and is kept unchanged for its tests.
+sfan_export:
+  model: configs/model/sfan_v3d.yaml
+  run: reports/runs/sfan__v3-dense__C__oracle__dg-slew1__s0      # seed 0; seeds 1-2: ..._s1 / _s2
+  attention_run: reports/runs/sfan__v3__C__oracle__dg-slew1__s0  # attention version (P1b layout), for the record
+  inputs: {phi: [1, 14], state_tokens: [1, 56]}                  # tokens: k*(J+1)+j = s_k,j; k*(J+1)+J = (b_k - T_c)/20 K
+  outputs: {P: [1, 5], g: [1, 8], rho: [1, 4], mu: [1, 1]}
+  # Quantisation scopes (node-name regexes, re.search on the preprocessed graph; == sfan_export.SCOPES, the script checks)
+  scopes:
+    full_int8: []                                  # every Gemm / Tanh / Sigmoid / Add int8
+    hybrid: ['^/head/out_(rho|mu)/']               # readout Gemms + rho / mu activations float (probe P1h analogue)
+    head_float: ['^/head/']                        # whole correction head float (fallback scope)
+  attention_scopes:                                # == sfan_export.SCOPES_ATTENTION
+    full_int8: []
+    hybrid: ['^/head/(?!q_proj/)']
+  calibration:
+    pool: 'fp32 replay (forward_profiles aux tokens) over the 62 fold-C training profiles, oracle stride 1 + cold stride 4'
+    n_samples: 4096
+    key_signal: pm
+    top_frac: 0.02                                 # top-2 % pm
+    top_share: 0.25
+    extremes: true                                 # per-channel argmin / argmax rows (i_s, speed, coolant, tokens ...)
+    # input ranges = pool range union physical full scale (phi [-1, 1], loss tokens [0, 1]), set with
+    # TensorQuantOverrides on the two inputs only (no synthetic rows: they would widen every downstream range)
+    input_ranges: pool_union_full_scale
+    methods: {minmax: [minmax, null], p99999: [percentile, 99.999], p9999: [percentile, 99.99]}
+  m55:
+    state_precision: float64                       # fp32 deadband ulp(b)/(2k); measured in step 7b
+    deglitch: {mode: slew, max_step_k: 1.0}
+  gate:
+    profiles: [16, 20, 48, 53, 60, 58, 71]          # fold-C test G + HPO 58 + val 71
+    inits: [oracle, cold]
+    d_linf_max_k: 0.2
+    max_abs_diff_k: 0.3
+    trend_max_k: 0.1                               # |OLS slope of (y_int8 - y_fp32)_pm x profile duration|

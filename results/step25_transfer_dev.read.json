@@ -1,0 +1,16 @@
+{
+ "status": "started",
+ "stage": "dev",
+ "what": "the RWTH cross-validation pool of the twins",
+ "time": "",
+ "host": "windows-pc",
+ "command": "scripts/25_transfer_reads.py dev",
+ "runs_root": "reports/runs/step25_transfer_rpos",
+ "gru_root": "reports/runs/step20/rwth",
+ "twins": {
+  "v3d-rpos-rwth-A2": "v3d-rpos-rwth-A",
+  "v3d-rpos-rwth-S3": "v3d-rpos-rwth-S1",
+  "v3d-rpos-rwth-S1S3": "v3d-rpos-rwth-S1"
+ },
+ "oof_row": "v3d-rpos-rwth-A"
+}

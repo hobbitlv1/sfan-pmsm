@@ -1,0 +1,2031 @@
+{
+ "published": [
+  {
+   "method": "CNN (TEC 2020)",
+   "year": 2020,
+   "source": "Kirchg\u00e4ssner et al., IEEE TEC 2020",
+   "protocol": "A",
+   "target": "pm",
+   "params": "67 k",
+   "mse": 1.52,
+   "linf": 7.04,
+   "init": "n/a (stateless, EWMA features)",
+   "rate_hz": 2.0,
+   "linf_qualifier": "",
+   "notes": "stateless + 108 EWMA/EWMS features",
+   "caveats": [
+    "dataset_v1"
+   ],
+   "peer_reviewed": true,
+   "alt": ""
+  },
+  {
+   "method": "TCN, pm (TPEL 2021)",
+   "year": 2021,
+   "source": "Kirchg\u00e4ssner et al., IEEE TPEL 2021",
+   "protocol": "A",
+   "target": "pm",
+   "params": null,
+   "mse": 0.65,
+   "linf": 5.84,
+   "init": "n/a (stateless, EWMA features)",
+   "rate_hz": 2.0,
+   "linf_qualifier": "",
+   "notes": "",
+   "caveats": [
+    "dataset_v1",
+    "first_profile"
+   ],
+   "peer_reviewed": true,
+   "alt": ""
+  },
+  {
+   "method": "unified 2-head TCN (TPEL 2021)",
+   "year": 2021,
+   "source": "Kirchg\u00e4ssner et al., IEEE TPEL 2021",
+   "protocol": "A",
+   "target": "avg4",
+   "params": null,
+   "mse": 3.42,
+   "linf": 9.0,
+   "init": "n/a (stateless, EWMA features)",
+   "rate_hz": 2.0,
+   "linf_qualifier": "<",
+   "notes": "",
+   "caveats": [
+    "dataset_v1",
+    "avg4"
+   ],
+   "peer_reviewed": true,
+   "alt": ""
+  },
+  {
+   "method": "TNN, HPO",
+   "year": 2023,
+   "source": "Kirchg\u00e4ssner, Wallscheid, B\u00f6cker, EAAI 2023 (arXiv 2103.16323)",
+   "protocol": "B",
+   "target": "pm",
+   "params": "1.5 k",
+   "mse": 4.34,
+   "linf": 6.02,
+   "init": "oracle (measured temperatures at t = 0)",
+   "rate_hz": 2.0,
+   "linf_qualifier": "",
+   "notes": "",
+   "caveats": [
+    "init_oracle",
+    "mse_pooled",
+    "spikes",
+    "pm_only"
+   ],
+   "peer_reviewed": true,
+   "alt": ""
+  },
+  {
+   "method": "TNN, HPO",
+   "year": 2023,
+   "source": "Kirchg\u00e4ssner, Wallscheid, B\u00f6cker, EAAI 2023 (arXiv 2103.16323)",
+   "protocol": "B",
+   "target": "avg4",
+   "params": "1.5 k",
+   "mse": 2.87,
+   "linf": 6.02,
+   "init": "oracle (measured temperatures at t = 0)",
+   "rate_hz": 2.0,
+   "linf_qualifier": "",
+   "notes": "",
+   "caveats": [
+    "init_oracle",
+    "mse_pooled",
+    "spikes",
+    "avg4"
+   ],
+   "peer_reviewed": true,
+   "alt": ""
+  },
+  {
+   "method": "OLTEM",
+   "year": 2025,
+   "source": "Sheng et al., AI (MDPI) 2025, 6(8):173",
+   "protocol": "B",
+   "target": "pm",
+   "params": null,
+   "mse": 3.77,
+   "linf": 5.7,
+   "init": "oracle (measured temperatures at t = 0)",
+   "rate_hz": 2.0,
+   "linf_qualifier": "",
+   "notes": "",
+   "caveats": [
+    "init_oracle",
+    "mse_pooled",
+    "spikes",
+    "pm_only",
+    "oltem"
+   ],
+   "peer_reviewed": true,
+   "alt": "text / Fig. 12: 3.63 / 5.83"
+  },
+  {
+   "method": "TNN, small",
+   "year": 2023,
+   "source": "Kirchg\u00e4ssner, Wallscheid, B\u00f6cker, EAAI 2023 (arXiv 2103.16323)",
+   "protocol": "B",
+   "target": "avg4",
+   "params": "64",
+   "mse": 3.18,
+   "linf": 5.84,
+   "init": "oracle (measured temperatures at t = 0)",
+   "rate_hz": 2.0,
+   "linf_qualifier": "",
+   "notes": "",
+   "caveats": [
+    "init_oracle",
+    "mse_pooled",
+    "spikes",
+    "avg4"
+   ],
+   "peer_reviewed": true,
+   "alt": ""
+  },
+  {
+   "method": "ridge + TNN (emotor-virtual-sensor)",
+   "year": null,
+   "source": "MeetBabariya/emotor-virtual-sensor (GitHub)",
+   "protocol": "B",
+   "target": "agg4",
+   "params": null,
+   "mse": 1.5,
+   "linf": 5.73,
+   "init": "oracle (measured temperatures at t = 0)",
+   "rate_hz": 2.0,
+   "linf_qualifier": "",
+   "notes": "",
+   "caveats": [
+    "init_oracle",
+    "mse_pooled",
+    "spikes",
+    "agg4",
+    "repo"
+   ],
+   "peer_reviewed": false,
+   "alt": ""
+  },
+  {
+   "method": "GRU (dissertation 2024)",
+   "year": 2024,
+   "source": "Kirchg\u00e4ssner, dissertation, Paderborn 2024 (DOI 10.17619/UNIPB/1-2068)",
+   "protocol": "C",
+   "target": "pm",
+   "params": "24.7 k",
+   "mse": 2.2,
+   "linf": 4.1,
+   "init": "oracle (first ground-truth sample)",
+   "rate_hz": 2.0,
+   "linf_qualifier": "",
+   "notes": "",
+   "caveats": [
+    "init_oracle",
+    "handpicked_G",
+    "hpo_diff",
+    "spikes"
+   ],
+   "peer_reviewed": true,
+   "alt": ""
+  },
+  {
+   "method": "GRU (dissertation 2024)",
+   "year": 2024,
+   "source": "Kirchg\u00e4ssner, dissertation, Paderborn 2024 (DOI 10.17619/UNIPB/1-2068)",
+   "protocol": "C",
+   "target": "avg4",
+   "params": "24.7 k",
+   "mse": 1.15,
+   "linf": 5.46,
+   "init": "oracle (first ground-truth sample)",
+   "rate_hz": 2.0,
+   "linf_qualifier": "",
+   "notes": "",
+   "caveats": [
+    "init_oracle",
+    "handpicked_G",
+    "agg4_diss",
+    "spikes"
+   ],
+   "peer_reviewed": true,
+   "alt": ""
+  },
+  {
+   "method": "TNN (dissertation 2024)",
+   "year": 2024,
+   "source": "Kirchg\u00e4ssner, dissertation, Paderborn 2024 (DOI 10.17619/UNIPB/1-2068)",
+   "protocol": "C",
+   "target": "pm",
+   "params": "1.8 k",
+   "mse": 2.2,
+   "linf": 6.7,
+   "init": "oracle (first ground-truth sample)",
+   "rate_hz": 2.0,
+   "linf_qualifier": "",
+   "notes": "",
+   "caveats": [
+    "init_oracle",
+    "handpicked_G",
+    "hpo_diff",
+    "spikes"
+   ],
+   "peer_reviewed": true,
+   "alt": ""
+  },
+  {
+   "method": "stateless TCN (dissertation 2024)",
+   "year": 2024,
+   "source": "Kirchg\u00e4ssner, dissertation, Paderborn 2024 (DOI 10.17619/UNIPB/1-2068)",
+   "protocol": "C",
+   "target": "pm",
+   "params": "49 k",
+   "mse": 10.4,
+   "linf": 24.3,
+   "init": "n/a (stateless)",
+   "rate_hz": 2.0,
+   "linf_qualifier": "",
+   "notes": "",
+   "caveats": [
+    "handpicked_G",
+    "hpo_diff"
+   ],
+   "peer_reviewed": true,
+   "alt": ""
+  },
+  {
+   "method": "static MLP / LASSO (dissertation 2024)",
+   "year": 2024,
+   "source": "Kirchg\u00e4ssner, dissertation, Paderborn 2024 (DOI 10.17619/UNIPB/1-2068)",
+   "protocol": "C",
+   "target": "pm",
+   "params": null,
+   "mse": null,
+   "linf": 22.0,
+   "init": "n/a (static)",
+   "rate_hz": 2.0,
+   "linf_qualifier": ">=",
+   "notes": "",
+   "caveats": [
+    "handpicked_G"
+   ],
+   "peer_reviewed": true,
+   "alt": ""
+  },
+  {
+   "method": "pfNDM",
+   "year": 2025,
+   "source": "Liao, Chen, Long, Zhao, IEEE TVT 74(8):11993\u201312003, 2025, DOI 10.1109/TVT.2025.3551375; primary source read; code github.com/ms140429/pfNDM",
+   "protocol": "D",
+   "target": "agg4",
+   "params": "15.2 k",
+   "mse": 0.903,
+   "linf": 6.59,
+   "init": "learned f0 from the 16 previous block-mean measured temperatures (64 s), re-initialised in every window",
+   "rate_hz": 0.25,
+   "linf_qualifier": "",
+   "notes": "",
+   "caveats": [
+    "pfndm_windowed",
+    "pfndm_torque",
+    "inputs_025",
+    "agg_pfndm",
+    "rate_025"
+   ],
+   "peer_reviewed": true,
+   "alt": "mean of 5 seeds, printed variance 0.016 K\u2074 (std \u2248 0.13 K\u00b2)"
+  },
+  {
+   "method": "complexNDM",
+   "year": 2025,
+   "source": "arXiv 2511.16093 (2025)",
+   "protocol": "D",
+   "target": "agg4",
+   "params": "8 k",
+   "mse": 1.07,
+   "linf": 5.63,
+   "init": "previous 8 measured outputs",
+   "rate_hz": 0.25,
+   "linf_qualifier": "",
+   "notes": "",
+   "caveats": [
+    "init_firstn",
+    "inputs_025",
+    "agg_unverified",
+    "complexndm_seeds",
+    "rate_025"
+   ],
+   "peer_reviewed": true,
+   "alt": "\u00b1 0.08 / \u00b1 0.63 (6 seeds)"
+  },
+  {
+   "method": "stator-sensor-input model ('MAE 0.38 \u00b0C')",
+   "year": 2025,
+   "source": "WEVJ 2025",
+   "protocol": "E/F",
+   "target": "pm",
+   "params": null,
+   "mse": null,
+   "linf": null,
+   "init": "n/a",
+   "rate_hz": 2.0,
+   "linf_qualifier": "",
+   "notes": "MAE 0.38 \u00b0C with stator sensors as inputs",
+   "caveats": [
+    "not_virtual"
+   ],
+   "peer_reviewed": true,
+   "alt": ""
+  },
+  {
+   "method": "RIME-XGBoost / Energies 2020 / 5-s autoregressive forecasts",
+   "year": null,
+   "source": "various",
+   "protocol": "E/F",
+   "target": "pm",
+   "params": null,
+   "mse": null,
+   "linf": null,
+   "init": "n/a",
+   "rate_hz": 2.0,
+   "linf_qualifier": "",
+   "notes": "",
+   "caveats": [
+    "not_virtual"
+   ],
+   "peer_reviewed": true,
+   "alt": ""
+  }
+ ],
+ "ours": {
+  "C": [
+   {
+    "method": "SFAN v3d, V1",
+    "fold": "C",
+    "target": "pm",
+    "mse": [
+     0.8027576450317536,
+     0.04631310751093554
+    ],
+    "linf": [
+     7.114552815755208,
+     0.9853988573371871
+    ],
+    "init": "oracle-lsq",
+    "rate_hz": 2.0,
+    "params": "1,355",
+    "linf_mean_targets": null,
+    "n_seeds": 3,
+    "kind": "seeds",
+    "caveats": [],
+    "mse_ci": [
+     0.6618530293804039,
+     0.9436622606831033
+    ],
+    "mse_boot": [
+     0.4619752998386293,
+     1.0741300767176531
+    ],
+    "linf_ci": [
+     4.116540919801331,
+     10.112564711709085
+    ],
+    "linf_boot": [
+     2.6860440572102866,
+     7.114552815755208
+    ]
+   },
+   {
+    "method": "SFAN v3d, V1 \u2014 ensemble",
+    "fold": "C",
+    "target": "pm",
+    "mse": [
+     0.7129310943269476,
+     null
+    ],
+    "linf": [
+     6.797072092692055,
+     null
+    ],
+    "init": "oracle-lsq",
+    "rate_hz": 2.0,
+    "params": "4,065",
+    "linf_mean_targets": null,
+    "n_seeds": 3,
+    "kind": "ensemble",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   },
+   {
+    "method": "SFAN v3d, V1",
+    "fold": "C",
+    "target": "agg4",
+    "mse": [
+     0.6859926904404702,
+     0.05587338531365314
+    ],
+    "linf": [
+     7.142007191975911,
+     0.9478734435617168
+    ],
+    "init": "oracle-lsq",
+    "rate_hz": 2.0,
+    "params": "1,355",
+    "linf_mean_targets": [
+     5.25875457127889,
+     0.27898197687738874
+    ],
+    "n_seeds": 3,
+    "kind": "seeds",
+    "caveats": [],
+    "mse_ci": [
+     0.516001551735275,
+     0.8559838291456654
+    ],
+    "mse_boot": [
+     0.5801499009859759,
+     0.78987719957214
+    ],
+    "linf_ci": [
+     4.258163925366157,
+     10.025850458585666
+    ],
+    "linf_boot": [
+     4.432437896728516,
+     7.142007191975911
+    ]
+   },
+   {
+    "method": "SFAN v3d, V1 \u2014 ensemble",
+    "fold": "C",
+    "target": "agg4",
+    "mse": [
+     0.6041366524338756,
+     null
+    ],
+    "linf": [
+     6.797072092692055,
+     null
+    ],
+    "init": "oracle-lsq",
+    "rate_hz": 2.0,
+    "params": "4,065",
+    "linf_mean_targets": [
+     4.8844877878824855,
+     null
+    ],
+    "n_seeds": 3,
+    "kind": "ensemble",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   },
+   {
+    "method": "SFAN v3d, V1",
+    "fold": "C",
+    "target": "pm",
+    "mse": [
+     0.9875589727372631,
+     0.18219942441908618
+    ],
+    "linf": [
+     8.006473541259766,
+     2.0000232280105523
+    ],
+    "init": "oracle-run",
+    "rate_hz": 2.0,
+    "params": "1,355",
+    "linf_mean_targets": null,
+    "n_seeds": 3,
+    "kind": "seeds",
+    "caveats": [],
+    "mse_ci": [
+     0.4332290810622855,
+     1.5418888644122406
+    ],
+    "mse_boot": [
+     0.5321486275754489,
+     1.5525152244519025
+    ],
+    "linf_ci": [
+     1.921533026955978,
+     14.091414055563554
+    ],
+    "linf_boot": [
+     2.680628458658854,
+     8.006473541259766
+    ]
+   },
+   {
+    "method": "SFAN v3d, V1 \u2014 ensemble",
+    "fold": "C",
+    "target": "pm",
+    "mse": [
+     0.864060730690517,
+     null
+    ],
+    "linf": [
+     7.789193471272789,
+     null
+    ],
+    "init": "oracle-run",
+    "rate_hz": 2.0,
+    "params": "4,065",
+    "linf_mean_targets": null,
+    "n_seeds": 3,
+    "kind": "ensemble",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   },
+   {
+    "method": "SFAN v3d, V1",
+    "fold": "C",
+    "target": "agg4",
+    "mse": [
+     0.7460634139056329,
+     0.01109786438114273
+    ],
+    "linf": [
+     8.359357198079428,
+     1.5085545336177344
+    ],
+    "init": "oracle-run",
+    "rate_hz": 2.0,
+    "params": "1,355",
+    "linf_mean_targets": [
+     5.774867216746013,
+     0.33667484426250216
+    ],
+    "n_seeds": 3,
+    "kind": "seeds",
+    "caveats": [],
+    "mse_ci": [
+     0.7122988837495321,
+     0.7798279440617337
+    ],
+    "mse_boot": [
+     0.590828101507881,
+     0.9464816151139459
+    ],
+    "linf_ci": [
+     3.76967820281189,
+     12.949036193346966
+    ],
+    "linf_boot": [
+     4.4423370361328125,
+     8.359357198079428
+    ]
+   },
+   {
+    "method": "SFAN v3d, V1 \u2014 ensemble",
+    "fold": "C",
+    "target": "agg4",
+    "mse": [
+     0.6324880361962459,
+     null
+    ],
+    "linf": [
+     7.789193471272789,
+     null
+    ],
+    "init": "oracle-run",
+    "rate_hz": 2.0,
+    "params": "4,065",
+    "linf_mean_targets": [
+     5.015204270680746,
+     null
+    ],
+    "n_seeds": 3,
+    "kind": "ensemble",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   },
+   {
+    "method": "SFAN v3d, V1",
+    "fold": "C",
+    "target": "pm",
+    "mse": [
+     0.5371632810323858,
+     0.06158378140912361
+    ],
+    "linf": [
+     3.3136494954427085,
+     0.08107712119557921
+    ],
+    "init": "oracle-run-steady",
+    "rate_hz": 2.0,
+    "params": "1,355",
+    "linf_mean_targets": null,
+    "n_seeds": 3,
+    "kind": "seeds",
+    "caveats": [],
+    "mse_ci": [
+     0.3497986338261847,
+     0.7245279282385868
+    ],
+    "mse_boot": [
+     0.24656335152570752,
+     0.7766997245545035
+    ],
+    "linf_ci": [
+     3.066977630518,
+     3.560321360367417
+    ],
+    "linf_boot": [
+     2.681166330973307,
+     3.3136494954427085
+    ]
+   },
+   {
+    "method": "SFAN v3d, V1 \u2014 ensemble",
+    "fold": "C",
+    "target": "pm",
+    "mse": [
+     0.466938323734988,
+     null
+    ],
+    "linf": [
+     3.2658208211262973,
+     null
+    ],
+    "init": "oracle-run-steady",
+    "rate_hz": 2.0,
+    "params": "4,065",
+    "linf_mean_targets": null,
+    "n_seeds": 3,
+    "kind": "ensemble",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   },
+   {
+    "method": "SFAN v3d, V1",
+    "fold": "C",
+    "target": "agg4",
+    "mse": [
+     0.5978364202074126,
+     0.052484789748270595
+    ],
+    "linf": [
+     5.506182352701823,
+     0.5366472209946914
+    ],
+    "init": "oracle-run-steady",
+    "rate_hz": 2.0,
+    "params": "1,355",
+    "linf_mean_targets": [
+     4.139292081197103,
+     0.21321646204863096
+    ],
+    "n_seeds": 3,
+    "kind": "seeds",
+    "caveats": [],
+    "mse_ci": [
+     0.43815486298787676,
+     0.7575179774269484
+    ],
+    "mse_boot": [
+     0.5206912414300232,
+     0.6641253880764514
+    ],
+    "linf_ci": [
+     3.8734681065941237,
+     7.138896598809523
+    ],
+    "linf_boot": [
+     4.425631205240886,
+     5.203837076822917
+    ]
+   },
+   {
+    "method": "SFAN v3d, V1 \u2014 ensemble",
+    "fold": "C",
+    "target": "agg4",
+    "mse": [
+     0.5249541162480271,
+     null
+    ],
+    "linf": [
+     5.140839894612633,
+     null
+    ],
+    "init": "oracle-run-steady",
+    "rate_hz": 2.0,
+    "params": "4,065",
+    "linf_mean_targets": [
+     3.9701552391052246,
+     null
+    ],
+    "n_seeds": 3,
+    "kind": "ensemble",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   },
+   {
+    "method": "SFAN v3d, V1",
+    "fold": "C",
+    "target": "pm",
+    "mse": [
+     0.6465622748286074,
+     0.061431143653520114
+    ],
+    "linf": [
+     4.0344289143880205,
+     0.3699060660639938
+    ],
+    "init": "oracle-pm",
+    "rate_hz": 2.0,
+    "params": "1,355",
+    "linf_mean_targets": null,
+    "n_seeds": 3,
+    "kind": "seeds",
+    "caveats": [],
+    "mse_ci": [
+     0.4596620180605153,
+     0.8334625315966995
+    ],
+    "mse_boot": [
+     0.38143837000828784,
+     0.9398435871384181
+    ],
+    "linf_ci": [
+     2.9090137810255525,
+     5.1598440477504885
+    ],
+    "linf_boot": [
+     2.6803817749023438,
+     4.0344289143880205
+    ]
+   },
+   {
+    "method": "SFAN v3d, V1 \u2014 ensemble",
+    "fold": "C",
+    "target": "pm",
+    "mse": [
+     0.5877219832949448,
+     null
+    ],
+    "linf": [
+     4.03179931640625,
+     null
+    ],
+    "init": "oracle-pm",
+    "rate_hz": 2.0,
+    "params": "4,065",
+    "linf_mean_targets": null,
+    "n_seeds": 3,
+    "kind": "ensemble",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   },
+   {
+    "method": "SFAN v3d, V1",
+    "fold": "C",
+    "target": "pm",
+    "mse": [
+     7.876287642194865,
+     0.1852576771648405
+    ],
+    "linf": [
+     30.556786855061848,
+     0.05365528455929811
+    ],
+    "init": "cold",
+    "rate_hz": 2.0,
+    "params": "1,355",
+    "linf_mean_targets": null,
+    "n_seeds": 3,
+    "kind": "seeds",
+    "caveats": [],
+    "mse_ci": [
+     7.312653215564994,
+     8.439922068824735
+    ],
+    "mse_boot": [
+     0.915400438235361,
+     17.597166631866823
+    ],
+    "linf_ci": [
+     30.393544143552873,
+     30.720029566570823
+    ],
+    "linf_boot": [
+     5.2893721262613935,
+     30.556786855061848
+    ]
+   },
+   {
+    "method": "SFAN v3d, V1 \u2014 ensemble",
+    "fold": "C",
+    "target": "pm",
+    "mse": [
+     7.8203839964538755,
+     null
+    ],
+    "linf": [
+     30.51713689168294,
+     null
+    ],
+    "init": "cold",
+    "rate_hz": 2.0,
+    "params": "4,065",
+    "linf_mean_targets": null,
+    "n_seeds": 3,
+    "kind": "ensemble",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   },
+   {
+    "method": "SFAN v3d, V1",
+    "fold": "C",
+    "target": "agg4",
+    "mse": [
+     2.639583505978307,
+     0.0723603568038818
+    ],
+    "linf": [
+     30.556786855061848,
+     0.05365528455929811
+    ],
+    "init": "cold",
+    "rate_hz": 2.0,
+    "params": "1,355",
+    "linf_mean_targets": [
+     12.186662673950195,
+     0.07457206953347839
+    ],
+    "n_seeds": 3,
+    "kind": "seeds",
+    "caveats": [],
+    "mse_ci": [
+     2.4194318294483295,
+     2.8597351825082833
+    ],
+    "mse_boot": [
+     0.7255400734793895,
+     5.373641164175852
+    ],
+    "linf_ci": [
+     30.393544143552873,
+     30.720029566570823
+    ],
+    "linf_boot": [
+     5.2893721262613935,
+     30.556786855061848
+    ]
+   },
+   {
+    "method": "SFAN v3d, V1 \u2014 ensemble",
+    "fold": "C",
+    "target": "agg4",
+    "mse": [
+     2.5761263315757175,
+     null
+    ],
+    "linf": [
+     30.51713689168294,
+     null
+    ],
+    "init": "cold",
+    "rate_hz": 2.0,
+    "params": "4,065",
+    "linf_mean_targets": [
+     12.16719071070353,
+     null
+    ],
+    "n_seeds": 3,
+    "kind": "ensemble",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   },
+   {
+    "method": "TNN port (step-1 anchor)",
+    "fold": "C",
+    "target": "pm",
+    "mse": [
+     9.908908594367082,
+     1.0860530992757895
+    ],
+    "linf": [
+     10.064647912979126,
+     0.5077007040122572
+    ],
+    "init": "oracle",
+    "rate_hz": 2.0,
+    "params": "506",
+    "linf_mean_targets": null,
+    "n_seeds": 3,
+    "kind": "anchor",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   },
+   {
+    "method": "TNN port (step-1 anchor)",
+    "fold": "C",
+    "target": "agg4",
+    "mse": [
+     7.869458798840989,
+     0.5601653718876063
+    ],
+    "linf": [
+     20.52071205774943,
+     0.9028290548383235
+    ],
+    "init": "oracle",
+    "rate_hz": 2.0,
+    "params": "506",
+    "linf_mean_targets": [
+     13.936615059773127,
+     0.5959172314495563
+    ],
+    "n_seeds": 3,
+    "kind": "anchor",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   }
+  ],
+  "A_prime": [
+   {
+    "method": "SFAN v3d, V1",
+    "fold": "A_prime",
+    "target": "pm",
+    "mse": [
+     0.9873627391804307,
+     0.06615256427216523
+    ],
+    "linf": [
+     5.6519114176432295,
+     0.1900051194500001
+    ],
+    "init": "oracle-lsq",
+    "rate_hz": 2.0,
+    "params": "1,355",
+    "linf_mean_targets": null,
+    "n_seeds": 3,
+    "kind": "seeds",
+    "caveats": [],
+    "mse_ci": [
+     0.7860978674393212,
+     1.1886276109215401
+    ],
+    "mse_boot": [
+     0.4215472705010467,
+     1.8172145265139161
+    ],
+    "linf_ci": [
+     5.073833206813402,
+     6.2299896284730565
+    ],
+    "linf_boot": [
+     2.734539031982422,
+     5.6519114176432295
+    ]
+   },
+   {
+    "method": "SFAN v3d, V1 \u2014 ensemble",
+    "fold": "A_prime",
+    "target": "pm",
+    "mse": [
+     0.9362366612050084,
+     null
+    ],
+    "linf": [
+     5.651911417643234,
+     null
+    ],
+    "init": "oracle-lsq",
+    "rate_hz": 2.0,
+    "params": "4,065",
+    "linf_mean_targets": null,
+    "n_seeds": 3,
+    "kind": "ensemble",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   },
+   {
+    "method": "SFAN v3d, V1",
+    "fold": "A_prime",
+    "target": "agg4",
+    "mse": [
+     0.9503115162032757,
+     0.039990180789648236
+    ],
+    "linf": [
+     5.6519114176432295,
+     0.1900051194500001
+    ],
+    "init": "oracle-lsq",
+    "rate_hz": 2.0,
+    "params": "1,355",
+    "linf_mean_targets": [
+     4.889605522155762,
+     0.07743848021188562
+    ],
+    "n_seeds": 3,
+    "kind": "seeds",
+    "caveats": [],
+    "mse_ci": [
+     0.8286439936198927,
+     1.0719790387866581
+    ],
+    "mse_boot": [
+     0.6420280815764623,
+     1.3488711166988565
+    ],
+    "linf_ci": [
+     5.073833206813402,
+     6.2299896284730565
+    ],
+    "linf_boot": [
+     3.6002782185872397,
+     5.6519114176432295
+    ]
+   },
+   {
+    "method": "SFAN v3d, V1 \u2014 ensemble",
+    "fold": "A_prime",
+    "target": "agg4",
+    "mse": [
+     0.8920321561510596,
+     null
+    ],
+    "linf": [
+     5.651911417643234,
+     null
+    ],
+    "init": "oracle-lsq",
+    "rate_hz": 2.0,
+    "params": "4,065",
+    "linf_mean_targets": [
+     4.718138058980308,
+     null
+    ],
+    "n_seeds": 3,
+    "kind": "ensemble",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   },
+   {
+    "method": "SFAN v3d, V1",
+    "fold": "A_prime",
+    "target": "pm",
+    "mse": [
+     0.94423916039734,
+     0.06690839912357911
+    ],
+    "linf": [
+     5.662442525227864,
+     0.19016803595684922
+    ],
+    "init": "oracle-run",
+    "rate_hz": 2.0,
+    "params": "1,355",
+    "linf_mean_targets": null,
+    "n_seeds": 3,
+    "kind": "seeds",
+    "caveats": [],
+    "mse_ci": [
+     0.7406747103088,
+     1.14780361048588
+    ],
+    "mse_boot": [
+     0.3997172092293544,
+     1.7575298627809082
+    ],
+    "linf_ci": [
+     5.083868651528181,
+     6.241016398927548
+    ],
+    "linf_boot": [
+     2.7315495808919272,
+     5.662442525227864
+    ]
+   },
+   {
+    "method": "SFAN v3d, V1 \u2014 ensemble",
+    "fold": "A_prime",
+    "target": "pm",
+    "mse": [
+     0.8949429693228724,
+     null
+    ],
+    "linf": [
+     5.66244252522786,
+     null
+    ],
+    "init": "oracle-run",
+    "rate_hz": 2.0,
+    "params": "4,065",
+    "linf_mean_targets": null,
+    "n_seeds": 3,
+    "kind": "ensemble",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   },
+   {
+    "method": "SFAN v3d, V1",
+    "fold": "A_prime",
+    "target": "agg4",
+    "mse": [
+     0.9423711672653505,
+     0.04352417503141761
+    ],
+    "linf": [
+     5.662442525227864,
+     0.19016803595684922
+    ],
+    "init": "oracle-run",
+    "rate_hz": 2.0,
+    "params": "1,355",
+    "linf_mean_targets": [
+     4.920266151428223,
+     0.07234819631226053
+    ],
+    "n_seeds": 3,
+    "kind": "seeds",
+    "caveats": [],
+    "mse_ci": [
+     0.8099516971856134,
+     1.0747906373450875
+    ],
+    "mse_boot": [
+     0.6511190087808711,
+     1.3221544345402132
+    ],
+    "linf_ci": [
+     5.083868651528181,
+     6.241016398927548
+    ],
+    "linf_boot": [
+     3.5151964823404946,
+     5.662442525227864
+    ]
+   },
+   {
+    "method": "SFAN v3d, V1 \u2014 ensemble",
+    "fold": "A_prime",
+    "target": "agg4",
+    "mse": [
+     0.884536483673714,
+     null
+    ],
+    "linf": [
+     5.66244252522786,
+     null
+    ],
+    "init": "oracle-run",
+    "rate_hz": 2.0,
+    "params": "4,065",
+    "linf_mean_targets": [
+     4.72865581512451,
+     null
+    ],
+    "n_seeds": 3,
+    "kind": "ensemble",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   },
+   {
+    "method": "SFAN v3d, V1",
+    "fold": "A_prime",
+    "target": "pm",
+    "mse": [
+     1.285195037153447,
+     0.051782913745825554
+    ],
+    "linf": [
+     5.705350240071614,
+     0.1926197531253945
+    ],
+    "init": "oracle-run-steady",
+    "rate_hz": 2.0,
+    "params": "1,355",
+    "linf_mean_targets": null,
+    "n_seeds": 3,
+    "kind": "seeds",
+    "caveats": [],
+    "mse_ci": [
+     1.127648891994872,
+     1.4427411823120222
+    ],
+    "mse_boot": [
+     0.40735637315271883,
+     2.596151455469059
+    ],
+    "linf_ci": [
+     5.119317176438754,
+     6.291383303704475
+    ],
+    "linf_boot": [
+     2.6162109375,
+     5.705350240071614
+    ]
+   },
+   {
+    "method": "SFAN v3d, V1 \u2014 ensemble",
+    "fold": "A_prime",
+    "target": "pm",
+    "mse": [
+     1.241994396757406,
+     null
+    ],
+    "linf": [
+     5.70187632242839,
+     null
+    ],
+    "init": "oracle-run-steady",
+    "rate_hz": 2.0,
+    "params": "4,065",
+    "linf_mean_targets": null,
+    "n_seeds": 3,
+    "kind": "ensemble",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   },
+   {
+    "method": "SFAN v3d, V1",
+    "fold": "A_prime",
+    "target": "agg4",
+    "mse": [
+     1.029360595267921,
+     0.04206447101008028
+    ],
+    "linf": [
+     5.705350240071614,
+     0.1926197531253945
+    ],
+    "init": "oracle-run-steady",
+    "rate_hz": 2.0,
+    "params": "1,355",
+    "linf_mean_targets": [
+     4.833930651346843,
+     0.13718069092882285
+    ],
+    "n_seeds": 3,
+    "kind": "seeds",
+    "caveats": [],
+    "mse_ci": [
+     0.9013821796789176,
+     1.1573390108569244
+    ],
+    "mse_boot": [
+     0.6834572539740651,
+     1.5039528369861876
+    ],
+    "linf_ci": [
+     5.119317176438754,
+     6.291383303704475
+    ],
+    "linf_boot": [
+     3.644989013671875,
+     5.705350240071614
+    ]
+   },
+   {
+    "method": "SFAN v3d, V1 \u2014 ensemble",
+    "fold": "A_prime",
+    "target": "agg4",
+    "mse": [
+     0.9743322505802553,
+     null
+    ],
+    "linf": [
+     5.70187632242839,
+     null
+    ],
+    "init": "oracle-run-steady",
+    "rate_hz": 2.0,
+    "params": "4,065",
+    "linf_mean_targets": [
+     4.754700660705568,
+     null
+    ],
+    "n_seeds": 3,
+    "kind": "ensemble",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   },
+   {
+    "method": "SFAN v3d, V1",
+    "fold": "A_prime",
+    "target": "pm",
+    "mse": [
+     0.9993369492681904,
+     0.06561018206418717
+    ],
+    "linf": [
+     5.708122253417969,
+     0.19679870245020561
+    ],
+    "init": "oracle-pm",
+    "rate_hz": 2.0,
+    "params": "1,355",
+    "linf_mean_targets": null,
+    "n_seeds": 3,
+    "kind": "seeds",
+    "caveats": [],
+    "mse_ci": [
+     0.7997222400978659,
+     1.1989516584385147
+    ],
+    "mse_boot": [
+     0.3979461425989789,
+     1.8829430725372907
+    ],
+    "linf_ci": [
+     5.109375008420795,
+     6.306869498415143
+    ],
+    "linf_boot": [
+     2.7100753784179688,
+     5.708122253417969
+    ]
+   },
+   {
+    "method": "SFAN v3d, V1 \u2014 ensemble",
+    "fold": "A_prime",
+    "target": "pm",
+    "mse": [
+     0.9556628553599232,
+     null
+    ],
+    "linf": [
+     5.708122253417969,
+     null
+    ],
+    "init": "oracle-pm",
+    "rate_hz": 2.0,
+    "params": "4,065",
+    "linf_mean_targets": null,
+    "n_seeds": 3,
+    "kind": "ensemble",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   },
+   {
+    "method": "SFAN v3d, V1",
+    "fold": "A_prime",
+    "target": "pm",
+    "mse": [
+     1.5155390106454798,
+     0.09172152972946034
+    ],
+    "linf": [
+     9.60927708943685,
+     0.3176834878766625
+    ],
+    "init": "cold",
+    "rate_hz": 2.0,
+    "params": "1,355",
+    "linf_mean_targets": null,
+    "n_seeds": 3,
+    "kind": "seeds",
+    "caveats": [],
+    "mse_ci": [
+     1.236482225470099,
+     1.7945957958208607
+    ],
+    "mse_boot": [
+     0.4290041146744164,
+     3.2273100996057487
+    ],
+    "linf_ci": [
+     8.642745751683886,
+     10.575808427189813
+    ],
+    "linf_boot": [
+     2.637517293294271,
+     9.60927708943685
+    ]
+   },
+   {
+    "method": "SFAN v3d, V1 \u2014 ensemble",
+    "fold": "A_prime",
+    "target": "pm",
+    "mse": [
+     1.473119454378772,
+     null
+    ],
+    "linf": [
+     9.609277089436851,
+     null
+    ],
+    "init": "cold",
+    "rate_hz": 2.0,
+    "params": "4,065",
+    "linf_mean_targets": null,
+    "n_seeds": 3,
+    "kind": "ensemble",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   },
+   {
+    "method": "SFAN v3d, V1",
+    "fold": "A_prime",
+    "target": "agg4",
+    "mse": [
+     1.2040342967141986,
+     0.026508213968195554
+    ],
+    "linf": [
+     12.134708404541016,
+     0.14564884558088045
+    ],
+    "init": "cold",
+    "rate_hz": 2.0,
+    "params": "1,355",
+    "linf_mean_targets": [
+     9.742111841837565,
+     0.1149799335158274
+    ],
+    "n_seeds": 3,
+    "kind": "seeds",
+    "caveats": [],
+    "mse_ci": [
+     1.1233847808096482,
+     1.2846838126187485
+    ],
+    "mse_boot": [
+     0.6772930884011411,
+     1.9780640518790342
+    ],
+    "linf_ci": [
+     11.691581270353552,
+     12.577835538728479
+    ],
+    "linf_boot": [
+     3.665777842203776,
+     12.134708404541016
+    ]
+   },
+   {
+    "method": "SFAN v3d, V1 \u2014 ensemble",
+    "fold": "A_prime",
+    "target": "agg4",
+    "mse": [
+     1.1493920421272346,
+     null
+    ],
+    "linf": [
+     12.134708404541016,
+     null
+    ],
+    "init": "cold",
+    "rate_hz": 2.0,
+    "params": "4,065",
+    "linf_mean_targets": [
+     9.742111841837566,
+     null
+    ],
+    "n_seeds": 3,
+    "kind": "ensemble",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   },
+   {
+    "method": "SFAN v3d, V1, train + val",
+    "fold": "A_prime",
+    "target": "pm",
+    "mse": [
+     0.9207607774222124,
+     null
+    ],
+    "linf": [
+     5.556343078613281,
+     null
+    ],
+    "init": "oracle-lsq",
+    "rate_hz": 2.0,
+    "params": "1,355",
+    "linf_mean_targets": null,
+    "n_seeds": 1,
+    "kind": "train_val",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   },
+   {
+    "method": "SFAN v3d, V1, train + val",
+    "fold": "A_prime",
+    "target": "agg4",
+    "mse": [
+     0.8945327829857386,
+     null
+    ],
+    "linf": [
+     5.993747711181641,
+     null
+    ],
+    "init": "oracle-lsq",
+    "rate_hz": 2.0,
+    "params": "1,355",
+    "linf_mean_targets": [
+     5.050116539001465,
+     null
+    ],
+    "n_seeds": 1,
+    "kind": "train_val",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   },
+   {
+    "method": "TNN port (step-1 anchor)",
+    "fold": "A_prime",
+    "target": "pm",
+    "mse": [
+     14.449343858619823,
+     null
+    ],
+    "linf": [
+     8.461941123008728,
+     null
+    ],
+    "init": "oracle",
+    "rate_hz": 2.0,
+    "params": "506",
+    "linf_mean_targets": null,
+    "n_seeds": 1,
+    "kind": "anchor",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   },
+   {
+    "method": "TNN port (step-1 anchor)",
+    "fold": "A_prime",
+    "target": "agg4",
+    "mse": [
+     8.76361423212868,
+     null
+    ],
+    "linf": [
+     13.23467493057251,
+     null
+    ],
+    "init": "oracle",
+    "rate_hz": 2.0,
+    "params": "506",
+    "linf_mean_targets": [
+     9.315553098917007,
+     null
+    ],
+    "n_seeds": 1,
+    "kind": "anchor",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   }
+  ],
+  "B_prime": [
+   {
+    "method": "SFAN v3d, V1",
+    "fold": "B_prime",
+    "target": "agg4",
+    "mse": [
+     0.7732418418834567,
+     0.013293508216328827
+    ],
+    "linf": [
+     4.691694895426433,
+     0.2527138290403304
+    ],
+    "init": "oracle-lsq",
+    "rate_hz": 0.25,
+    "params": "1,355",
+    "linf_mean_targets": [
+     3.7327574491500854,
+     0.11326147776523961
+    ],
+    "n_seeds": 3,
+    "kind": "seeds",
+    "caveats": [],
+    "mse_ci": [
+     0.7327972082462602,
+     0.8136864755206528
+    ],
+    "mse_boot": [
+     0.713128630827461,
+     0.9307875011939137
+    ],
+    "linf_ci": [
+     3.922829516606825,
+     5.46056027424604
+    ],
+    "linf_boot": [
+     3.818309466044108,
+     4.691694895426433
+    ]
+   },
+   {
+    "method": "SFAN v3d, V1 \u2014 ensemble",
+    "fold": "B_prime",
+    "target": "agg4",
+    "mse": [
+     0.7108264480228667,
+     null
+    ],
+    "linf": [
+     4.5119733810424805,
+     null
+    ],
+    "init": "oracle-lsq",
+    "rate_hz": 0.25,
+    "params": "4,065",
+    "linf_mean_targets": [
+     3.6393570502599086,
+     null
+    ],
+    "n_seeds": 3,
+    "kind": "ensemble",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   },
+   {
+    "method": "SFAN v3d, V1",
+    "fold": "B_prime",
+    "target": "agg4",
+    "mse": [
+     0.8329929688483718,
+     0.02571537741722559
+    ],
+    "linf": [
+     4.726755777994792,
+     0.24153450055941358
+    ],
+    "init": "oracle-run",
+    "rate_hz": 0.25,
+    "params": "1,355",
+    "linf_mean_targets": [
+     4.011763413747151,
+     0.2678977012216616
+    ],
+    "n_seeds": 3,
+    "kind": "seeds",
+    "caveats": [],
+    "mse_ci": [
+     0.754755606554166,
+     0.9112303311425777
+    ],
+    "mse_boot": [
+     0.7714087944379483,
+     0.9943937523058156
+    ],
+    "linf_ci": [
+     3.991902778553351,
+     5.461608777436233
+    ],
+    "linf_boot": [
+     3.866832415262858,
+     4.726755777994792
+    ]
+   },
+   {
+    "method": "SFAN v3d, V1 \u2014 ensemble",
+    "fold": "B_prime",
+    "target": "agg4",
+    "mse": [
+     0.7637215511802866,
+     null
+    ],
+    "linf": [
+     4.513977368672684,
+     null
+    ],
+    "init": "oracle-run",
+    "rate_hz": 0.25,
+    "params": "4,065",
+    "linf_mean_targets": [
+     3.686180373032885,
+     null
+    ],
+    "n_seeds": 3,
+    "kind": "ensemble",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   },
+   {
+    "method": "SFAN v3d, V1",
+    "fold": "B_prime",
+    "target": "agg4",
+    "mse": [
+     0.7959895401354017,
+     0.024415180215327376
+    ],
+    "linf": [
+     4.693032264709473,
+     0.25242860696774416
+    ],
+    "init": "oracle-run-steady",
+    "rate_hz": 0.25,
+    "params": "1,355",
+    "linf_mean_targets": [
+     3.6674979527791343,
+     0.11177388299906219
+    ],
+    "n_seeds": 3,
+    "kind": "seeds",
+    "caveats": [],
+    "mse_ci": [
+     0.7217079432141233,
+     0.87027113705668
+    ],
+    "mse_boot": [
+     0.7685170453234544,
+     0.8679898913397256
+    ],
+    "linf_ci": [
+     3.9250346554841116,
+     5.461029873934834
+    ],
+    "linf_boot": [
+     3.8282950719197593,
+     4.693032264709473
+    ]
+   },
+   {
+    "method": "SFAN v3d, V1 \u2014 ensemble",
+    "fold": "B_prime",
+    "target": "agg4",
+    "mse": [
+     0.7329178890180593,
+     null
+    ],
+    "linf": [
+     4.513479232788086,
+     null
+    ],
+    "init": "oracle-run-steady",
+    "rate_hz": 0.25,
+    "params": "4,065",
+    "linf_mean_targets": [
+     3.5211211045583077,
+     null
+    ],
+    "n_seeds": 3,
+    "kind": "ensemble",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   },
+   {
+    "method": "SFAN v3d, V1",
+    "fold": "B_prime",
+    "target": "agg4",
+    "mse": [
+     1.4639433135058368,
+     0.02331972143168013
+    ],
+    "linf": [
+     10.199688275655111,
+     0.23946276904799477
+    ],
+    "init": "cold",
+    "rate_hz": 0.25,
+    "params": "1,355",
+    "linf_mean_targets": [
+     5.598023553689321,
+     0.07058420991710772
+    ],
+    "n_seeds": 3,
+    "kind": "seeds",
+    "caveats": [],
+    "mse_ci": [
+     1.3929945786438638,
+     1.53489204836781
+    ],
+    "mse_boot": [
+     0.7221657370996853,
+     3.4080057797041756
+    ],
+    "linf_ci": [
+     9.471138384513633,
+     10.92823816679659
+    ],
+    "linf_boot": [
+     4.6917117436726885,
+     10.199688275655111
+    ]
+   },
+   {
+    "method": "SFAN v3d, V1 \u2014 ensemble",
+    "fold": "B_prime",
+    "target": "agg4",
+    "mse": [
+     1.4036502268302806,
+     null
+    ],
+    "linf": [
+     10.199688275655113,
+     null
+    ],
+    "init": "cold",
+    "rate_hz": 0.25,
+    "params": "4,065",
+    "linf_mean_targets": [
+     5.448525746663419,
+     null
+    ],
+    "n_seeds": 3,
+    "kind": "ensemble",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   },
+   {
+    "method": "SFAN v3d, V1 (2 Hz reference)",
+    "fold": "B_prime",
+    "target": "agg4",
+    "mse": [
+     0.7813078178316322,
+     0.013261320400368204
+    ],
+    "linf": [
+     4.996927897135417,
+     0.26625773101971506
+    ],
+    "init": "oracle-lsq",
+    "rate_hz": 2.0,
+    "params": "1,355",
+    "linf_mean_targets": [
+     4.277543703715007,
+     0.11281348138202107
+    ],
+    "n_seeds": 3,
+    "kind": "seeds",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   },
+   {
+    "method": "SFAN v3d, V1, train + val",
+    "fold": "B_prime",
+    "target": "agg4",
+    "mse": [
+     0.776541637981457,
+     null
+    ],
+    "linf": [
+     4.791285514831543,
+     null
+    ],
+    "init": "oracle-lsq",
+    "rate_hz": 0.25,
+    "params": "1,355",
+    "linf_mean_targets": [
+     3.7189143896102905,
+     null
+    ],
+    "n_seeds": 1,
+    "kind": "train_val",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   },
+   {
+    "method": "TNN port (step-1 anchor)",
+    "fold": "B_prime",
+    "target": "agg4",
+    "mse": [
+     10.144715699299839,
+     null
+    ],
+    "linf": [
+     14.194849669933319,
+     null
+    ],
+    "init": "oracle",
+    "rate_hz": 0.25,
+    "params": "506",
+    "linf_mean_targets": [
+     9.863291546702385,
+     null
+    ],
+    "n_seeds": 1,
+    "kind": "anchor",
+    "caveats": [],
+    "mse_ci": null,
+    "mse_boot": null,
+    "linf_ci": null,
+    "linf_boot": null
+   }
+  ]
+ },
+ "footnotes": {
+  "init_oracle": "Published stateful models start from the measured temperatures at t = 0 (TNN: node temperatures; dissertation GRU / TNN: the first ground-truth sample). Comparable rows of ours are the oracle rules: lsq = min-norm fit of the boundary states to all four measured temperatures with zero loss states (the rule declared comparable in plan \u00a714), pm rule = rotor-only fit (stators start cold), running start = loss states at the steady state of the t = 0 operating point (plan \u00a726). 'cold' rows (states at the boundary temperature, the product-realistic start) have no published counterpart.",
+  "init_running": "Running-start rules (plan \u00a726, evaluation only, no retraining): 'oracle-run' (declared: s = P(0), lsq boundary fit, correction low-pass 0) and 'oracle-run-steady' (also the correction low-pass at its steady value). Both were defined after the fold-C test numbers of the lsq / pm rules were known; the second after the first had been evaluated on fold C (post hoc on C; direction: favours us on C). On A'/B' they were evaluated once, together with C.",
+  "init_firstn": "complexNDM initialises from the previous 8 measured (block-mean) outputs and tests with a sliding window moved by 128 steps (512 s); not verified for complexNDM, but the pfNDM code of the same group (same 128-step windows, re-initialised from measured temperatures in every window) makes windowed re-seeding the likely reading. A window of measured outputs is more information than our t = 0 fit (favours them on information). A fixed re-initialisation of our model does not turn that information into accuracy (step 9c, pfNDM windows): the running-start steady rule gives 3.62 K\u00b2 / 17.95 K and the lsq rule (zero loss states, i.e. a rest start) 11.05 K\u00b2 / 19.71 K, against 0.756 K\u00b2 / 4.69 K for our free run on the same windows; it needs a learned initial-state estimator.",
+  "pfndm_windowed": "pfNDM protocol, verified in the authors' code (LoadData.py, Train.py): 8-sample block means, stride-1 windows of 16 + 128 blocks; a learned 1-D CNN (f0) estimates the initial state from the 16 block-mean measured temperatures (64 s), then 128 blocks (512 s) are rolled out with the window's actual inputs; the test MSE pools all windows x 128 horizons x 4 targets, i.e. a horizon average over 4 s \u2026 512 s after a measurement-anchored re-initialisation repeated every block (0.903 = mean of 5 seeds). Ours is a free run over the whole session from one t = 0 initialisation. On information this favours them, strongly (measured temperatures 64 s before every window; a deployed virtual sensor has none). For our model that information is not exploitable by a fixed reset (step 9c, 3 seeds): re-initialised in every window with the steady running-start rule 3.62 \u00b1 0.92 K\u00b2 / 17.95 \u00b1 2.56 K, best fixed reset (min-change boundary correction) 0.782 \u00b1 0.050 K\u00b2 / 7.91 \u00b1 1.00 K, while our free run scored on exactly their windows gives 0.756 \u00b1 0.018 K\u00b2 / 4.69 \u00b1 0.25 K (measured temperatures at t = 0 only, input history since t = 0).",
+  "pfndm_torque": "pfNDM's ten inputs (Table I) include the bench torque, which our convention excludes (plan \u00a73: not an ECU signal of a sensor-free virtual sensor); favours them.",
+  "inputs_025": "pfNDM (verified: every column block-averaged) and complexNDM average the inputs to 0.25 Hz and run at 0.25 Hz; our model runs at 2 Hz on full-rate inputs and only its outputs are block-averaged (favours us).",
+  "agg_pfndm": "pfNDM metric, verified in its code: test MSE = nn.MSELoss(100 pred, 100 true) over the concatenated windows of both test sessions x 128 steps x 4 targets (\u00b0C, hence K\u00b2; pooled, length-weighted, as ours). The L-inf is not computed in the released code; the paper calls it 'the infinite norm (i.e., the maximum error)', read as the maximum over windows, steps and targets, averaged over seeds -- the definition of our 4-target L-inf maximum (neutral).",
+  "agg_unverified": "complexNDM does not define MSE / L-inf or how they are aggregated over the four targets (unverifiable; direction unknown); likely the same windowed protocol and pooled definition as pfNDM (same group; pfNDM code). We give pooled MSE over targets x blocks and the L-inf maximum over targets [mean over targets of the per-target maximum]; the per-profile-mean MSE and every-8th-sample variants are in reports/step9a_tables.md \u00a78.",
+  "complexndm_seeds": "complexNDM: 1.07 \u00b1 0.08 K\u00b2 / 5.63 \u00b1 0.63 K over 6 seeds (Table IV); its own spread overlaps our seed interval on L-inf.",
+  "mse_pooled": "Our MSE is pooled = sample-weighted over the concatenated test profiles (the dissertation's verified convention; TNN paper, OLTEM and the repository also pooled; pfNDM pooled, verified in its code). Per-profile-mean MSE moves our numbers by \u2264 0.05 K\u00b2 and changes no verdict (reports/step9a_tables.md \u00a78).",
+  "rate_025": "0.25 Hz = non-overlapping 8-sample block means of y and yhat of the 2-Hz model; block means smooth the labels (removes single-sample blips; lowers L-inf: B' pm 2 Hz 4.96 \u2192 3.08 K), as pfNDM's / complexNDM's block averaging does. Only the 0.25-Hz rows are comparable with protocol D; 2-Hz rows are a reference.",
+  "rate_2hz": "2 Hz evaluation (every sample), as in protocols B and C.",
+  "agg4": "Our 4-target aggregate: MSE pooled over pm, stator winding, tooth, yoke (= mean over targets, equal sample counts); L-inf = maximum over targets and test profiles; [mean over targets of the per-target L-inf] in brackets. Compare with the maximum reading wherever the published definition is the maximum.",
+  "avg4": "TNN paper (EAAI 2023) 'avg': MSE = mean over the four targets; L-inf = MAXIMUM over targets (TNN-HPO's pm 6.02 equals its avg value): compare with our pooled 4-target MSE and our max-over-targets L-inf, not the bracket (the bracket reading would favour us).",
+  "agg4_diss": "Dissertation Table 6.8 4-target aggregate of the GRU (MSE mean over targets, L-inf maximum over targets).",
+  "pm_only": "Rotor (pm) only.",
+  "first_profile": "TPEL 2021 pm number: first test profile only.",
+  "handpicked_G": "Fold C's test set G was hand-picked in the dissertation (the hottest session 20, the warm starts 48, 53); with 5 sessions L-inf is a noisy maximum. The GRU figure is the model chosen for the lowest worst case ON G among the top 5 by Te (selection on test: favours them); figure values are rounded to 0.1.",
+  "hpo_diff": "The dissertation tunes on Te = {65} and early-stops on V = {71}; our fold C early-stops on 71 and trains on 65 (58 is held out instead): same test set, different selection profile (\u2248 neutral).",
+  "a_prime_val": "Our fold A' early-stops on the TNN split's validation set {58, 65, 72} (composite score mean + 0.5 max of the cold-init robust L-inf after the 20-min burn-in); fold B' on {58} (neutral).",
+  "leakage": "Fold C is NOT a held-out estimate (plan \u00a721, \u00a726; audit section 6): J = 6, r_max, the dense readout, 800 epochs and V1 were decided with test-G numbers visible, the selector was changed after checking its correlation with test G, and the configuration the 58 rule selected (Wiener) was not adopted (favours us).",
+  "leakage_cross": "A'/B' are the cleanest numbers: the SFAN configuration predates the A'/B' runs and nothing was selected on their test profiles. Not fully untainted (plan \u00a726 item 5): the Hammerstein default was justified partly on the step-1 ridge anchors' A'/B' TEST numbers (small impact), A' test profile 60 is in G, and 62, 65, 72, 74 were training profiles of the fold-C development runs.",
+  "seeds": "Ours: mean \u00b1 std (ddof 0) over 3 seeds; [seed 95 % CI = mean \u00b1 t(0.975, 2) s/\u221a3] and {session bootstrap 95 %} in the CI columns. Published numbers are single reported runs of unknown variance (except complexNDM), so a margin inside our intervals is a tie.",
+  "ensemble": "3-seed ensemble = mean output of 3 independently trained models, each with its own state: 3 x 1,355 = 4,065 parameters and 3 x 73 state values on the MCU -- a different, larger model than one seed.",
+  "anchor": "In-protocol reproduction by us (step 1): TNN port, notebook size (506 parameters), no HPO; 1 seed on A'/B'.",
+  "train_val": "Published-practice variant: trained on train + validation profiles, fixed 800 epochs, final EMA weights (no early stopping); 1 seed.",
+  "spikes": "Raw L-inf includes telemetry artefacts of the labels (plan \u00a712.10): A''s worst sample in every seed is a 6-K pm dip in profile 74 (steps < 2 K, not spike-masked), B' 2 Hz a one-sample blip in 72; the published L-inf is presumably raw on the same data (neutral if so). Our spike-robust L-inf is in the main tables.",
+  "oltem": "OLTEM = Sheng et al., AI (MDPI) 2025, 6(8):173: Table 3 gives 3.77 K\u00b2 / 5.7 K, its text and Fig. 12 give 3.63 / 5.83 (internally inconsistent; both shown). Test ids not printed (profile lengths consistent with 60 / 62 / 74; unverifiable); outliers removed in preprocessing (favours them); 8:2 train/val split.",
+  "repo": "Not peer reviewed: a personal GitHub repository (MeetBabariya/emotor-virtual-sensor); numbers from its README / comparison.json (4-target pooled MSE, L-inf maximum over targets).",
+  "dataset_v1": "Protocol A uses the 140-h v1 release with 2 unnamed test profiles; not reproducible on measures_v2, so no number of ours is placed beside it (the audit notes the two profiles may be {65, 72} = our B' test set; v1/v2 identity is not verifiable, so no comparison is claimed).",
+  "not_virtual": "Stator thermocouples as inputs, random-row splits or single-profile / short-horizon autoregressive forecasts: not virtual sensors; never compared."
+ }
+}

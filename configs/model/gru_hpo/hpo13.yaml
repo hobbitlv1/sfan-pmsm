@@ -1,0 +1,71 @@
+# GRU hyper-parameter search configuration 13 of 22 (grid {'lr': 0.003, 'hidden': 64, 'wd': 0.0, 'tbptt': 512}); otherwise configs/model/gru_ref.yaml
+model: gru
+variant: hpo13
+init: oracle
+hidden: 64
+layers: 1
+head: linear
+inputs:
+- i_d
+- i_q
+- u_d
+- u_q
+- motor_speed
+- i_s2
+- u_s2
+- n2
+- abs_n_u_s
+- p_el
+- psi_q
+- psi_d
+- coolant
+- ambient
+input_scaling: physical
+targets:
+- pm
+- stator_winding
+- stator_tooth
+- stator_yoke
+target_scaling: fold
+n_params: null
+deglitch:
+  mode: slew
+  window: 5
+  max_step_k: 1.0
+loss: mse-std4
+tbptt: 512
+batch_sessions: 8
+augmentation: none
+selection: val-mse4-std
+seeds:
+- 0
+- 1
+- 2
+folds:
+- C
+- A_prime
+- B_prime
+train:
+  epochs: 800
+  optimizer: adam
+  lr: 0.003
+  weight_decay: 0.0
+  schedule: constant
+  warmup_epochs: 0
+  grad_clip: 1.0
+  ema_decay: null
+  eval_every: 5
+  patience: 20
+  min_epochs: 0
+  restore_best: true
+  device: cpu
+  num_threads: 1
+hpo:
+  index: 13
+  grid:
+    lr: 0.003
+    hidden: 64
+    wd: 0.0
+    tbptt: 512
+  search: 'plan §36.18: lr x hidden x weight_decay at tbptt 512, plus tbptt 256 /
+    1024 at the base'

@@ -1,0 +1,645 @@
+{
+ "readout": {
+  "rule_winner": "v3-dense",
+  "test": {
+   "o_mse": "v3-dense",
+   "o_linf": "v3",
+   "o_pm_linf": "v3",
+   "o_rbi": "v3-dense",
+   "c_mse": "v3-dense",
+   "c_rbi": "v3-dense",
+   "c_near_rbi": "v3-dense"
+  },
+  "summary": {
+   "v3": {
+    "58": [
+     5.466871897379558,
+     0.701308767918582
+    ],
+    "71": [
+     4.1559499104817705,
+     0.5680868570085534
+    ],
+    "rule": [
+     4.811410903930664,
+     0.5853101571814546
+    ],
+    "rule_mse": [
+     2.12890803975353,
+     0.13144854036756148
+    ],
+    "o_mse": [
+     1.0187774141387422,
+     0.19669192682877484
+    ],
+    "o_linf": [
+     5.476186116536458,
+     0.9096181514807233
+    ],
+    "o_pm_linf": [
+     3.3952560424804688,
+     0.13160944740222966
+    ],
+    "o_rbi": [
+     3.4065729777018228,
+     0.5979516903240046
+    ],
+    "c_mse": [
+     8.628352799877726,
+     0.08673135259995657
+    ],
+    "c_linf": [
+     30.75744120279948,
+     0.15384164917572077
+    ],
+    "c_rbi": [
+     9.840521494547525,
+     0.11704720106984717
+    ],
+    "c_near_rbi": [
+     3.0376866658528647,
+     0.1564786263239623
+    ],
+    "seeds": 3
+   },
+   "v3-dense": {
+    "58": [
+     4.351479848225911,
+     0.17769221295847096
+    ],
+    "71": [
+     2.332281748453776,
+     0.12706592044294868
+    ],
+    "rule": [
+     3.3418807983398438,
+     0.1523773774771252
+    ],
+    "rule_mse": [
+     2.02296983192887,
+     0.14112672561520792
+    ],
+    "o_mse": [
+     0.8027576450317536,
+     0.04631310751093554
+    ],
+    "o_linf": [
+     7.114552815755208,
+     0.9853988573371871
+    ],
+    "o_pm_linf": [
+     4.0344289143880205,
+     0.3699060660639938
+    ],
+    "o_rbi": [
+     2.734074910481771,
+     0.05708414832731128
+    ],
+    "c_mse": [
+     7.876287642194865,
+     0.1852576771648405
+    ],
+    "c_linf": [
+     30.556786855061848,
+     0.05365528455929811
+    ],
+    "c_rbi": [
+     9.042346954345703,
+     0.12537168016826222
+    ],
+    "c_near_rbi": [
+     2.685990651448568,
+     0.12399562397779423
+    ],
+    "seeds": 3
+   }
+  }
+ },
+ "gate": {
+  "default-e800": {
+   "oracle L\u221e max < 10.1": {
+    "mean": 4.339883168538411,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold robust >20 min < 9.9 (all G)": {
+    "mean": 10.141733805338541,
+    "pass": false,
+    "seeds_pass": "1/3"
+   },
+   "cold robust >20 min < 9.9 (warm 48, 53)": {
+    "mean": 10.141733805338541,
+    "pass": false,
+    "seeds_pass": "1/3"
+   },
+   "cold robust >20 min < 9.9 (near-coolant)": {
+    "mean": 3.864307403564453,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "oracle pooled MSE < 9.9": {
+    "mean": 1.006193355662097,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold pooled MSE < 9.9": {
+    "mean": 8.24256203071547,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "external_oracle_pm_inside": true,
+   "external_oracle_inside": true,
+   "external_cold_inside": false
+  },
+  "v3": {
+   "oracle L\u221e max < 10.1": {
+    "mean": 5.476186116536458,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold robust >20 min < 9.9 (all G)": {
+    "mean": 9.840521494547525,
+    "pass": true,
+    "seeds_pass": "2/3"
+   },
+   "cold robust >20 min < 9.9 (warm 48, 53)": {
+    "mean": 9.840521494547525,
+    "pass": true,
+    "seeds_pass": "2/3"
+   },
+   "cold robust >20 min < 9.9 (near-coolant)": {
+    "mean": 3.0376866658528647,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "oracle pooled MSE < 9.9": {
+    "mean": 1.0187774141387422,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold pooled MSE < 9.9": {
+    "mean": 8.628352799877726,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "external_oracle_pm_inside": true,
+   "external_oracle_inside": true,
+   "external_cold_inside": false
+  },
+  "v3-dense": {
+   "oracle L\u221e max < 10.1": {
+    "mean": 7.114552815755208,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold robust >20 min < 9.9 (all G)": {
+    "mean": 9.042346954345703,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold robust >20 min < 9.9 (warm 48, 53)": {
+    "mean": 9.042346954345703,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold robust >20 min < 9.9 (near-coolant)": {
+    "mean": 2.685990651448568,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "oracle pooled MSE < 9.9": {
+    "mean": 0.8027576450317536,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold pooled MSE < 9.9": {
+    "mean": 7.876287642194865,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "external_oracle_pm_inside": true,
+   "external_oracle_inside": false,
+   "external_cold_inside": false
+  },
+  "v3-s1": {
+   "oracle L\u221e max < 10.1": {
+    "mean": 4.4720611572265625,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "cold robust >20 min < 9.9 (all G)": {
+    "mean": 9.84353256225586,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "cold robust >20 min < 9.9 (warm 48, 53)": {
+    "mean": 9.84353256225586,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "cold robust >20 min < 9.9 (near-coolant)": {
+    "mean": 2.5897445678710938,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "oracle pooled MSE < 9.9": {
+    "mean": 0.8841385459227616,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "cold pooled MSE < 9.9": {
+    "mean": 8.170763908115866,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "external_oracle_pm_inside": true,
+   "external_oracle_inside": true,
+   "external_cold_inside": false
+  },
+  "v3-s2": {
+   "oracle L\u221e max < 10.1": {
+    "mean": 5.068153381347656,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold robust >20 min < 9.9 (all G)": {
+    "mean": 8.337773640950521,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold robust >20 min < 9.9 (warm 48, 53)": {
+    "mean": 8.337773640950521,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold robust >20 min < 9.9 (near-coolant)": {
+    "mean": 3.809650421142578,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "oracle pooled MSE < 9.9": {
+    "mean": 1.3156586868087745,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold pooled MSE < 9.9": {
+    "mean": 7.745582109576667,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "external_oracle_pm_inside": true,
+   "external_oracle_inside": true,
+   "external_cold_inside": false
+  },
+  "v3-drift30": {
+   "oracle L\u221e max < 10.1": {
+    "mean": 5.585875193277995,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold robust >20 min < 9.9 (all G)": {
+    "mean": 8.592796325683594,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold robust >20 min < 9.9 (warm 48, 53)": {
+    "mean": 8.592796325683594,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold robust >20 min < 9.9 (near-coolant)": {
+    "mean": 3.5297698974609375,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "oracle pooled MSE < 9.9": {
+    "mean": 2.0257464442657707,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold pooled MSE < 9.9": {
+    "mean": 8.445496717691663,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "external_oracle_pm_inside": true,
+   "external_oracle_inside": true,
+   "external_cold_inside": false
+  },
+  "v3-drift10": {
+   "oracle L\u221e max < 10.1": {
+    "mean": 5.380207061767578,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "cold robust >20 min < 9.9 (all G)": {
+    "mean": 7.377048492431641,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "cold robust >20 min < 9.9 (warm 48, 53)": {
+    "mean": 7.377048492431641,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "cold robust >20 min < 9.9 (near-coolant)": {
+    "mean": 4.6880340576171875,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "oracle pooled MSE < 9.9": {
+    "mean": 3.068668889859737,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "cold pooled MSE < 9.9": {
+    "mean": 9.001376179325673,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "external_oracle_pm_inside": false,
+   "external_oracle_inside": false,
+   "external_cold_inside": false
+  },
+  "v3-drift5": {
+   "oracle L\u221e max < 10.1": {
+    "mean": 5.37384033203125,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "cold robust >20 min < 9.9 (all G)": {
+    "mean": 7.378173828125,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "cold robust >20 min < 9.9 (warm 48, 53)": {
+    "mean": 7.378173828125,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "cold robust >20 min < 9.9 (near-coolant)": {
+    "mean": 4.9251556396484375,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "oracle pooled MSE < 9.9": {
+    "mean": 3.1938114860889346,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "cold pooled MSE < 9.9": {
+    "mean": 9.117377294394087,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "external_oracle_pm_inside": false,
+   "external_oracle_inside": false,
+   "external_cold_inside": false
+  },
+  "v3-drift10-r0": {
+   "oracle L\u221e max < 10.1": {
+    "mean": 5.1802215576171875,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "cold robust >20 min < 9.9 (all G)": {
+    "mean": 9.470184326171875,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "cold robust >20 min < 9.9 (warm 48, 53)": {
+    "mean": 9.470184326171875,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "cold robust >20 min < 9.9 (near-coolant)": {
+    "mean": 3.1077880859375,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "oracle pooled MSE < 9.9": {
+    "mean": 1.0411859997774608,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "cold pooled MSE < 9.9": {
+    "mean": 8.466729378290236,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "external_oracle_pm_inside": true,
+   "external_oracle_inside": true,
+   "external_cold_inside": false
+  },
+  "v3-drift5u": {
+   "oracle L\u221e max < 10.1": {
+    "mean": 5.476186116536458,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold robust >20 min < 9.9 (all G)": {
+    "mean": 5.919115702311198,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold robust >20 min < 9.9 (warm 48, 53)": {
+    "mean": 5.919115702311198,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold robust >20 min < 9.9 (near-coolant)": {
+    "mean": 4.4441680908203125,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "oracle pooled MSE < 9.9": {
+    "mean": 1.0187774141387422,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold pooled MSE < 9.9": {
+    "mean": 6.633042361263601,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "external_oracle_pm_inside": true,
+   "external_oracle_inside": true,
+   "external_cold_inside": false
+  },
+  "v3-drift5u-r0": {
+   "oracle L\u221e max < 10.1": {
+    "mean": 5.476186116536458,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold robust >20 min < 9.9 (all G)": {
+    "mean": 8.756605784098307,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold robust >20 min < 9.9 (warm 48, 53)": {
+    "mean": 8.756605784098307,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold robust >20 min < 9.9 (near-coolant)": {
+    "mean": 3.041559855143229,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "oracle pooled MSE < 9.9": {
+    "mean": 1.0187774141387422,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold pooled MSE < 9.9": {
+    "mean": 7.811545409684857,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "external_oracle_pm_inside": true,
+   "external_oracle_inside": true,
+   "external_cold_inside": false
+  },
+  "v3-drift5u-nopsi": {
+   "oracle L\u221e max < 10.1": {
+    "mean": 5.161411285400391,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "cold robust >20 min < 9.9 (all G)": {
+    "mean": 5.978054046630859,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "cold robust >20 min < 9.9 (warm 48, 53)": {
+    "mean": 5.978054046630859,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "cold robust >20 min < 9.9 (near-coolant)": {
+    "mean": 4.4944305419921875,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "oracle pooled MSE < 9.9": {
+    "mean": 0.9679264774167435,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "cold pooled MSE < 9.9": {
+    "mean": 6.688678638147935,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "external_oracle_pm_inside": true,
+   "external_oracle_inside": true,
+   "external_cold_inside": false
+  },
+  "v3-coldtrain-bi-drift5u": {
+   "oracle L\u221e max < 10.1": {
+    "mean": 4.9280853271484375,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "cold robust >20 min < 9.9 (all G)": {
+    "mean": 8.583629608154297,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "cold robust >20 min < 9.9 (warm 48, 53)": {
+    "mean": 8.583629608154297,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "cold robust >20 min < 9.9 (near-coolant)": {
+    "mean": 2.89215087890625,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "oracle pooled MSE < 9.9": {
+    "mean": 1.3432410494138742,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "cold pooled MSE < 9.9": {
+    "mean": 8.500118532552069,
+    "pass": true,
+    "seeds_pass": "1/1"
+   },
+   "external_oracle_pm_inside": true,
+   "external_oracle_inside": true,
+   "external_cold_inside": false
+  },
+  "v3-dense-drift5u": {
+   "oracle L\u221e max < 10.1": {
+    "mean": 7.114552815755208,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold robust >20 min < 9.9 (all G)": {
+    "mean": 5.312966664632161,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold robust >20 min < 9.9 (warm 48, 53)": {
+    "mean": 5.312966664632161,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold robust >20 min < 9.9 (near-coolant)": {
+    "mean": 4.7410227457682295,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "oracle pooled MSE < 9.9": {
+    "mean": 0.8027576450317536,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold pooled MSE < 9.9": {
+    "mean": 6.168582079870618,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "external_oracle_pm_inside": true,
+   "external_oracle_inside": false,
+   "external_cold_inside": false
+  },
+  "v3-dense-drift5u-r0": {
+   "oracle L\u221e max < 10.1": {
+    "mean": 7.114552815755208,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold robust >20 min < 9.9 (all G)": {
+    "mean": 8.205911000569662,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold robust >20 min < 9.9 (warm 48, 53)": {
+    "mean": 8.205911000569662,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold robust >20 min < 9.9 (near-coolant)": {
+    "mean": 2.703014373779297,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "oracle pooled MSE < 9.9": {
+    "mean": 0.8027576450317536,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "cold pooled MSE < 9.9": {
+    "mean": 7.323054256264672,
+    "pass": true,
+    "seeds_pass": "3/3"
+   },
+   "external_oracle_pm_inside": true,
+   "external_oracle_inside": false,
+   "external_cold_inside": false
+  }
+ }
+}
