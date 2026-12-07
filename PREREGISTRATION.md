@@ -1,7 +1,8 @@
 # Pre-registration record
 
 This file maps the fifteen pre-registered questions of the article
-*Scheduled Foster Networks for Sensorless Magnet Temperature Estimation in PMSM Drives* (Appendix A, Table A1)
+*Scheduled Foster Networks for Sensorless Magnet Temperature Estimation in PMSM Drives*
+([*Symmetry* **2026**, *18*(12), 2063](https://www.mdpi.com/2073-8994/18/12/2063), DOI: [`10.3390/sym18122063`](https://doi.org/10.3390/sym18122063); Appendix A, Table A1)
 to the configurations, scripts, gates, and recorded result files in this repository.
 
 ## Scope of this record

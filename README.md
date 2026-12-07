@@ -4,7 +4,7 @@ Official code, pretrained checkpoints, and portable C99 microcontroller implemen
 
 > **Scheduled Foster Networks for Sensorless Magnet Temperature Estimation in PMSM Drives**  
 > Niks Kordjukovs ([ORCID 0009-0001-4603-8739](https://orcid.org/0009-0001-4603-8739)) and Danilo Pietro Pau ([ORCID 0000-0003-1585-2313](https://orcid.org/0000-0003-1585-2313))  
-> *MDPI Symmetry* (2026)
+> *Symmetry* **2026**, *18*(12), 2063 · [Article (MDPI)](https://www.mdpi.com/2073-8994/18/12/2063) · [DOI: 10.3390/sym18122063](https://doi.org/10.3390/sym18122063)
 
 SFAN v3d is a **1,355-parameter** physics-structured thermal network for sensorless permanent-magnet synchronous motor (PMSM) rotor and stator temperature estimation from standard traction-inverter control signals at $`T_s = 0.5\text{ s}`$ (2 Hz). It combines a Hammerstein loss stage (parameter-free $`i_s^2`$ copper anchor + 5 bounded core-loss channels), an 8-mode exact zero-order-hold (ZOH) Foster lag bank with bounded factor-2 speed/coolant pole scheduling, a unit-DC-gain coolant/ambient sink readout, and a low-pass-filtered ±10 K bounded residual head. On a **NUCLEO-N657X0-Q** (STM32N6 Cortex-M55 at 600 MHz), the complete portable C99 estimator runs in **0.066 ms per step** using **13,458 bytes** of code + constants and **608 bytes** of state RAM.
 
@@ -281,6 +281,7 @@ For flashing and cycling on an **STM32N6570-DK** or **NUCLEO-N657X0-Q** board (A
 ├── pyproject.toml               # Cross-platform package metadata (installable via pip install -e .)
 ├── requirements.txt             # The pinned environment of the article (Python 3.11, PyTorch 2.10.0, NumPy 2.4.2)
 ├── LICENSE                      # CC BY-NC-SA 4.0 License (STMicroelectronics SRL)
+├── CITATION.cff                 # GitHub citation metadata (Symmetry 2026, 18(12), 2063)
 ├── PREREGISTRATION.md           # The fifteen pre-registered questions, their rules, gates, and result files
 ├── results/                     # Stored result records and tables of the article (~28 MB) + MANIFEST.json
 ├── checkpoints/                 # Pretrained SFAN v3d weights (~6 MB total) + SHA-256 manifest.json
@@ -316,12 +317,22 @@ For flashing and cycling on an **STM32N6570-DK** or **NUCLEO-N657X0-Q** board (A
 
 ## Citation
 
+If you use this code, pretrained checkpoints, or result records, please cite:
+
+> Kordjukovs, N.; Pau, D.P. Scheduled Foster Networks for Sensorless Magnet Temperature Estimation in PMSM Drives. *Symmetry* **2026**, *18*(12), 2063. https://doi.org/10.3390/sym18122063 ([MDPI link](https://www.mdpi.com/2073-8994/18/12/2063))
+
 ```bibtex
 @article{kordjukovs2026sfan,
-  author  = {Kordjukovs, Niks and Pau, Danilo Pietro},
-  title   = {Scheduled Foster Networks for Sensorless Magnet Temperature Estimation in {PMSM} Drives},
-  journal = {Symmetry},
-  year    = {2026},
-  note    = {MDPI}
+  author         = {Kordjukovs, Niks and Pau, Danilo Pietro},
+  title          = {Scheduled Foster Networks for Sensorless Magnet Temperature Estimation in {PMSM} Drives},
+  journal        = {Symmetry},
+  volume         = {18},
+  year           = {2026},
+  number         = {12},
+  article-number = {2063},
+  pages          = {2063},
+  url            = {https://www.mdpi.com/2073-8994/18/12/2063},
+  issn           = {2073-8994},
+  doi            = {10.3390/sym18122063}
 }
 ```
